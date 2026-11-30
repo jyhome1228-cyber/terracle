@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1418">
+<meta name="robots" content="noindex,nofollow">
+<title>TERRACLE Careers | 1안 Brand Continuity</title>
+<meta name="description" content="테라클 채용사이트 1안: 기존 브랜드 비주얼을 계승한 채용 목록과 화이트 상세페이지 디자인 검토용 시안.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<style id="terracle-careers-brand-system">
+:root{--bg:#030505;--surface:#0a0e0f;--surface2:#101718;--ink:#f3f5f5;--muted:#aab8b9;--sub:#8b9b9d;--line:rgba(255,255,255,.15);--accent:#9edbe5;--max:1680px;--gutter:clamp(20px,4.2vw,76px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.notice{padding:9px 18px;color:#a1c8c9;background:#091719;border-bottom:1px solid #163337;font-size:11px;text-align:center;letter-spacing:.025em}
+.header{height:92px;background:rgba(0,0,0,.95);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+.header__inner{height:100%;width:100%;padding-inline:clamp(24px,2.9vw,56px);display:grid;grid-template-columns:minmax(165px,1fr) max-content minmax(165px,1fr);align-items:center;column-gap:20px}
+.header .brand{grid-column:1;justify-self:start;width:clamp(145px,10vw,166px);display:block;color:#fff}
+.brand__full-logo{display:block;width:100%;max-height:52px}
+.nav{grid-column:2;justify-self:center;display:flex;align-items:center;gap:clamp(16px,1.45vw,28px);min-width:0}
+.nav>a,.nav-product>a,.nav-contact>a{display:flex;align-items:center;min-height:42px;white-space:nowrap;color:#d6dddd;font-weight:450;font-size:clamp(13px,.95vw,16px)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--accent)}
+.nav-product,.nav-contact{position:relative}
+.nav-product__submenu,.nav-contact__submenu{position:absolute;left:50%;top:100%;transform:translate(-50%,9px);border:1px solid #364446;background:#0e1516;padding:10px;min-width:175px;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;z-index:6;transition:opacity .2s,transform .2s}
+.nav-product:hover .nav-product__submenu,.nav-product:focus-within .nav-product__submenu,.nav-contact:hover .nav-contact__submenu,.nav-contact:focus-within .nav-contact__submenu{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.nav-product__submenu a,.nav-contact__submenu a{padding:11px;color:#bcc8c9;font-size:13px;white-space:nowrap}
+.header__end{grid-column:3;justify-self:end;display:flex;align-items:center;gap:16px}
+.lang-switcher{position:relative}.lang-trigger{display:flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:#eef2f2;font-size:13px}.lang-trigger svg{width:12px}
+.lang-menu{position:absolute;right:0;top:100%;background:#0e1516;border:1px solid #364446;min-width:142px;padding:7px;display:grid;gap:2px;z-index:10}
+.lang-menu[hidden]{display:none}.lang-menu a{font-size:13px;color:#c0cbcb;padding:9px 10px}.lang-menu a:hover{color:var(--accent)}
+.menu-toggle{display:none;border:0;background:none;color:white;width:43px;height:43px;padding:9px}
+.menu-toggle span{display:block;height:1.5px;background:currentColor;margin:8px 0}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 83% 20%,rgba(20,88,96,.24),transparent 45%),linear-gradient(110deg,#030505,#091214 70%,#071415);border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;right:9%;bottom:-230px;width:520px;aspect-ratio:1;border:1px solid rgba(158,219,229,.09);border-radius:50%;box-shadow:0 0 0 105px rgba(158,219,229,.025),0 0 0 210px rgba(158,219,229,.018);pointer-events:none}
+.hero-inner{position:relative;padding-top:100px;padding-bottom:88px}
+.hero-eyebrow,.detail-top .eyebrow{display:block;font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:650;margin-bottom:19px}
+.hero h1{font-size:clamp(32px,3.15vw,46px);font-weight:590;line-height:1.33;letter-spacing:-.045em;margin:0 0 24px;max-width:960px}
+.hero p{font-size:15px;line-height:1.85;color:var(--muted);margin:0 0 39px;max-width:740px}
+.filters{display:grid;grid-template-columns:minmax(260px,2.1fr) repeat(3,minmax(145px,1fr)) auto;gap:10px;align-items:center;max-width:1370px}
+.filter-field{min-height:51px;display:flex;align-items:center;gap:11px;padding:0 15px;border:1px solid #38474a;background:#101718;color:#a6bbbe;min-width:0}
+.filter-field svg{width:18px;height:18px;flex-shrink:0}
+.filter-field input,.filter-field select{background:transparent;color:#e8eeee;border:0;width:100%;min-width:0;outline:none;font-size:14px;appearance:none}
+.filter-field input::placeholder{color:#87989b}.filter-field select option{background:#111a1c}
+.filter-field.select:after{content:"";width:7px;height:7px;border-right:1px solid #b5c6c7;border-bottom:1px solid #b5c6c7;transform:rotate(45deg) translateY(-3px)}
+.clear{min-height:48px;padding:0 8px;border:0;background:none;color:#acbabb;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.career-content{padding-top:78px;padding-bottom:120px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(45px,5vw,90px);align-items:start}
+.results-head{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.results-head strong{font-size:15px;font-weight:590}.results-head em{font-style:normal;color:var(--accent)}.results-head span{font-size:12px;color:var(--sub)}
+.job-list{display:grid}.job{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:31px 4px;transition:background .2s}
+.job:hover{background:#0a1012}.job h3{font-size:19px;font-weight:570;line-height:1.45;letter-spacing:-.03em;margin:0 0 11px;color:var(--ink)}
+.job p{font-size:13px;color:#91a1a3;line-height:1.65;margin:0}
+.job-tags{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}.job-tags span{font-size:11px;border:1px solid #334244;padding:6px 10px;color:#b5c4c5;white-space:nowrap}
+.sample-label{font-size:11px;font-weight:500;color:var(--accent);border:1px solid #2d5258;padding:4px 7px;margin-left:10px;white-space:nowrap}
+.empty{padding:85px 16px;text-align:center;color:var(--muted)}.empty h3{font-size:20px;color:var(--ink)}
+.side-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px;font-size:13px;font-weight:650;letter-spacing:.05em}.side-title span{font-size:11px;color:var(--sub);font-weight:450}
+.side-stack{display:grid;gap:0}.side-card{display:block;padding:20px 0;border-bottom:1px solid var(--line)}.side-card:first-child{border-top:1px solid var(--line)}
+.side-card strong{font-size:14px;font-weight:560;line-height:1.6}.side-card time{display:block;font-size:11px;color:var(--sub);margin-top:12px}
+.side-foot{margin-top:37px;padding:25px;border:1px solid #2e4245;background:#0a1315}.side-foot strong{font-size:15px;font-weight:590}.side-foot p{font-size:13px;color:var(--muted);line-height:1.85}.side-foot a{font-size:13px;color:var(--accent)}
+.detail-page{display:none;padding-top:55px;padding-bottom:130px;min-height:75vh}.detail-page.active{display:block}.list-page.hidden{display:none}
+.detail-layout{display:grid;grid-template-columns:minmax(245px,290px) minmax(0,1fr);gap:clamp(55px,6vw,100px);align-items:start}
+.detail-left{position:sticky;top:118px;max-height:calc(100dvh - 138px);display:flex;flex-direction:column;min-width:0}
+.detail-back{display:inline-flex;align-items:center;align-self:start;margin:0 0 39px;background:none;border:0;color:#d9e3e3;font-size:14px;font-weight:560;padding:8px 0}
+.detail-list-label{font-size:13px;font-weight:590;margin:0 0 19px}.detail-list-label em{font-style:normal;color:var(--accent)}
+.detail-side-list{display:grid;gap:8px;overflow-y:auto;padding:0 8px 12px 0;scrollbar-width:thin}
+.detail-side-job{width:100%;border:1px solid #293739;background:#090e10;padding:19px;text-align:left;min-height:118px;transition:border-color .2s}
+.detail-side-job.is-active{border-color:#8fbcc0;background:#101b1d;box-shadow:inset 3px 0 0 var(--accent)}
+.detail-side-job:hover{border-color:#577f83}
+.detail-side-job .unit{display:block;font-size:11px;color:#8da1a3;margin-bottom:11px}
+.detail-side-job strong{display:block;font-size:15px;font-weight:570;line-height:1.5}
+.detail-side-job small{display:block;color:#91a4a5;font-size:12px;margin-top:15px}
+.detail-main{min-width:0}.detail-top{display:flex;justify-content:space-between;gap:28px;align-items:start;margin-bottom:30px}
+.detail-top h1{font-size:clamp(29px,2.55vw,40px);font-weight:590;line-height:1.3;letter-spacing:-.045em;margin:0 0 13px}
+.detail-sub{font-size:13px;line-height:1.7;color:#9caaad}.detail-controls{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.detail-icon-btn{display:grid;place-items:center;width:46px;height:46px;border:1px solid #34494c;background:#0a1113;color:#d7e2e3}
+.detail-icon-btn svg{width:20px;height:20px}.detail-apply{height:46px;min-width:126px;padding:0 19px;background:var(--accent);border:1px solid var(--accent);color:#06171a;font-weight:630;font-size:13px}
+.detail-apply:disabled{background:#2a3436;border-color:#2a3436;color:#a3afb0;opacity:.76}
+.detail-banner{position:relative;height:clamp(210px,21vw,295px);background:radial-gradient(ellipse at 75% 25%,rgba(20,113,121,.32),transparent 42%),linear-gradient(120deg,#071315,#0a2226 65%,#071519);border:1px solid #2b4e52;overflow:hidden;margin-bottom:60px}
+.detail-banner:before{content:"";position:absolute;right:9%;top:-105%;width:75%;aspect-ratio:1;border:1px solid rgba(158,219,229,.16);border-radius:50%;box-shadow:0 0 0 90px rgba(158,219,229,.035),0 0 0 180px rgba(158,219,229,.02)}
+.detail-banner:after{content:"";position:absolute;right:17%;bottom:-48%;width:33%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(66,175,183,.27),transparent 73%)}
+.banner-logo{position:absolute;left:36px;top:33px;color:#fff;font-size:25px;font-weight:590;letter-spacing:-.035em}.banner-bottom{position:absolute;left:36px;bottom:30px;color:#9bd9de;font-size:11px;letter-spacing:.13em}
+.detail-content{max-width:900px}.detail-section{margin-bottom:47px}
+.detail-section h2{font-size:21px;font-weight:590;line-height:1.45;letter-spacing:-.03em;margin:0 0 19px;color:#f4f6f6}
+.detail-section .long-copy,.detail-section li{font-size:15px;line-height:1.93;color:#b7c3c4;overflow-wrap:break-word}
+.detail-section .long-copy{margin:0;white-space:pre-line}.detail-section ul{margin:0;padding-left:21px}.detail-section li{padding-left:5px;margin-bottom:7px}
+.detail-divider{border:0;border-top:1px solid var(--line);margin:55px 0}
+.detail-footer-action{display:flex;align-items:center;gap:19px;padding-bottom:20px}.detail-footer-action .detail-apply{min-width:180px}
+.detail-note{font-size:12px;color:#8fa0a3;line-height:1.75}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#19373c;color:#e7f3f4;border:1px solid #426e73;padding:13px 18px;z-index:80;font-size:13px}
+.site-footer{background:#030505;border-top:1px solid var(--line);padding:45px 0 55px}.footer-inner{display:flex;justify-content:space-between;gap:30px;color:#94a4a6;font-size:12px}.footer-inner strong{font-size:18px;font-weight:590;color:#f3f6f6}.footer-inner p{line-height:1.8}.footer-inner a{color:#c8e3e4}
+@media(max-width:1150px){.header__inner{grid-template-columns:130px minmax(0,1fr) 100px;gap:12px;padding-inline:24px}.header .brand{width:130px}.nav{gap:12px}.nav a{font-size:12px}.filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}.filters .search{grid-column:1/-1}.content-grid{grid-template-columns:minmax(0,1fr) 255px;gap:38px}.detail-layout{grid-template-columns:215px minmax(0,1fr);gap:35px}}
+@media(max-width:850px){.header{height:72px}.header__inner{display:flex;justify-content:space-between;padding-inline:22px}.header .brand{width:135px}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050808;border-top:1px solid #273537;max-height:calc(100dvh - 72px);overflow-y:auto;padding:20px 22px 32px}.nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0}.nav>a,.nav-product>a,.nav-contact>a{display:flex;min-height:48px;font-size:17px}.nav-product,.nav-contact{width:100%}.nav-product__submenu,.nav-contact__submenu{position:static;display:flex;transform:none;opacity:1;visibility:visible;pointer-events:auto;background:transparent;border:0;padding:0 0 10px 15px}.menu-toggle{display:block}.header__end{margin-left:auto}.hero-inner{padding-top:75px;padding-bottom:65px}.content-grid{grid-template-columns:1fr}.sidebar{border-top:1px solid var(--line);padding-top:32px}.detail-layout{grid-template-columns:minmax(0,1fr);gap:24px}.detail-left{position:static;max-height:none}.detail-back{margin-bottom:15px}.detail-list-label{display:none}.detail-side-list{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 0 12px}.detail-side-job{flex:0 0 210px;scroll-snap-align:start}.detail-banner{margin-bottom:42px}}
+@media(max-width:600px){:root{--gutter:20px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.filters .search{grid-column:1/-1}.clear{min-height:50px}.hero h1{font-size:clamp(30px,7vw,38px)}.hero p{font-size:14px}.career-content{padding-block:55px 85px}.results-head{align-items:start}.job{grid-template-columns:1fr;gap:13px}.job-tags{justify-content:start}.detail-top{flex-direction:column;gap:17px}.detail-top h1{font-size:28px}.detail-controls{width:100%}.detail-controls .detail-apply{flex:1}.detail-side-job{flex-basis:190px}.detail-banner{height:205px}.banner-logo{left:22px;top:23px}.banner-bottom{left:22px}.detail-section .long-copy,.detail-section li{font-size:14px}.footer-inner{flex-direction:column}}
+@media(max-width:440px){.filters{grid-template-columns:1fr}.filters .search{grid-column:auto}.hero-inner{padding-top:60px}.hero h1{font-size:30px}.detail-footer-action{flex-direction:column;align-items:stretch}.detail-footer-action .detail-apply{width:100%}}
+
+/* Careers QA v3 — explicit contrast, detail containment and real News cards */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.detail-page,.detail-layout,.detail-main,.detail-top,.detail-content,.detail-section{min-width:0;max-width:100%;box-sizing:border-box}
+.detail-page{width:100%;max-width:var(--max);overflow:visible}
+.detail-layout{grid-template-columns:minmax(238px,280px) minmax(0,1fr);gap:clamp(28px,4vw,72px);width:100%}
+.detail-side-job{color:#eef3f3!important;font-family:inherit;text-align:left;min-width:0}
+.detail-side-job strong{color:#f3f6f6!important;font-weight:590!important;overflow-wrap:break-word}
+.detail-side-job .unit,.detail-side-job small{color:#a4b6b9!important}
+.detail-side-job.is-active strong{color:#fff!important}
+.detail-side-job:focus-visible{outline:2px solid #9edbe5;outline-offset:2px}
+.detail-top{min-width:0;max-width:100%;flex-wrap:wrap}
+.detail-top>div:first-child{flex:1 1 360px;min-width:0}
+.detail-top h1{overflow-wrap:break-word;word-break:keep-all}
+.detail-controls{flex-wrap:wrap;max-width:100%;min-width:0}
+.detail-banner{width:100%;max-width:100%;overflow:hidden}
+.detail-content{max-width:850px;width:100%;min-width:0}
+.detail-section .long-copy,.detail-section li{overflow-wrap:break-word;word-break:keep-all}
+.side-card{color:#edf3f3;transition:color .2s,border-color .2s;min-width:0}
+.side-card:hover,.side-card:focus-visible{color:#9edbe5;border-color:#56797d}
+.side-card strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:inherit;font-size:14px;font-weight:570;line-height:1.65;letter-spacing:-.018em}
+.side-card time{font-size:11px;line-height:1.5;color:#9caaad}
+.sidebar .side-title{gap:14px;align-items:center}
+.sidebar .side-title a{font-size:12px;font-weight:450;color:#9edbe5;letter-spacing:0}
+.sidebar .side-title a:hover{text-decoration:underline;text-underline-offset:4px}
+.sidebar .side-stack{min-height:120px}
+.sidebar .side-status{font-size:13px;line-height:1.8;color:#91a3a5;padding:24px 0}
+@media(max-width:1100px){.detail-layout{grid-template-columns:230px minmax(0,1fr);gap:26px}.detail-top>div:first-child{flex-basis:280px}}
+@media(max-width:850px){.detail-layout{grid-template-columns:minmax(0,1fr)}.detail-side-list{width:100%}.detail-main{width:100%}.detail-top>div:first-child{flex-basis:100%}}
+@media(max-width:600px){.detail-top{gap:14px}.detail-top h1{font-size:clamp(25px,7vw,31px)}.detail-banner{height:190px}.detail-section .long-copy,.detail-section li{font-size:14px;line-height:1.85}.side-card strong{font-size:14px}}
+
+/* Careers visual refinement: crisp editorial type and custom select controls */
+:root{--ink:#f8fafa;--muted:#c5d0d1;--sub:#9eadb0;--accent:#a9e5e9;--line:rgba(215,237,238,.17)}
+.hero{overflow:visible;z-index:4}
+.hero-inner{padding-top:91px;padding-bottom:84px}
+.hero h1{font-size:clamp(35px,3.25vw,49px);font-weight:640;line-height:1.28;letter-spacing:-.044em}
+.hero p{color:#c3d2d3;font-size:15px;line-height:1.85}
+.hero-eyebrow{font-weight:700;letter-spacing:.13em}
+.filters{position:relative;z-index:6;gap:11px}
+.filter-field{min-height:54px;border-radius:11px;border-color:#405155;background:#111c1f;transition:border-color .2s,box-shadow .2s,background .2s}
+.filter-field:focus-within{border-color:#a9e5e9;box-shadow:0 0 0 2px rgba(169,229,233,.13);background:#132126}
+.filter-field input,.filter-field select{font-size:14px;font-weight:530;color:#f0f5f5}
+.filter-field input::placeholder{color:#a6b5b7}
+.filter-field.select:after{display:none}
+.filter-field.select{display:block;padding:0;position:relative;overflow:visible}
+.filter-field.select select{width:100%;height:54px;padding-inline:16px;cursor:pointer;color:#f0f5f5;border-radius:11px}
+.filter-field.select select option{background:#111b1e;color:#eaf3f3}
+.filter-field.select.is-enhanced select{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.tc-select-trigger{width:100%;min-height:54px;border:0;background:transparent;color:#eff6f6;padding:0 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;font-size:14px;font-weight:560}
+.tc-select-trigger .select-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-select-trigger svg{width:17px;height:17px;stroke:#a7babc;flex-shrink:0;transition:transform .18s ease}
+.filter-field.select.is-open{z-index:20;border-color:#8ccfd3;box-shadow:0 0 0 2px rgba(169,229,233,.12)}
+.filter-field.select.is-open .tc-select-trigger svg{transform:rotate(180deg)}
+.tc-select-menu{position:absolute;left:0;right:0;top:calc(100% + 9px);background:#172326;border:1px solid #506569;border-radius:12px;padding:7px;box-shadow:0 20px 44px rgba(0,0,0,.45);z-index:50;min-width:100%;max-height:260px;overflow:auto;scrollbar-width:thin}
+.tc-select-menu[hidden]{display:none!important}
+.tc-select-option{display:flex;width:100%;min-height:43px;padding:10px 11px;border:0;border-radius:8px;background:none;color:#d4dfe0;text-align:left;align-items:center;justify-content:space-between;gap:12px;line-height:1.5;font-size:14px}
+.tc-select-option:hover,.tc-select-option.is-focused{background:#294145;color:#fff}
+.tc-select-option[aria-selected="true"]{color:#a9e5e9;font-weight:650}
+.tc-select-option[aria-selected="true"]:after{content:"✓";color:#a9e5e9;font-weight:700}
+.clear{color:#c5d2d4;font-size:13px;font-weight:550}
+.results-head strong{font-size:16px;font-weight:630;color:#f3f8f8}
+.results-head span{color:#a6b5b7;font-size:13px}
+.job{padding-block:29px}
+.job h3{font-size:19px;line-height:1.5;font-weight:630;color:#f5f9f9}
+.job p{font-size:13px;color:#acbbbc}
+.job-tags span{border-radius:99px;background:#172225;border-color:#263b3e;color:#b8c9ca;font-weight:560}
+.side-title{font-size:14px;font-weight:680}
+.side-card{padding:21px 0}
+.side-card strong{font-size:15px;font-weight:610;color:#f0f5f5;line-height:1.6}
+.side-foot{border-radius:14px;background:#111b1d;padding:25px 23px}
+.side-foot p{color:#b0bfc1}
+.detail-side-job{border-radius:12px;background:#0e1719;border-color:#334346}
+.detail-side-job.is-active{background:#132326}
+.detail-side-job strong{font-size:15px!important;font-weight:620!important}
+.detail-top h1{font-weight:640}
+.detail-section h2{font-weight:640}
+.detail-section .long-copy,.detail-section li{color:#c5d0d1}
+.detail-icon-btn,.detail-apply{border-radius:9px}
+.detail-banner{border-radius:13px}
+.sample-label{border-radius:99px}
+@media(max-width:1100px){.filters{gap:10px}}
+@media(max-width:600px){.hero-inner{padding-top:65px;padding-bottom:63px}.hero h1{font-size:clamp(29px,7vw,37px)}.filters{gap:9px}.filter-field,.tc-select-trigger{min-height:52px}.tc-select-menu{max-height:230px}.job h3{font-size:18px}.results-head{flex-wrap:wrap}}
+
+/* Terracle Careers — square geometry and restrained job-hover system. */
+:where(.filter-field,.filter-field.select,.tc-select-trigger,.tc-select-menu,.tc-select-option,.job-tags span,.sample-label,.side-foot,.detail-side-job,.detail-icon-btn,.detail-apply,.detail-banner,.detail-side-list,.side-card,.toast,.detail-banner,.header-action){border-radius:0!important}
+.detail-side-job{
+ position:relative;
+ border:1px solid #2b3d40;
+ background:#0c1416;
+ box-shadow:none!important;
+ color:#eff5f5;
+ padding:20px 22px;
+ transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;
+}
+.detail-side-job::before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+ background:transparent;transition:background-color .2s ease;
+}
+.detail-side-job:hover{
+ background:#142124!important;
+ border-color:#65888b!important;
+ box-shadow:none!important;
+}
+.detail-side-job:hover::before{background:#658e91}
+.detail-side-job.is-active,
+.detail-side-job.is-active:hover{
+ background:#102023!important;
+ border-color:#8fc9cd!important;
+ box-shadow:none!important;
+}
+.detail-side-job.is-active::before{background:#9edbe5;width:3px}
+.detail-side-job strong{color:#f6f8f8!important;line-height:1.48}
+.detail-side-job:hover strong{color:#fff!important}
+.detail-side-job .unit{color:#aebec0!important}
+.detail-side-job small{color:#a5b6b8!important}
+.detail-side-job:focus-visible{outline:2px solid #9edbe5;outline-offset:2px}
+.job:hover{background:#101a1c!important}
+.job:hover h3{color:#b1e8ea!important}
+.job{transition:background-color .2s ease}
+.tc-select-option:hover,.tc-select-option.is-focused{background:#26393d}
+@media(hover:none){.detail-side-job:hover{border-color:#2b3d40!important;background:#0c1416!important}.detail-side-job.is-active:hover{border-color:#8fc9cd!important;background:#102023!important}}
+
+/* Application route — editorial form, client-side email handoff only */
+.filters .clear{min-height:54px;padding:0 17px;border:1px solid #405155;color:#d7e3e4;background:#111c1f;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s}
+.filters .clear:hover{background:#1b3034;border-color:#8dc7ca;color:#fff}
+.filters .clear svg{width:15px;height:15px;stroke:currentColor}
+.apply-page{display:none;min-height:75vh;padding-block:72px 120px}
+.apply-page.active{display:block}
+.apply-shell{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(36px,5vw,90px);align-items:start;max-width:1430px}
+.apply-top{margin-bottom:40px}
+.apply-top .apply-eyebrow{font-size:11px;color:#9edbe5;letter-spacing:.12em;font-weight:650;margin-bottom:14px}
+.apply-top h1{font-size:clamp(31px,3vw,43px);font-weight:620;letter-spacing:-.045em;line-height:1.32;margin:0 0 12px}
+.apply-top p{font-size:14px;color:#b5c2c3;line-height:1.8}
+.apply-form{width:100%;min-width:0}
+.apply-form section{border-top:1px solid rgba(255,255,255,.16);padding:31px 0 35px}
+.apply-form h2{font-size:20px;font-weight:620;margin:0 0 20px;letter-spacing:-.03em}
+.apply-form .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.apply-form label{display:block;min-width:0;font-size:13px;font-weight:560;color:#e8eeee;line-height:1.5}
+.apply-form .required{color:#9edbe5}
+.apply-form :is(input,textarea,select){display:block;width:100%;min-width:0;margin-top:9px;border:1px solid #45585c;background:#0c1517;color:#f5faf9;border-radius:0;padding:13px 15px;font-size:15px;font-weight:430;outline:0;line-height:1.55}
+.apply-form input,.apply-form select{min-height:50px}
+.apply-form textarea{min-height:146px;resize:vertical}
+.apply-form :is(input,textarea,select):focus{border-color:#9edbe5;box-shadow:0 0 0 2px rgba(158,219,229,.13)}
+.apply-form :is(input,textarea)::placeholder{color:#829598}
+.apply-form .full{grid-column:1/-1}
+.apply-form .form-help{font-size:12px;color:#98a9ab;line-height:1.75;margin:9px 0 0}
+.apply-form .consent-label{display:flex;align-items:flex-start;gap:12px;font-weight:450;line-height:1.85;color:#c9d3d4}
+.apply-form .consent-label input{flex:0 0 18px;width:18px;min-height:18px;height:18px;margin:4px 0 0;accent-color:#9edbe5}
+.apply-form .form-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.apply-form .form-buttons button{min-height:50px;padding:0 24px;border:1px solid #9edbe5;background:#9edbe5;color:#082025;font-weight:650}
+.apply-form .form-buttons button.secondary{background:transparent;border-color:#45585c;color:#dce6e6}
+.apply-form .form-buttons button:hover{filter:brightness(1.08)}
+.apply-summary{position:sticky;top:117px;border:1px solid #35494c;padding:28px;background:#0a1315}
+.apply-summary .summary-eyebrow{font-size:11px;letter-spacing:.1em;color:#9edbe5}
+.apply-summary h3{font-size:21px;line-height:1.45;margin:15px 0;font-weight:590}
+.apply-summary p,.apply-summary li{font-size:13px;line-height:1.8;color:#a6b7ba}
+.apply-summary ul{padding-left:18px}
+.apply-notice{border-left:2px solid #9edbe5;padding:16px 18px;background:#0e1d20;margin:20px 0;font-size:13px;line-height:1.8;color:#d3dfdf}
+@media(max-width:920px){.apply-shell{grid-template-columns:minmax(0,1fr)}.apply-summary{position:static}}
+@media(max-width:600px){.apply-page{padding-block:48px 80px}.apply-form .form-grid{grid-template-columns:minmax(0,1fr)}.apply-top{margin-bottom:28px}.apply-form section{padding-block:25px}.apply-form h2{font-size:19px}.apply-form .form-buttons button{flex:1 1 100%}}
+
+/* Unified Careers application: one shared hero and role selection. */
+.apply-page{padding-top:32px}
+.apply-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(58px,7vw,100px) clamp(25px,4.5vw,76px);
+ margin:0 0 clamp(45px,6vw,76px);
+ border:1px solid #273e41;background:linear-gradient(105deg,#071012 8%,#0d2529 75%,#0a171a);
+}
+.apply-hero:before{content:"";position:absolute;right:-8%;top:-76%;width:55%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(158,219,229,.18);box-shadow:0 0 0 75px rgba(158,219,229,.025),0 0 0 150px rgba(158,219,229,.017);z-index:-1}
+.apply-hero-label{font-size:11px;font-weight:650;letter-spacing:.13em;color:#9edbe5}
+.apply-hero h1{font-size:clamp(29px,3.15vw,47px);line-height:1.32;letter-spacing:-.048em;font-weight:620;margin:23px 0 19px}
+.apply-hero p{font-size:15px;line-height:1.85;color:#bdcbcd;max-width:730px;margin:0}
+.apply-shell{max-width:none}
+.apply-top h1{font-size:clamp(26px,2.5vw,35px)}
+.apply-top{margin-bottom:27px}
+.apply-form #applyPosition{border-color:#729ba0;background:#102025;color:#f5fbfb;cursor:pointer}
+.apply-form #applyPosition option{background:#0c181a;color:#f2f7f7}
+.hero-apply-link{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#b6e8ea;border:1px solid #52888c;min-height:46px;padding:0 22px;font-size:13px;font-weight:590;margin:0 0 25px;transition:background .2s,border-color .2s}
+.hero-apply-link:hover{background:#153136;border-color:#a1dfe2;color:#fff}
+@media(max-width:600px){.apply-hero{padding:52px 22px;margin-bottom:37px}.apply-hero h1{font-size:29px}.apply-hero p{font-size:14px}}
+
+/* Expanded position details follow Terracle editorial hierarchy. */
+.detail-content .detail-section{margin-bottom:clamp(42px,4vw,60px)}
+.detail-content .detail-section h2{font-size:clamp(19px,1.6vw,23px);font-weight:640;line-height:1.45;margin-bottom:20px}
+.detail-content .detail-section .long-copy{font-size:15px;line-height:1.95;white-space:pre-line;color:#c5d0d1}
+.detail-content .detail-section li{font-size:15px;line-height:1.87;margin-bottom:9px;color:#c5d0d1}
+.detail-content .detail-secondary{color:#9fb1b3;font-size:13px;line-height:1.8;margin:18px 0 0}
+.career-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #35494b}
+.career-process span{display:flex;align-items:center;min-height:76px;padding:15px;font-size:13px;line-height:1.55;font-weight:590;border-right:1px solid #35494b;color:#e6efef}
+.career-process span:last-child{border-right:0}
+.career-process span:before{content:"";width:5px;height:5px;flex:0 0 5px;margin-right:10px;background:#9edbe5}
+@media(max-width:640px){.career-process{grid-template-columns:repeat(2,minmax(0,1fr))}.career-process span:nth-child(2){border-right:0}.career-process span:nth-child(-n+2){border-bottom:1px solid #35494b}.detail-content .detail-section li{font-size:14px}}
+
+/* Careers application: branded dropdowns with native validation preserved. */
+.apply-form .apply-select-wrap{position:relative;min-width:0;margin-top:9px}
+.apply-form .apply-select-wrap>select{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:1px;padding:0;opacity:0;pointer-events:none;z-index:-1}
+.apply-form .apply-select-trigger{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid #52696c;background:#0d1a1d;color:#f1f8f8;text-align:left;font-size:15px;font-weight:510}
+.apply-form .apply-select-trigger.is-placeholder{color:#a3b4b6}
+.apply-form .apply-select-trigger:hover,.apply-form .apply-select-wrap.is-open .apply-select-trigger{border-color:#9edbe5;background:#14262a}
+.apply-form .apply-select-trigger:focus-visible{outline:2px solid #9edbe5;outline-offset:2px}
+.apply-form .apply-select-trigger.is-invalid{border-color:#e4b8a0}
+.apply-form .apply-select-arrow{width:9px;height:9px;flex:0 0 9px;border-right:1.6px solid #acc5c8;border-bottom:1.6px solid #acc5c8;transform:rotate(45deg) translateY(-3px)}
+.apply-form .apply-select-wrap.is-open .apply-select-arrow{transform:rotate(225deg) translateY(-2px)}
+.apply-form .apply-select-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:25;padding:6px;border:1px solid #506b70;background:#152326;box-shadow:0 18px 40px rgba(0,0,0,.45);max-height:290px;overflow-y:auto;scrollbar-width:thin}
+.apply-form .apply-select-menu[hidden]{display:none}
+.apply-form .apply-select-option{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;padding:10px 13px;border:0;background:transparent;color:#dce8e9;text-align:left;font-size:14px;line-height:1.5;white-space:normal}
+.apply-form .apply-select-option:hover:not(:disabled),.apply-form .apply-select-option.is-focused:not(:disabled){background:#294247;color:#fff}
+.apply-form .apply-select-option[aria-selected=true]{color:#a9e5e9;font-weight:650}
+.apply-form .apply-select-option[aria-selected=true]:after{content:"✓";margin-left:12px;color:#a9e5e9}
+.apply-form .apply-select-option:disabled{opacity:.4;cursor:not-allowed}
+.career-process span:before{width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;margin-right:12px!important}
+.apply-form #submitApplyDemo{min-width:170px}
+
+/* Careers detail editorial QA: NHN reference proportions, Terracle visual language. */
+@media(min-width:1101px){
+ .detail-page{max-width:1700px;padding-top:clamp(46px,4vw,66px);padding-bottom:145px}
+ .detail-layout{
+  grid-template-columns:minmax(265px,310px) minmax(0,1fr)!important;
+  column-gap:clamp(54px,5.8vw,112px)!important;
+  align-items:start;
+ }
+ .detail-left{top:118px;max-height:calc(100dvh - 142px)}
+ .detail-main{min-width:0}
+ .detail-content{max-width:960px!important;width:100%}
+ .detail-side-list{gap:10px}
+ .detail-side-job{min-height:105px;padding:18px 21px!important}
+}
+.detail-back{font-size:14px;font-weight:590;line-height:1.6;margin-bottom:34px}
+.detail-list-label{font-size:14px;font-weight:610;line-height:1.5;margin-bottom:18px}
+.detail-side-job .unit{font-size:11px;line-height:1.6;letter-spacing:.01em;margin-bottom:10px}
+.detail-side-job strong{font-size:16px!important;font-weight:620!important;line-height:1.48!important;letter-spacing:-.02em}
+.detail-side-job small{font-size:12px;line-height:1.6;margin-top:13px}
+.detail-top{margin-bottom:35px;gap:25px}
+.detail-top h1{font-size:clamp(31px,2.75vw,43px);line-height:1.26;font-weight:640;letter-spacing:-.038em;margin-bottom:13px}
+.detail-sub{font-size:14px;line-height:1.7;color:#acbbbd}
+.detail-banner{height:clamp(225px,20vw,300px);margin-bottom:60px}
+.detail-content{max-width:960px}
+.detail-content .detail-section{margin-bottom:clamp(47px,4.5vw,66px)}
+.detail-content .detail-section h2{font-size:clamp(21px,1.45vw,24px);font-weight:640;line-height:1.44;letter-spacing:-.024em;margin-bottom:21px;color:#f5f8f8}
+.detail-content .detail-section .long-copy,
+.detail-content .detail-section li{
+ font-size:16px;line-height:1.95;letter-spacing:-.006em;
+ color:#c9d3d4;overflow-wrap:break-word;
+}
+.detail-content .detail-section ul{padding-left:22px}
+.detail-content .detail-section li{margin-bottom:10px;padding-left:4px}
+.detail-content .detail-secondary{font-size:14px;line-height:1.85;color:#a5b5b7}
+.detail-content .detail-divider{margin-block:65px}
+.detail-content .career-process span{font-size:14px;min-height:83px}
+.detail-content .detail-footer-action{padding-block:10px 26px}
+@media(min-width:851px) and (max-width:1100px){
+ .detail-layout{grid-template-columns:minmax(215px,245px) minmax(0,1fr);gap:clamp(25px,3.5vw,48px)}
+ .detail-side-job{padding:17px!important;min-height:98px}
+ .detail-content .detail-section .long-copy,.detail-content .detail-section li{font-size:15px;line-height:1.88}
+ .detail-top h1{font-size:clamp(29px,3vw,36px)}
+}
+@media(max-width:850px){
+ .detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+ .detail-side-job{min-height:108px;padding:17px!important}
+ .detail-top h1{font-size:clamp(28px,5vw,35px)}
+ .detail-banner{margin-bottom:43px}
+ .detail-content .detail-section .long-copy,.detail-content .detail-section li{font-size:15px;line-height:1.87}
+}
+@media(max-width:480px){
+ .detail-page{padding-top:30px;padding-bottom:85px}
+ .detail-side-job{flex-basis:205px}
+ .detail-side-job strong{font-size:14px!important}
+ .detail-top h1{font-size:28px}
+ .detail-content .detail-section{margin-bottom:40px}
+ .detail-content .detail-section h2{font-size:20px;margin-bottom:15px}
+ .detail-content .detail-section .long-copy,.detail-content .detail-section li{font-size:14px;line-height:1.87}
+}
+
+/* TERRACLE CAREERS hero · taller layout, adjusted artwork and subtle hover */
+.hero{
+ position:relative;
+ isolation:isolate;
+ overflow:visible;
+ background:#061013!important;
+}
+.hero-backdrop{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ z-index:-1;
+ pointer-events:none;
+}
+.hero-backdrop::before{
+ content:"";
+ position:absolute;
+ inset:-2%;
+ background-image:url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-094011-rectangle-3956-1ce14501.webp");
+ background-repeat:no-repeat;
+ background-size:cover;
+ background-position:center 70%;
+ transform:scale(1);
+ transform-origin:center 58%;
+ transition:transform .9s cubic-bezier(.2,.72,.22,1),filter .7s ease;
+ will-change:transform;
+}
+.hero-backdrop::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,rgba(0,5,7,.82) 0%,rgba(0,5,7,.57) 43%,rgba(0,5,7,.14) 100%);
+}
+.hero:hover .hero-backdrop::before{transform:scale(1.035);filter:brightness(1.06)}
+.hero::before,.hero::after{display:none!important}
+.hero-inner{
+ position:relative;
+ padding-top:clamp(110px,8.5vw,150px);
+ padding-bottom:clamp(112px,8.5vw,150px);
+}
+.hero h1{max-width:940px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.18)}
+.hero p{color:#e0e9e9}
+@media(max-width:760px){
+ .hero-backdrop::before{background-position:62% 65%}
+ .hero-backdrop::after{background:linear-gradient(90deg,rgba(0,5,7,.85),rgba(0,5,7,.4))}
+ .hero-inner{padding-top:92px;padding-bottom:96px}
+}
+@media(max-width:480px){
+ .hero-backdrop::before{background-position:65% 64%}
+ .hero-inner{padding-top:82px;padding-bottom:90px}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+ .hero-backdrop::before{transition:none;will-change:auto}
+ .hero:hover .hero-backdrop::before{transform:none;filter:none}
+}
+
+/* Careers monochrome refinement — pure white accents over charcoal UI. */
+:root{--accent:#f5f7f7;--ink:#f8f9f9;--muted:#c3c8c9;--sub:#999fa1;--line:rgba(255,255,255,.16)}
+.results-head strong em,.detail-list-label em{color:#fff}
+.job-tags span{background:#171b1d!important;border:1px solid #41494b!important;color:#e3e6e6!important;font-weight:540}
+.sample-label{background:transparent!important;border:1px solid #677174!important;color:#e4e7e8!important;font-weight:550}
+.sidebar .side-title a,.side-foot a{color:#eff2f2!important}
+.sidebar .side-title a:hover,.side-foot a:hover{color:#fff!important;text-decoration:underline;text-underline-offset:4px}
+.sidebar .side-title,.side-card strong{color:#f4f5f5}
+.side-foot{background:#101416;border-color:#3a4244}
+.side-foot strong{color:#fff}
+.filter-field,.filter-field.select{background:#111618;border-color:#434b4d}
+.filter-field:focus-within,.filter-field.select.is-open{border-color:#f0f3f3!important;box-shadow:0 0 0 1px rgba(255,255,255,.16)!important}
+.filter-field .tc-select-trigger{color:#f5f6f6}
+.tc-select-menu,.apply-form .apply-select-menu{background:#1a1e20!important;border-color:#5a6466!important}
+.tc-select-option:hover,.tc-select-option.is-focused,.apply-form .apply-select-option:hover:not(:disabled),.apply-form .apply-select-option.is-focused:not(:disabled){background:#353b3e!important;color:#fff!important}
+.tc-select-option[aria-selected=true],.tc-select-option[aria-selected=true]:after,.apply-form .apply-select-option[aria-selected=true],.apply-form .apply-select-option[aria-selected=true]:after{color:#fff!important}
+.clear,.filters .clear{background:#14191b;border-color:#454d50;color:#f3f4f4}
+.filters .clear:hover{background:#252b2e;border-color:#fff}
+.job:hover{background:#151a1c!important}
+.job:hover h3{color:#fff!important}
+.detail-side-job{background:#0e1315;border-color:#343d40}
+.detail-side-job:hover{background:#1b2225!important;border-color:#8d9699!important}
+.detail-side-job:hover::before{background:#fff!important}
+.detail-side-job.is-active,.detail-side-job.is-active:hover{background:#20282b!important;border-color:#c3c9ca!important}
+.detail-side-job.is-active::before{background:#fff!important}
+.detail-side-job strong{color:#f5f6f6!important}
+.detail-apply,.apply-form .form-buttons button:not(.secondary){background:#f5f5f5!important;border-color:#f5f5f5!important;color:#101517!important}
+.detail-apply:hover:not(:disabled),.apply-form .form-buttons button:not(.secondary):hover{background:#fff!important}
+.detail-apply:disabled{background:#303537!important;color:#9ca3a5!important;border-color:#303537!important}
+.detail-icon-btn{background:#14191b;border-color:#50595c;color:#f5f6f6}
+.detail-icon-btn:hover{border-color:#fff}
+.detail-banner{border-color:#343e41}
+.banner-bottom,.apply-hero-label,.apply-top .apply-eyebrow,.apply-summary .summary-eyebrow{color:#fff}
+.career-process span:before{background:#fff!important}
+.apply-form .required{color:#fff}
+.apply-form :is(input,textarea,select):focus,.apply-form .apply-select-trigger:hover,.apply-form .apply-select-wrap.is-open .apply-select-trigger{border-color:#f5f5f5!important}
+.apply-form .apply-select-trigger:focus-visible{outline-color:#f5f5f5}
+.apply-notice{border-left-color:#fff;background:#151a1c}
+.apply-form .consent-label input{accent-color:#f5f5f5}
+.hero-apply-link{color:#fff;border-color:#858e90}
+.hero-apply-link:hover{background:#252b2e;border-color:#fff}
+:where(.job,.detail-side-job,.side-card,.clear,.tc-select-trigger,.tc-select-menu,.tc-select-option,.detail-apply,.detail-icon-btn,.sample-label,.job-tags span,.side-foot){border-radius:0!important}
+
+/* Careers readability QA: larger metadata and better hierarchy across job list */
+.results-head{gap:24px;padding-bottom:26px}
+.results-head strong{font-size:17px!important;font-weight:640!important;line-height:1.5;color:#f7f8f8}
+.results-head span{font-size:14px!important;line-height:1.65;color:#b5bfc1!important}
+.job{padding-block:32px!important;min-height:120px;gap:26px}
+.job h3{font-size:clamp(19px,1.23vw,22px)!important;font-weight:640!important;line-height:1.45!important;margin-bottom:12px!important}
+.job p{font-size:15px!important;line-height:1.7!important;color:#c0cbcd!important;letter-spacing:-.01em}
+.job-tags{gap:9px;align-items:center}
+.job-tags span{font-size:13px!important;font-weight:570!important;line-height:1.45!important;padding:8px 12px!important;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+.sample-label{font-size:12px!important;padding:6px 9px!important;line-height:1.4!important}
+.sidebar .side-title{font-size:15px!important;line-height:1.5}
+.sidebar .side-title a{font-size:13px!important}
+.side-card strong{font-size:15px!important;line-height:1.65!important}
+.side-card time{font-size:12px!important;line-height:1.6!important;color:#aab6b8!important}
+@media(max-width:760px){
+ .results-head{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .job{min-height:110px;padding-block:27px!important;gap:14px}
+ .job h3{font-size:19px!important}
+ .job p{font-size:14px!important}
+ .job-tags span{font-size:12px!important;padding:7px 10px!important;min-height:32px}
+ .results-head span{font-size:13px!important}
+}
+
+/* Terracle brand CTA — apply buttons only */
+.detail-controls .detail-apply:not(:disabled),
+.detail-footer-action .detail-apply:not(:disabled){
+ background:#9edbe5!important;
+ border-color:#9edbe5!important;
+ color:#07181b!important;
+ transition:background-color .2s ease,border-color .2s ease!important;
+}
+.detail-controls .detail-apply:not(:disabled):hover,
+.detail-footer-action .detail-apply:not(:disabled):hover{
+ background:#c1eef1!important;
+ border-color:#c1eef1!important;
+}
+.detail-controls .detail-apply:disabled,
+.detail-footer-action .detail-apply:disabled{
+ background:#303537!important;
+ border-color:#303537!important;
+ color:#a3abad!important;
+}
+
+/* 2026-11-27 Careers detailed art direction — supplied image pair */
+.detail-banner.detail-banner--careers{
+ width:100%!important;
+ height:auto!important;
+ aspect-ratio:auto!important;
+ max-height:none!important;
+ background:#101010!important;
+ border:0!important;
+ margin-bottom:clamp(36px,4.2vw,60px)!important;
+ overflow:hidden;
+}
+.detail-banner.detail-banner--careers::before,
+.detail-banner.detail-banner--careers::after{display:none!important}
+.detail-banner--careers img,
+.detail-about-image img{
+ display:block;
+ width:100%;
+ height:auto;
+ max-width:100%;
+ object-fit:contain;
+}
+.detail-banner--careers img{transition:transform .65s cubic-bezier(.2,.7,.22,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .detail-banner--careers:hover img{transform:scale(1.012)}
+}
+.detail-about-image{
+ width:100%;
+ max-width:100%;
+ margin:0 0 clamp(45px,5vw,74px);
+ border:0;
+ overflow:hidden;
+ background:#030505;
+}
+.detail-about-image img{object-fit:contain}
+.detail-about-image+.detail-content{width:100%;max-width:960px}
+@media(max-width:850px){
+ .detail-banner.detail-banner--careers{margin-bottom:24px!important}
+ .detail-about-image{margin-bottom:42px}
+}
+@media(prefers-reduced-motion:reduce){.detail-banner--careers img{transition:none}}
+
+/* One recruitment visual, followed by an editorial letter outside the image. */
+.detail-banner.detail-banner--careers{margin-bottom:clamp(48px,5.5vw,82px)!important}
+.detail-banner--careers+.detail-content{width:100%;max-width:960px}
+.career-letter{max-width:900px}
+.career-letter p{font-size:15px;line-height:1.98;color:#bec9ca;margin:0 0 23px;white-space:pre-line;overflow-wrap:break-word}
+.career-letter .career-letter__lead{font-size:clamp(17px,1.3vw,20px);font-weight:580;line-height:1.7;color:#f1f4f4;margin-bottom:28px}
+.career-letter .career-letter__closing{margin-top:30px;color:#e8eeee}
+.detail-content>.detail-section:first-child{margin-bottom:clamp(55px,6vw,88px);padding-bottom:clamp(38px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.14)}
+.detail-content>.detail-section:first-child h2{font-size:clamp(23px,2vw,30px);margin-bottom:28px}
+@media(max-width:600px){.detail-banner.detail-banner--careers{margin-bottom:36px!important}.career-letter p{font-size:14px;line-height:1.88}.career-letter .career-letter__lead{font-size:17px}}
+
+/* 2026-11-27 CAREERS main visual: show the complete supplied hiring artwork without cropping. */
+#listPage .hero{display:flex;flex-direction:column;background:#030505!important;overflow:visible;isolation:isolate}
+#listPage .hero-backdrop{position:relative!important;inset:auto!important;z-index:0;width:100%;height:auto;overflow:hidden;pointer-events:none;background:#111!important}
+#listPage .hero-backdrop::before,#listPage .hero-backdrop::after{content:none!important;display:none!important}
+#listPage .hero-backdrop .hero-art{display:block;width:100%;height:auto;object-fit:contain;max-width:100%;transform:none!important;filter:none!important}
+#listPage .hero:hover .hero-backdrop .hero-art{transform:none!important;filter:none!important}
+#listPage .hero-inner{padding-top:26px!important;padding-bottom:clamp(44px,4.5vw,66px)!important;position:relative;z-index:6}
+#listPage .hero-inner>h1,#listPage .hero-inner>p{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#listPage .filters{margin:0;max-width:100%}
+@media(max-width:760px){#listPage .hero-inner{padding-top:19px!important;padding-bottom:42px!important}}
+@media(max-width:480px){#listPage .hero-inner{padding-top:15px!important;padding-bottom:34px!important}}
+/* Hiring journey: four linked circles, with a clear title/body hierarchy. */
+.detail-content .detail-section h2{font-size:clamp(20px,1.55vw,23px)!important;font-weight:640!important;line-height:1.42;letter-spacing:-.03em}
+.detail-content .detail-section .long-copy,.detail-content .detail-section li{line-height:1.87;color:#cbd3d4}
+.detail-content .detail-secondary{font-size:13px;line-height:1.8;color:#abb6b7;max-width:820px}
+.detail-content .career-process{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border:0;padding:18px 0 28px;counter-reset:stage}
+.detail-content .career-process::before{content:"";position:absolute;left:12.5%;right:12.5%;top:50%;height:1px;background:#687174;transform:translateY(-5px);z-index:0}
+.detail-content .career-process span{
+ counter-increment:stage;
+ display:flex!important;align-items:center;justify-content:center;
+ position:relative;z-index:1;justify-self:center;
+ width:clamp(105px,9.5vw,138px);height:clamp(105px,9.5vw,138px);min-height:0!important;
+ padding:36px 12px 14px!important;margin:0!important;
+ border:1px solid #8d989a!important;border-radius:50%!important;
+ background:#0a0f11;color:#f5f7f7;font-size:clamp(13px,1.07vw,16px)!important;
+ font-weight:610!important;line-height:1.4!important;text-align:center;
+}
+.detail-content .career-process span::before{
+ content:counter(stage,decimal-leading-zero)!important;
+ position:absolute!important;top:17px!important;left:0!important;right:0!important;
+ width:auto!important;height:auto!important;flex:none!important;margin:0!important;
+ background:none!important;border-radius:0!important;
+ color:#b8c1c2;font-size:11px;line-height:1.2;letter-spacing:.11em;font-weight:550;
+}
+.detail-content .career-process span:last-child{border-right:1px solid #8d989a!important}
+@media(max-width:660px){
+ .detail-content .career-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:8px}
+ .detail-content .career-process::before{display:none}
+ .detail-content .career-process span{width:118px;height:118px;min-height:0!important;border:1px solid #8d989a!important}
+}
+@media(prefers-reduced-motion:reduce){#listPage .hero-art{transition:none!important}}
+
+/* Unified application editorial hero: supplied photo with text overlaid. */
+.apply-page .apply-hero{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.19) 0%,rgba(0,0,0,.04) 55%,rgba(0,0,0,.16) 100%),url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-102043-rectangle-3964-31a40d2d.webp")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-color:#050607!important;
+  padding:clamp(48px,5.2vw,78px) clamp(30px,5vw,82px)!important;
+  min-height:clamp(480px,39vw,640px);
+  border:0!important;
+  display:flex;
+  align-items:center;
+  margin-bottom:clamp(50px,5vw,75px);
+}
+.apply-page .apply-hero::before,.apply-page .apply-hero::after{content:none!important;display:none!important}
+.apply-page .apply-hero-content{position:relative;z-index:1;width:100%;max-width:900px;margin-left:clamp(160px,17vw,310px);min-width:0}
+.apply-page .apply-hero h1{font-size:clamp(27px,2.45vw,38px)!important;line-height:1.34!important;letter-spacing:-.042em;font-weight:650;margin:0 0 32px!important;color:#fff}
+.apply-page .apply-hero-prose{max-width:830px}
+.apply-page .apply-hero-prose p{font-size:clamp(13px,.95vw,15px)!important;line-height:1.85!important;letter-spacing:-.006em;color:#e0e4e4!important;max-width:none!important;margin:0 0 22px!important;overflow-wrap:break-word;word-break:keep-all}
+.apply-page .apply-hero-prose p:last-child{margin-bottom:0!important}
+.apply-page .apply-top .apply-eyebrow,.apply-page .apply-summary .summary-eyebrow{color:#e7eded!important}
+.apply-page .apply-form .apply-select-trigger{background:#111719;border-color:#60696c;color:#fff}
+.apply-page .apply-form .apply-select-trigger:hover,.apply-page .apply-form .apply-select-wrap.is-open .apply-select-trigger{background:#242a2d;border-color:#fff!important}
+.apply-page .apply-form .apply-select-option[aria-selected=true]{color:#fff}
+.apply-page .apply-form #submitApplyDemo{background:#fff!important;border-color:#fff!important;color:#101416!important}
+.apply-page .apply-form #submitApplyDemo:hover{background:#e9eeee!important;border-color:#e9eeee!important}
+.apply-page .apply-form .form-buttons button.secondary{border-color:#626b6d!important;color:#fff!important}
+.apply-page .apply-form .form-buttons button.secondary:hover{background:#21282a!important}
+@media(max-width:1050px){
+ .apply-page .apply-hero-content{margin-left:clamp(80px,11vw,170px)}
+ .apply-page .apply-hero{background-position:34% center!important}
+}
+@media(max-width:760px){
+ .apply-page .apply-hero{padding:48px 26px!important;min-height:0;background-position:25% center!important}
+ .apply-page .apply-hero-content{margin-left:0;max-width:100%}
+ .apply-page .apply-hero h1{font-size:clamp(25px,5.5vw,32px)!important;margin-bottom:23px!important}
+ .apply-page .apply-hero-prose p{font-size:13px!important;line-height:1.8!important;margin-bottom:17px!important}
+ .apply-page .apply-hero{background-image:linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.55)),url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-102043-rectangle-3964-31a40d2d.webp")!important}
+}
+@media(max-width:430px){.apply-page .apply-hero{padding:37px 20px!important}.apply-page .apply-hero-prose p{font-size:12.5px!important;line-height:1.78!important}}
+
+/* Careers QA — restore original overlaid hero and NHN-inspired editorial type rhythm. */
+#listPage .hero{
+ display:block!important;
+ position:relative!important;
+ isolation:isolate!important;
+ min-height:clamp(445px,38vw,600px);
+ background:#030607!important;
+ overflow:visible!important;
+}
+#listPage .hero-backdrop{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ z-index:-1!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+ background:transparent!important;
+}
+#listPage .hero-backdrop .hero-art{display:none!important}
+#listPage .hero-backdrop::before{
+ content:""!important;
+ display:block!important;
+ position:absolute;
+ inset:0;
+ background-image:url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-101631-group-83-6999d6da.webp");
+ background-repeat:no-repeat;
+ background-size:cover;
+ background-position:center 48%;
+ opacity:.25;
+ transform:none!important;
+ filter:none!important;
+}
+#listPage .hero-backdrop::after{
+ content:""!important;
+ display:block!important;
+ position:absolute;inset:0;
+ background:linear-gradient(90deg,rgba(0,4,5,.8) 0%,rgba(0,4,5,.43) 52%,rgba(0,4,5,.28) 100%);
+}
+#listPage .hero-inner{
+ position:relative;z-index:2;
+ padding-top:clamp(96px,7vw,132px)!important;
+ padding-bottom:clamp(92px,7vw,126px)!important;
+}
+#listPage .hero-inner>h1{
+ position:static!important;clip:auto!important;width:auto!important;height:auto!important;
+ margin:0 0 23px!important;padding:0!important;overflow:visible!important;
+ white-space:normal!important;border:0!important;
+ font-size:clamp(34px,3vw,45px);
+ max-width:880px;line-height:1.32;font-weight:620;
+}
+#listPage .hero-inner>p{
+ position:static!important;clip:auto!important;width:auto!important;height:auto!important;
+ margin:0 0 38px!important;padding:0!important;overflow:visible!important;
+ white-space:normal!important;border:0!important;
+ max-width:730px;font-size:15px;line-height:1.85;color:#d8e0e1!important;
+}
+#listPage .hero .filters{position:relative;z-index:10}
+@media(max-width:760px){
+ #listPage .hero{min-height:0}
+ #listPage .hero-backdrop::before{background-position:62% center;opacity:.22}
+ #listPage .hero-backdrop::after{background:rgba(0,3,4,.73)}
+ #listPage .hero-inner{padding-top:72px!important;padding-bottom:73px!important}
+ #listPage .hero-inner>h1{font-size:clamp(29px,6.5vw,37px);margin-bottom:20px!important}
+ #listPage .hero-inner>p{font-size:14px;margin-bottom:27px!important}
+}
+/* Careers details: clear hierarchy without oversized job headlines. */
+.detail-page .detail-layout{column-gap:clamp(40px,4.5vw,78px)!important}
+.detail-main .detail-top h1{
+ font-size:clamp(28px,2.15vw,35px)!important;
+ line-height:1.31!important;
+ font-weight:620!important;
+ letter-spacing:-.036em!important;
+}
+.detail-main .detail-sub{font-size:13px!important;line-height:1.65!important;color:#aeb9ba!important}
+.detail-main .detail-content{max-width:860px!important}
+.detail-main .detail-content .detail-section{margin-bottom:clamp(39px,4vw,53px)!important}
+.detail-main .detail-content .detail-section h2{
+ font-size:clamp(19px,1.4vw,22px)!important;
+ font-weight:620!important;
+ line-height:1.45!important;
+ margin-bottom:16px!important;
+ letter-spacing:-.022em!important;
+}
+.detail-main .detail-content .detail-section .long-copy,
+.detail-main .detail-content .detail-section li{
+ font-size:15px!important;line-height:1.9!important;color:#c1cbcc!important;
+}
+.detail-main .career-letter .career-letter__lead{font-size:clamp(16px,1.25vw,19px)!important}
+.detail-main .career-letter p{font-size:15px!important;line-height:1.9!important}
+.detail-main .detail-content .detail-section:first-child h2{font-size:clamp(21px,1.7vw,26px)!important}
+.detail-page .detail-side-job strong{font-size:15px!important;line-height:1.5!important}
+@media(max-width:850px){
+ .detail-main .detail-top h1{font-size:clamp(26px,5vw,33px)!important}
+ .detail-main .detail-content .detail-section .long-copy,
+ .detail-main .detail-content .detail-section li,
+ .detail-main .career-letter p{font-size:14px!important}
+}
+
+/* Careers hero final composition: image behind headline; search below hero */
+#listPage .hero{
+ display:block!important;
+ position:relative!important;
+ isolation:isolate!important;
+ min-height:clamp(390px,33vw,540px)!important;
+ background:#050708!important;
+ overflow:hidden!important;
+}
+#listPage .hero-backdrop{
+ position:absolute!important;
+ inset:0!important;
+ z-index:-1!important;
+ width:100%!important;
+ height:100%!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+}
+#listPage .hero-backdrop::before{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ background-image:url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-103552-image-4-dcdbe702.webp")!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-position:center 52%!important;
+ opacity:.54!important;
+ transform:none!important;
+ filter:none!important;
+ transition:transform .8s ease,opacity .8s ease;
+}
+#listPage .hero-backdrop::after{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 40%,rgba(0,0,0,.18) 100%)!important;
+}
+#listPage .hero-inner{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ position:relative;
+ min-height:clamp(390px,33vw,540px);
+ padding-top:clamp(84px,7vw,116px)!important;
+ padding-bottom:clamp(84px,7vw,116px)!important;
+ z-index:2;
+}
+#listPage .hero-inner>h1{
+ font-size:clamp(34px,3vw,45px)!important;
+ font-weight:630;
+ line-height:1.31;
+ max-width:850px;
+ margin:0 0 24px!important;
+}
+#listPage .hero-inner>p{
+ font-size:15px!important;
+ line-height:1.85;
+ max-width:750px;
+ color:#d9e1e2!important;
+ margin:0!important;
+}
+#listPage .career-search-section{
+ position:relative;
+ z-index:12;
+ background:#080b0c;
+ border-top:1px solid rgba(255,255,255,.13);
+ border-bottom:1px solid rgba(255,255,255,.16);
+}
+#listPage .career-search-inner{
+ padding-top:clamp(26px,3.1vw,40px);
+ padding-bottom:clamp(26px,3.1vw,40px);
+}
+#listPage .career-search-section .filters{max-width:none!important;width:100%;position:relative;z-index:13;margin:0}
+#listPage .career-search-section .filter-field{
+ background:#121719;
+ border-color:#475052;
+}
+#listPage .career-search-section .filter-field:focus-within{border-color:#f1f3f3}
+#listPage .career-search-section .clear{background:#161b1d}
+#listPage .career-content{padding-top:clamp(54px,5.5vw,80px)}
+@media(max-width:760px){
+ #listPage .hero,#listPage .hero-inner{min-height:clamp(335px,62vw,440px)!important}
+ #listPage .hero-inner{padding-top:66px!important;padding-bottom:66px!important}
+ #listPage .hero-backdrop::before{background-position:62% center!important;opacity:.42!important}
+ #listPage .hero-backdrop::after{background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.42))!important}
+ #listPage .career-search-inner{padding-top:22px;padding-bottom:25px}
+ #listPage .career-content{padding-top:47px}
+}
+@media(max-width:480px){
+ #listPage .hero-inner>h1{font-size:clamp(28px,7.8vw,35px)!important}
+ #listPage .hero-inner>p{font-size:13px!important}
+ #listPage .hero-backdrop::before{background-position:65% center!important}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #listPage .hero:hover .hero-backdrop::before{transform:scale(1.018)!important}
+}
+@media(prefers-reduced-motion:reduce){#listPage .hero-backdrop::before{transition:none!important}}
+
+/* Neutral monochrome pass — remove cool blue/teal cast from Careers main only. */
+#listPage{background:#050505!important;color:#f4f4f4}
+#listPage .hero{background-color:#050505!important}
+#listPage .hero-backdrop::before{
+ filter:grayscale(1) saturate(0)!important;
+}
+#listPage .career-search-section{
+ background:#090909!important;
+ border-top:1px solid #303030!important;
+ border-bottom:1px solid #303030!important;
+}
+#listPage .career-search-section .filter-field,
+#listPage .career-search-section .filter-field.select{
+ background:#171717!important;
+ border:1px solid #434343!important;
+}
+#listPage .career-search-section .filter-field:focus-within,
+#listPage .career-search-section .filter-field.select.is-open{
+ background:#202020!important;
+ border-color:#d4d4d4!important;
+ box-shadow:none!important;
+}
+#listPage .career-search-section .tc-select-trigger{color:#f0f0f0!important}
+#listPage .career-search-section .tc-select-trigger svg{stroke:#c7c7c7!important}
+#listPage .career-search-section .tc-select-menu{
+ background:#1b1b1b!important;border-color:#4b4b4b!important;
+ box-shadow:0 15px 30px rgba(0,0,0,.5)!important;
+}
+#listPage .career-search-section .tc-select-option{color:#e0e0e0!important}
+#listPage .career-search-section .tc-select-option:hover,
+#listPage .career-search-section .tc-select-option.is-focused{background:#343434!important;color:#fff!important}
+#listPage .career-search-section .tc-select-option[aria-selected=true],
+#listPage .career-search-section .tc-select-option[aria-selected=true]::after{color:#fff!important}
+#listPage .career-search-section .clear{
+ background:#171717!important;
+ border-color:#434343!important;
+ color:#eee!important;
+}
+#listPage .career-search-section .clear:hover{background:#2b2b2b!important;border-color:#ddd!important}
+#listPage .career-content{background:#050505!important}
+#listPage .job{border-bottom-color:#303030!important}
+#listPage .job:hover{background:#181818!important}
+#listPage .job-tags span{background:#1b1b1b!important;border-color:#414141!important;color:#e5e5e5!important}
+#listPage .side-card{border-color:#303030!important}
+#listPage .side-foot{background:#151515!important;border-color:#3a3a3a!important}
+#listPage .results-head{border-bottom-color:#343434!important}
+#listPage .results-head span,#listPage .job p,#listPage .side-card time{color:#b3b3b3!important}
+
+/* Remove bright seam at the right edge of the Careers detail artwork. */
+.detail-main .detail-banner.detail-banner--careers{
+ position:relative!important;
+ overflow:hidden!important;
+ isolation:isolate;
+ background:#050505!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+.detail-main .detail-banner--careers img{
+ display:block;
+ width:calc(100% + 2px)!important;
+ max-width:none!important;
+ height:auto!important;
+ margin:0 -1px 0 0!important;
+ border:0!important;
+ outline:0!important;
+ object-fit:contain!important;
+ box-shadow:none!important;
+}
+.detail-main .detail-banner--careers::after{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ z-index:2;
+ top:0!important;
+ bottom:0!important;
+ right:0!important;
+ left:auto!important;
+ width:12px!important;
+ background:linear-gradient(to right,transparent,rgba(0,0,0,.58))!important;
+ pointer-events:none;
+}
+
+/* Careers main: stationary hero, independent scroll for filters / postings / news. */
+@media(min-width:851px){
+ #listPage.list-page:not(.hidden){
+  display:flex!important;
+  flex-direction:column!important;
+  height:calc(100dvh - 126px);
+  min-height:520px;
+  overflow:hidden;
+  background:#050505;
+ }
+ #listPage .hero{
+  flex:0 0 auto!important;
+  height:clamp(290px,42dvh,500px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+ }
+ #listPage .hero-inner{
+  height:100%!important;
+  min-height:0!important;
+  padding-top:clamp(48px,5vh,85px)!important;
+  padding-bottom:clamp(48px,5vh,85px)!important;
+ }
+ #listPage .career-scroll-region{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#575757 #111;
+  background:#050505;
+ }
+ #listPage .career-scroll-region:focus-visible{outline:2px solid #bfbfbf;outline-offset:-3px}
+ #listPage .career-scroll-region .career-search-section{position:relative;z-index:5}
+ #listPage .career-scroll-region .career-content{padding-bottom:85px}
+}
+@media(max-width:850px){
+ #listPage.list-page:not(.hidden){height:auto!important;min-height:0!important;overflow:visible!important;display:block!important}
+ #listPage .career-scroll-region{overflow:visible!important;height:auto!important;min-height:0!important}
+}
+@media(max-height:740px) and (min-width:851px){
+ #listPage.list-page:not(.hidden){min-height:0;height:calc(100dvh - 126px)}
+ #listPage .hero{height:clamp(210px,39dvh,300px)!important}
+ #listPage .hero-inner{padding-block:30px!important}
+}
+
+/* Final grayscale refinement for job-details and compact application hero. */
+#detailPage .detail-side-job{
+ background:#111111!important;
+ border-color:#3c3c3c!important;
+ color:#eeeeee!important;
+}
+#detailPage .detail-side-job:hover{background:#1d1d1d!important;border-color:#898989!important}
+#detailPage .detail-side-job.is-active,
+#detailPage .detail-side-job.is-active:hover{
+ background:#242424!important;
+ border-color:#cecece!important;
+ box-shadow:none!important;
+}
+#detailPage .detail-side-job.is-active::before{background:#f5f5f5!important}
+#detailPage .detail-side-job .unit,
+#detailPage .detail-side-job small{color:#bcbcbc!important}
+#detailPage .detail-icon-btn{background:#171717!important;border-color:#515151!important}
+#detailPage .detail-main,
+#detailPage .detail-content{background:#050505}
+#detailPage .detail-content .detail-section{border-color:#353535}
+#detailPage .career-process span{background:#0b0b0b!important;border-color:#808080!important}
+#detailPage .detail-secondary{color:#b2b2b2!important}
+#applyPage .apply-hero{
+ min-height:0!important;
+ padding:clamp(36px,3.4vw,53px) clamp(26px,4vw,64px)!important;
+ margin-bottom:clamp(34px,3.6vw,52px)!important;
+}
+#applyPage .apply-hero-content{max-width:860px;margin-left:clamp(115px,14vw,235px)}
+#applyPage .apply-hero h1{
+ font-size:clamp(24px,2.05vw,31px)!important;
+ line-height:1.35!important;
+ font-weight:620!important;
+ margin-bottom:23px!important;
+}
+#applyPage .apply-hero-prose p{
+ font-size:clamp(12px,.84vw,13px)!important;
+ line-height:1.72!important;
+ margin-bottom:15px!important;
+ color:#d8d8d8!important;
+}
+#applyPage .apply-hero{background-position:center 47%!important}
+#applyPage .apply-summary{background:#111!important;border-color:#3c3c3c!important}
+#applyPage .apply-form :is(input,textarea),#applyPage .apply-select-trigger{
+ background:#151515!important;border-color:#505050!important;
+}
+@media(max-width:1050px){
+ #applyPage .apply-hero-content{margin-left:clamp(65px,10vw,120px)}
+}
+@media(max-width:760px){
+ #applyPage .apply-hero{padding:34px 23px!important}
+ #applyPage .apply-hero-content{margin-left:0!important}
+ #applyPage .apply-hero h1{font-size:clamp(23px,5.3vw,28px)!important;margin-bottom:19px!important}
+ #applyPage .apply-hero-prose p{font-size:12.5px!important;line-height:1.75!important}
+}
+@media(max-width:430px){
+ #applyPage .apply-hero{padding:30px 19px!important}
+ #applyPage .apply-hero-prose p{font-size:12px!important}
+}
+
+/* Careers fixed stage v2 — hero and search fixed, only job list/insights scrolls */
+@media(min-width:851px){
+ #listPage.list-page:not(.hidden){
+  height:calc(100dvh - 126px)!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+ }
+ #listPage .hero{
+  flex:0 1 auto!important;
+  height:clamp(240px,35dvh,420px)!important;
+  min-height:0!important;
+ }
+ #listPage .hero-inner{
+  min-height:0!important;
+  height:100%!important;
+  padding-top:clamp(30px,4vh,70px)!important;
+  padding-bottom:clamp(30px,4vh,70px)!important;
+ }
+ #listPage>.career-search-section{
+  flex:0 0 auto!important;
+  position:relative!important;
+  z-index:22!important;
+  background:#080808!important;
+  border-top:1px solid #363636!important;
+  border-bottom:1px solid #363636!important;
+ }
+ #listPage>.career-search-section .career-search-inner{
+  padding-block:clamp(16px,2.2vh,26px)!important;
+ }
+ #listPage>.career-search-section .filters{position:relative;z-index:23}
+ #listPage>.career-scroll-region{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain;
+  background:#050505!important;
+  scrollbar-width:thin;
+  scrollbar-color:#777 #151515;
+ }
+ #listPage>.career-scroll-region .career-content{padding-top:clamp(36px,4.5vw,64px)!important;padding-bottom:80px!important}
+}
+@media(max-width:850px){
+ #listPage>.career-search-section{background:#080808!important;border-color:#393939!important}
+ #listPage>.career-scroll-region{overflow:visible!important;height:auto!important}
+}
+/* Neutralize leftover blue-green surfaces in job detail and application pages. */
+#detailPage .detail-side-job{background:#121212!important;border-color:#444!important}
+#detailPage .detail-side-job.is-active,#detailPage .detail-side-job.is-active:hover{background:#252525!important;border-color:#ddd!important}
+#detailPage .detail-side-job:hover{background:#1f1f1f!important;border-color:#969696!important}
+#detailPage .detail-banner{background:#080808!important;border-color:#3f3f3f!important}
+#detailPage .detail-controls .detail-icon-btn{background:#171717!important;border-color:#575757!important}
+#detailPage .detail-sub,#detailPage .detail-secondary{color:#b9b9b9!important}
+#applyPage .apply-top,#applyPage .apply-form,#applyPage .apply-summary{color:#ededed}
+#applyPage .apply-form :is(input,textarea,select){background:#151515!important;border-color:#505050!important;color:#f4f4f4!important}
+#applyPage .apply-select-trigger{background:#171717!important;border-color:#585858!important;color:#f4f4f4!important}
+#applyPage .apply-select-wrap.is-open .apply-select-trigger,#applyPage .apply-select-trigger:hover{background:#262626!important;border-color:#d0d0d0!important}
+#applyPage .apply-select-menu{background:#1a1a1a!important;border-color:#555!important}
+#applyPage .apply-select-option:hover:not(:disabled),#applyPage .apply-select-option.is-focused:not(:disabled){background:#363636!important}
+#applyPage .apply-summary{background:#111!important;border-color:#454545!important}
+#applyPage .apply-notice{background:#171717!important;border-left-color:#fff!important}
+#applyPage .apply-form .form-help{color:#a8a8a8!important}
+
+/* Hero height tuning: modestly taller, no flex shrink; filters remain fixed. */
+@media(min-width:851px) and (min-height:741px){
+ #listPage.list-page:not(.hidden)>.hero{
+  flex:0 0 auto!important;
+  height:clamp(320px,40dvh,475px)!important;
+  min-height:0!important;
+ }
+ #listPage.list-page:not(.hidden)>.hero .hero-inner{
+  height:100%!important;
+  min-height:0!important;
+  padding-block:clamp(45px,5.2vh,76px)!important;
+ }
+}
+@media(min-width:851px) and (max-height:740px){
+ #listPage.list-page:not(.hidden)>.hero{
+  flex:0 0 auto!important;
+  height:clamp(235px,41dvh,320px)!important;
+ }
+ #listPage.list-page:not(.hidden)>.hero .hero-inner{
+  padding-block:clamp(23px,4vh,40px)!important;
+ }
+}
+
+/* Application hero legibility: stronger black dim, slightly smaller body copy. */
+#applyPage .apply-hero{
+ background-image:
+  linear-gradient(90deg,rgba(0,0,0,.26) 0%,rgba(0,0,0,.58) 31%,rgba(0,0,0,.74) 72%,rgba(0,0,0,.76) 100%),
+  url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-102043-rectangle-3964-31a40d2d.webp")!important;
+ background-size:cover!important;
+ background-position:center 47%!important;
+}
+#applyPage .apply-hero-prose p{
+ font-size:12px!important;
+ line-height:1.78!important;
+ color:#e3e3e3!important;
+}
+@media(max-width:760px){
+ #applyPage .apply-hero{
+  background-image:
+   linear-gradient(90deg,rgba(0,0,0,.79),rgba(0,0,0,.75)),
+   url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261127-102043-rectangle-3964-31a40d2d.webp")!important;
+ }
+ #applyPage .apply-hero-prose p{font-size:12px!important;line-height:1.75!important}
+}
+
+/* Careers mobile detail QA — compact carousel cards and calmer typography. */
+@media(max-width:850px){
+ #detailPage.detail-page{
+  width:100%!important;
+  max-width:100%!important;
+  padding:26px 20px 76px!important;
+  overflow-x:clip!important;
+ }
+ #detailPage .detail-layout{display:flex!important;flex-direction:column!important;gap:28px!important;min-width:0!important}
+ #detailPage .detail-left{width:100%!important;max-width:100%!important;position:static!important;min-width:0!important;overflow:hidden!important}
+ #detailPage .detail-back{font-size:13px!important;min-height:38px;margin-bottom:17px!important}
+ #detailPage .detail-side-list{
+  display:flex!important;flex-direction:row!important;
+  width:100%!important;max-width:100%!important;
+  gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none!important;-ms-overflow-style:none;
+  padding:0 0 12px!important;overscroll-behavior-x:contain;
+ }
+ #detailPage .detail-side-list::-webkit-scrollbar{display:none!important}
+ #detailPage .detail-side-job{
+  flex:0 0 clamp(162px,39vw,200px)!important;
+  width:clamp(162px,39vw,200px)!important;
+  min-width:0!important;min-height:91px!important;
+  padding:13px 14px!important;scroll-snap-align:start;
+  border-width:1px!important;
+ }
+ #detailPage .detail-side-job .unit{font-size:10px!important;line-height:1.4!important;margin-bottom:6px!important}
+ #detailPage .detail-side-job strong{font-size:13px!important;line-height:1.43!important;letter-spacing:-.02em}
+ #detailPage .detail-side-job small{font-size:11px!important;margin-top:8px!important;line-height:1.45!important}
+ #detailPage .detail-main{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+ #detailPage .detail-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;margin-bottom:27px!important}
+ #detailPage .detail-top>div:first-child{flex:none!important;min-width:0}
+ #detailPage .detail-main .detail-top h1{font-size:clamp(26px,5.5vw,32px)!important;line-height:1.3!important;margin:0 0 9px!important;letter-spacing:-.03em}
+ #detailPage .detail-sub{font-size:12px!important;line-height:1.6!important}
+ #detailPage .detail-controls{display:grid!important;grid-template-columns:44px 44px minmax(0,1fr)!important;gap:9px!important;width:100%!important}
+ #detailPage .detail-icon-btn{width:44px!important;height:44px!important;min-width:0!important}
+ #detailPage .detail-icon-btn svg{width:18px!important;height:18px!important}
+ #detailPage .detail-controls .detail-apply{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;flex:none!important;font-size:13px!important}
+ #detailPage .detail-banner.detail-banner--careers{width:100%!important;max-width:100%!important;margin-bottom:40px!important}
+ #detailPage .detail-banner--careers img{display:block;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;object-fit:contain!important}
+ #detailPage .detail-content{max-width:100%!important;min-width:0!important}
+ #detailPage .detail-content .detail-section{margin-bottom:38px!important}
+ #detailPage .detail-content .detail-section:first-child h2{font-size:21px!important;margin-bottom:20px!important}
+ #detailPage .detail-content .detail-section h2{font-size:18px!important;line-height:1.42!important;margin-bottom:15px!important}
+ #detailPage .career-letter .career-letter__lead{font-size:16px!important;line-height:1.65!important;margin-bottom:20px!important}
+ #detailPage .career-letter p,
+ #detailPage .detail-content .detail-section .long-copy,
+ #detailPage .detail-content .detail-section li{font-size:14px!important;line-height:1.84!important;letter-spacing:-.008em!important;overflow-wrap:anywhere!important;word-break:keep-all}
+ #detailPage .career-letter p{margin-bottom:17px!important}
+ #detailPage .detail-content .detail-section ul{padding-left:20px!important}
+ #detailPage .detail-content .detail-section li{margin-bottom:8px!important}
+ #detailPage .detail-content .detail-section:first-child{padding-bottom:30px!important;margin-bottom:37px!important}
+ #detailPage .detail-footer-action{flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ #detailPage .detail-footer-action .detail-apply{width:100%!important;min-height:46px}
+}
+@media(max-width:390px){
+ #detailPage.detail-page{padding-inline:17px!important}
+ #detailPage .detail-side-job{flex-basis:155px!important;width:155px!important;padding:11px 12px!important}
+ #detailPage .detail-main .detail-top h1{font-size:25px!important}
+ #detailPage .detail-controls{grid-template-columns:42px 42px minmax(0,1fr)!important;gap:7px!important}
+}
+
+/* -------------------------------------------------------------
+  CONCEPT 01 / Brand Continuity
+  Contrast: black brand-led list, white editorial detail / form.
+  The star-field is a CSS study of the original supplied art.
+------------------------------------------------------------- */
+:root{--concept-white:#f8f8f8;--concept-charcoal:#101010}
+#listPage .hero{background:#020507!important}
+#listPage .hero-backdrop::before{
+ background-image:
+  radial-gradient(1px 1px at 7% 13%,rgba(227,245,251,.76) 98%,transparent 100%),
+  radial-gradient(1px 1px at 22% 68%,rgba(198,226,235,.5) 98%,transparent 100%),
+  radial-gradient(2px 2px at 36% 22%,rgba(226,243,246,.5) 98%,transparent 100%),
+  radial-gradient(1px 1px at 51% 84%,rgba(237,246,247,.52) 98%,transparent 100%),
+  radial-gradient(2px 2px at 68% 37%,rgba(224,244,248,.65) 98%,transparent 100%),
+  radial-gradient(1px 1px at 83% 17%,rgba(203,229,236,.72) 98%,transparent 100%),
+  radial-gradient(2px 2px at 94% 66%,rgba(232,249,249,.65) 98%,transparent 100%),
+  radial-gradient(ellipse at 74% 115%,rgba(14,68,74,.7),transparent 60%),
+  radial-gradient(ellipse at 14% 86%,rgba(8,50,58,.48),transparent 58%),
+  linear-gradient(120deg,#020406,#071217 60%,#030709)!important;
+ background-size:260px 260px,320px 320px,390px 390px,420px 420px,480px 480px,550px 550px,620px 620px,100% 100%,100% 100%,100% 100%!important;
+ background-position:center center!important;
+ opacity:1!important;filter:none!important;
+}
+#listPage .hero-backdrop::after{background:linear-gradient(90deg,rgba(0,2,4,.63),rgba(0,3,5,.2) 67%,rgba(0,2,4,.25))!important}
+#listPage .hero-inner{justify-content:center!important}
+#listPage .concept-kicker{display:block;margin-bottom:23px;color:#b9d8dc;font-size:12px;letter-spacing:.14em;font-weight:650}
+#listPage .hero-inner>h1{font-size:clamp(34px,3.5vw,53px)!important;max-width:920px;line-height:1.25!important;letter-spacing:-.045em}
+#listPage .hero-inner>p{max-width:680px;color:#dae3e3!important;line-height:1.8!important}
+#listPage .career-search-section{background:#0b0b0b!important}
+#listPage .career-content{background:#050505}
+#listPage .content-grid{grid-template-columns:minmax(0,1fr) minmax(245px,285px)!important;gap:clamp(36px,5vw,70px)}
+#listPage .job h3{font-weight:630!important;letter-spacing:-.025em}
+#listPage .job-tags span{border-color:#414141!important;background:#161616!important}
+#listPage .results-head{border-color:#3a3a3a!important}
+/* WHITE detail workspace */
+#detailPage.detail-page{
+ background:#fff!important;color:#17191b!important;
+ width:100%!important;max-width:none!important;
+ padding:clamp(48px,5vw,78px) max(24px,calc((100vw - 1510px)/2)) 110px!important;
+}
+#detailPage .detail-layout{width:100%!important;max-width:1510px;margin:0 auto!important;grid-template-columns:minmax(215px,285px) minmax(0,1fr)!important;gap:clamp(38px,5.2vw,95px)!important}
+#detailPage .detail-main,#detailPage .detail-content{background:#fff!important;color:#1a1d1e!important}
+#detailPage .detail-back{color:#202426!important}
+#detailPage .detail-list-label{color:#16191a!important}
+#detailPage .detail-list-label em{color:#151515!important}
+#detailPage .detail-side-job{background:#fafafa!important;color:#252525!important;border:1px solid #dedede!important;box-shadow:none!important}
+#detailPage .detail-side-job strong{color:#242424!important}
+#detailPage .detail-side-job .unit,#detailPage .detail-side-job small{color:#777!important}
+#detailPage .detail-side-job:hover{background:#f0f0f0!important;border-color:#aaa!important}
+#detailPage .detail-side-job.is-active,#detailPage .detail-side-job.is-active:hover{background:#f5f5f5!important;border-color:#222!important}
+#detailPage .detail-side-job.is-active::before{background:#171717!important}
+#detailPage .detail-main .detail-top h1{font-size:clamp(29px,2.3vw,37px)!important;font-weight:650!important;color:#101010!important;line-height:1.28}
+#detailPage .detail-sub{color:#777!important;font-size:13px!important}
+#detailPage .detail-icon-btn{background:#fff!important;color:#202020!important;border:1px solid #bbb!important}
+#detailPage .detail-icon-btn:hover{border-color:#111!important}
+#detailPage .detail-apply:not(:disabled){background:#222!important;color:#fff!important;border-color:#222!important}
+#detailPage .detail-apply:not(:disabled):hover{background:#444!important;border-color:#444!important}
+#detailPage .detail-apply:disabled{background:#e7e7e7!important;color:#888!important;border-color:#e7e7e7!important}
+#detailPage .detail-banner.concept-detail-banner{height:220px!important;min-height:0!important;margin-bottom:60px!important;border:0!important;background:#0a1114!important;color:#fff!important}
+#detailPage .detail-banner.concept-detail-banner::before,#detailPage .detail-banner.concept-detail-banner::after{display:none!important}
+#detailPage .concept-detail-art{
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:27px 35px;width:100%;height:100%;overflow:hidden;
+ background:
+ radial-gradient(circle at 87% 20%,rgba(82,154,164,.23),transparent 26%),
+ radial-gradient(circle at 75% 90%,rgba(73,124,129,.17),transparent 35%),
+ linear-gradient(110deg,#080b0d,#132025);
+}
+#detailPage .concept-detail-art span{font-size:12px;letter-spacing:.12em;color:#c8d6d7}
+#detailPage .concept-detail-art strong{font-size:clamp(24px,2.8vw,39px);letter-spacing:-.045em;line-height:1.1;color:#fff}
+#detailPage .concept-detail-art small{font-size:12px;color:#afbabb}
+#detailPage .detail-content>.detail-section:first-child{border-bottom:1px solid #ddd!important}
+#detailPage .detail-content .detail-section h2{color:#181818!important;font-size:clamp(19px,1.5vw,23px)!important}
+#detailPage .detail-content .detail-section .long-copy,#detailPage .detail-content .detail-section li,
+#detailPage .career-letter p{color:#4a4a4a!important;font-size:15px!important;line-height:1.85!important}
+#detailPage .career-letter .career-letter__lead{color:#202020!important;font-size:18px!important}
+#detailPage .career-letter .career-letter__closing{color:#222!important}
+#detailPage .detail-content .detail-divider{border-color:#ddd!important}
+#detailPage .detail-content .career-process::before{background:#bababa!important}
+#detailPage .detail-content .career-process span{
+ background:#fff!important;color:#222!important;border-color:#bcbcbc!important;
+}
+#detailPage .detail-content .career-process span::before{color:#777!important}
+#detailPage .detail-secondary,#detailPage .detail-note{color:#777!important}
+/* White form workspace */
+#applyPage.apply-page{background:#fff!important;color:#202020!important;max-width:none!important;padding:40px max(24px,calc((100vw - 1510px)/2)) 105px!important}
+#applyPage .detail-back{color:#222!important}
+#applyPage .apply-shell{max-width:1510px;margin:0 auto!important}
+#applyPage .apply-hero{max-width:1510px;margin:0 auto 62px!important;border:0!important}
+#applyPage .apply-top h1,#applyPage .apply-form h2{color:#151515!important}
+#applyPage .apply-top p,#applyPage .form-help{color:#696969!important}
+#applyPage .apply-form section{border-color:#ddd!important}
+#applyPage .apply-form label{color:#292929!important}
+#applyPage .apply-form :is(input,textarea,select),#applyPage .apply-select-trigger{
+ background:#fff!important;color:#171717!important;border-color:#bdbdbd!important;
+}
+#applyPage .apply-form input::placeholder,#applyPage .apply-form textarea::placeholder{color:#777!important}
+#applyPage .apply-select-trigger:hover,#applyPage .apply-select-wrap.is-open .apply-select-trigger{background:#f7f7f7!important;border-color:#222!important}
+#applyPage .apply-select-menu{background:#fff!important;border-color:#bbb!important;box-shadow:0 15px 30px #0002!important}
+#applyPage .apply-select-option{color:#333!important}
+#applyPage .apply-select-option:hover:not(:disabled),#applyPage .apply-select-option.is-focused:not(:disabled){background:#f0f0f0!important;color:#111!important}
+#applyPage .apply-select-option[aria-selected=true]{color:#111!important}
+#applyPage .apply-summary{background:#f8f8f8!important;border-color:#ddd!important;color:#111!important}
+#applyPage .apply-summary h3{color:#111}
+#applyPage .apply-summary p,#applyPage .apply-summary li{color:#606060}
+#applyPage .apply-form .form-buttons button:not(.secondary){background:#111!important;color:#fff!important;border-color:#111!important}
+#applyPage .apply-form .form-buttons button.secondary{background:#fff!important;color:#222!important;border-color:#aaa!important}
+#applyPage .apply-notice{background:#f5f5f5!important;border-left-color:#222!important;color:#4a4a4a!important}
+#applyPage .apply-form .consent-label{color:#444!important}
+#applyPage .apply-form .form-help{color:#777!important}
+@media(max-width:850px){
+ #detailPage.detail-page{padding:30px 20px 80px!important}
+ #detailPage .detail-layout{grid-template-columns:1fr!important;gap:24px!important}
+ #detailPage .detail-side-list{display:flex!important;overflow-x:auto!important}
+ #detailPage .detail-side-job{flex:0 0 172px!important}
+ #detailPage .detail-main .detail-top h1{font-size:clamp(27px,5.4vw,34px)!important}
+ #detailPage .detail-banner.concept-detail-banner{height:170px!important}
+ #detailPage .concept-detail-art{padding:19px 22px}
+ #detailPage .concept-detail-art strong{font-size:clamp(21px,5.2vw,30px)}
+ #detailPage .detail-content .detail-section .long-copy,#detailPage .detail-content .detail-section li,#detailPage .career-letter p{font-size:14px!important}
+ #applyPage.apply-page{padding:30px 20px 80px!important}
+}
+</style>
+</head>
+<body>
+<div class="notice">TERRACLE CAREERS <strong>CONCEPT 01 · DESIGN TEST</strong> · 현재 표시되는 채용공고와 아티클은 검토용 예시입니다.</div>
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="./" aria-label="Terracle 홈"><svg class="brand__full-logo" viewBox="0 0 762.69 186.6" role="img" aria-label="Terracle"><g fill="currentColor"><path d="M334.02 75.68c-23.11 0-38.68 15.54-38.68 37.42s15.57 37.42 38.68 37.42c18.32 0 34.5-9.7 36.73-25.55h-17.03c-1.91 6.35-10.02 11.82-19.18 11.82-12.57 0-20.82-7.19-22.09-20.28h60.11v-3.41c0-21.88-15.43-37.42-38.54-37.42m-20.82 29.06c2.57-10.25 10.29-15.8 21.34-15.8s18.77 5.56 21.34 15.8h-42.69Z"/><path d="M746.76 116.51h15.93v-3.41c0-21.88-15.43-37.42-38.54-37.42s-38.68 15.54-38.68 37.42 15.57 37.42 38.68 37.42c18.32 0 34.5-9.7 36.73-25.55h-17.03c-1.91 6.35-10.02 11.82-19.18 11.82-12.57 0-20.81-7.19-22.09-20.28h44.18ZM724.67 88.93c11.05 0 18.78 5.56 21.34 15.8h-42.69c2.57-10.25 10.29-15.8 21.34-15.8"/><rect x="657.07" y="49.94" width="17.28" height="97.49"/><polygon points="307 65.24 307 49.93 223.38 49.93 223.38 65.24 256.55 65.24 256.55 147.42 273.83 147.42 273.83 65.24 307 65.24"/><path d="M632.59 123.85c-3.82 6.74-11.1 11.36-19.47 11.36-12.33 0-22.33-9.9-22.33-22.11s10-22.11 22.33-22.11c8.2 0 15.57 4.44 19.45 10.97l13.73-6.57c-6.38-11.74-18.89-19.71-33.29-19.71-20.87 0-37.79 16.75-37.79 37.42s16.92 37.42 37.79 37.42c14.53 0 27.14-8.13 33.46-20.04l-13.87-6.64Z"/><path d="M546.94 89.52c-5.93-9.03-13.17-12.58-24.71-12.58-18.98 0-34.36 13.86-34.36 36.79s15.38 36.79 34.36 36.79c10.28 0 18.99-4.38 24.71-11.32v9.72h16.93V74.58h-16.93v14.94ZM525.35 137.22c-12.09 0-21.93-10.31-21.93-22.97s9.84-22.97 21.93-22.97 21.93 10.31 21.93 22.97-9.84 22.97-21.93 22.97"/><path d="M402.26 90.7h-.38c-.04-5.72-.31-13.66-.57-15.8h-15.92c.15 6.73.15 13.55.15 20.28v52.24h16.35V108.5c.29-19.86 23.42-16.08 27.43-15.48V74.8h-8.21c-9.46 0-16.28 5.97-18.84 15.89"/><path d="M458.35 90.7h-.38c-.04-5.72-.31-13.66-.57-15.8h-15.92c.15 6.73.15 13.55.15 20.28v52.24h16.35V108.5c.29-19.86 23.42-16.08 27.43-15.48V74.8h-8.21c-9.46 0-16.28 5.97-18.84 15.89"/><path d="M110.34 80.22c-9.05-10.07-6.29-24.94-10.83-59.29-4.54 34.34-1.78 49.21-10.83 59.29-8.84 9.84-30.32 8.65-61.27 12.81 30.95 4.16 52.43 2.98 61.27 12.81 9.05 10.07 6.29 24.94 10.83 59.29 4.53-34.35 1.78-49.21 10.83-59.29 8.84-9.84 30.32-8.65 61.27-12.81-30.95-4.16-52.43-2.98-61.27-12.81"/><path d="M184.59 93.28c0 2.65 2.15 4.81 4.81 4.81s4.81-2.15 4.81-4.81-2.15-4.81-4.81-4.81-4.81 2.15-4.81 4.81"/><path d="M102.34 178.02h-.2s-.22 0-.22 0c-46.9 0-85.06-38.37-85.06-85.53S55.02 6.96 101.92 6.96h.22s.2 0 .2 0c38.88 0 72.33 26.24 82.38 62.75 1.01-.2 2.04-.33 3.09-.4C176.88 29.04 139.24 0 95.52 0 42.85 0 0 41.86 0 93.3s42.85 93.3 95.52 93.3c43.74 0 81.39-29.06 92.31-69.35-1.21-.08-2.39-.24-3.54-.49-10.58 35.65-43.85 61.26-81.94 61.26"/></g></svg></a>
+    <nav class="nav" id="main-nav" aria-label="주 메뉴">
+      <a href="?page=about" data-page="about">About us</a>
+      <a href="?page=technology" data-page="technology">Technology</a>
+      <div class="nav-product"><a href="?page=monomer" data-page="product" class="nav-product__link" aria-haspopup="true" aria-expanded="false">Product</a><div class="nav-product__submenu"><a href="?page=monomer">Recycled Monomer</a><a href="?page=blacktio2">BlackTiO₂</a></div></div>
+      <a href="?page=service" data-page="service">Service</a>
+      <a href="?page=news" data-page="news">News</a>
+      <div class="nav-contact"><a href="?page=contact" data-page="contact" class="nav-contact__link" aria-haspopup="true" aria-expanded="false">Contact</a><div class="nav-contact__submenu"><a href="?page=contact">Contact us</a><a href="?page=recruit">Recruit</a></div></div>
+      <a href="?page=meeting" data-page="meeting">Meeting</a>
+    <a href="./career-concept-01.html" aria-current="page" class="careers-current">Careers</a>
+    </nav>
+    <div class="header__end">
+      <div class="lang-switcher" id="terracleLanguage">
+        <button class="lang-trigger" id="terracleLanguageButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="terracleLanguageMenu">한국어 <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="lang-menu" id="terracleLanguageMenu" hidden>
+          <a class="is-current" href="./" lang="ko" aria-current="page">한국어</a>
+          <a href="./?lang=en" lang="en">English</a>
+          <a href="./?lang=zh" lang="zh-CN">中文</a>
+        </div>
+      </div>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="listPage" class="list-page">
+ <section class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+   <span class="concept-kicker">TERRACLE / WE ARE HIRING</span>
+   <h1>미래의 자원순환을 함께 만들어갈<br>동료를 찾습니다.</h1>
+   <p>우리는 버려진 자원을 새로운 가능성으로 바꾸는 기술을 연구합니다.<br>함께 도전하고 성장할 수 있는 사람을 기다립니다.</p>
+  </div>
+ </section>
+ <section class="career-search-section" aria-label="채용공고 검색">
+  <div class="wrap career-search-inner">
+   <div class="filters" role="search" aria-label="채용공고 검색 및 필터">
+    <label class="filter-field search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="searchInput" placeholder="직무명, 기술 분야, 주요 업무를 검색해보세요" aria-label="채용공고 검색"></label>
+    <div class="filter-field select"><select id="roleFilter" aria-label="직무 선택"><option value="">모든 직무</option><option value="인프라팀">인프라팀</option><option value="환경안전팀">환경안전팀</option><option value="생산기술팀">생산기술팀</option></select></div>
+    <div class="filter-field select"><select id="siteFilter" aria-label="근무지 선택"><option value="">모든 근무지</option><option value="당진">당진</option></select></div>
+    <div class="filter-field select"><select id="typeFilter" aria-label="고용형태 선택"><option value="">모든 고용형태</option><option value="모집중">모집중</option><option value="모집인원 0명">모집인원 0명</option></select></div>
+    <button type="button" class="clear" id="clearFilters" aria-label="검색 및 필터 조건 모두 초기화"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg><span>필터 초기화</span></button>
+   </div>
+  </div>
+ </section>
+ <div class="career-scroll-region" role="region" aria-label="채용공고 목록과 뉴스" tabindex="0">
+ <div class="wrap career-content">
+  <div class="content-grid">
+   <section>
+    <div class="results-head"><strong><em id="resultCount">6</em>개의 샘플 포지션이 있습니다.</strong><span>직무명을 누르면 상세 내용을 볼 수 있습니다.</span></div>
+    <div id="jobList" class="job-list" aria-live="polite"></div>
+   </section>
+   <aside class="sidebar">
+    <div class="side-title">TERRACLE INSIGHTS <a href="./?page=news">전체 뉴스 보기</a></div>
+    <div class="side-stack" id="careerNews"><p class="side-status">테라클의 최신 뉴스를 불러오는 중입니다.</p></div>
+    <div class="side-foot"><strong>테라클이 궁금하신가요?</strong><p>기업 소개와 실제 기술 정보를 확인할 수 있습니다.</p><a href="./?page=about">테라클 알아보기 →</a></div>
+   </aside>
+  </div>
+ </div>
+ </div>
+</section>
+<section id="detailPage" class="detail-page wrap" aria-live="polite" aria-label="채용공고 상세"></section>
+<section id="applyPage" class="apply-page wrap" aria-live="polite" aria-label="입사지원서 작성"></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>Terracle Careers</strong><p>디자인 시안 · 실제 채용공고 및 지원 시스템과 연결되지 않습니다.</p></div><div><a href="./">Terracle 홈페이지</a> · info@terracle.im</div></div></footer>
+<script>
+(() => {
+ const commonSite="당진";
+ const nav=document.getElementById('main-nav'),toggle=document.querySelector('.menu-toggle'),langButton=document.getElementById('terracleLanguageButton'),langMenu=document.getElementById('terracleLanguageMenu');
+ if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');langMenu.hidden=true;langButton.setAttribute('aria-expanded','false')}});}
+ if(langButton&&langMenu){langButton.addEventListener('click',()=>{langMenu.hidden=!langMenu.hidden;langButton.setAttribute('aria-expanded',String(!langMenu.hidden))});document.addEventListener('click',e=>{if(!e.target.closest('#terracleLanguage')){langMenu.hidden=true;langButton.setAttribute('aria-expanded','false')}});}
+ const jobs=[
+ {id:"mechanical",title:"인프라팀 · 기계",role:"인프라팀",site:commonSite,type:"모집중",headcount:2,tags:["기계설비","유틸리티","공정"],
+ intro:"해당 포지션은 플랜트 생산설비 및 유틸리티 설비의 설계, 시공, 관리를 경험한 분께 적합합니다.\n본 채용은 테라클 당진공장의 설비에 대한 예방정비 및 설비 신뢰성 관리 체계를 구축하고, 신규 설비 신설/증설 시 설계부터 시운전까지 전 과정을 관리함으로써 플랜트 공정운영에 대한 안정성과 효율성을 확보하는 역할을 수행합니다.",
+ tasks:["설비(생산/유틸리티) 유지보수 및 개선 관리","유틸리티 사용량 분석 및 에너지 효율 개선","신규 설비 설계 및 시공/시운전 관리","에너지 이용합리화법, 고압가스안전관리법, 도시가스사업법 등 관련 인허가 대응"],
+ qual:["기계공학 관련 전공자(4년제 학사)","공조냉동기계산업기사","AUTO CAD 사용 가능자","경력 5년 이상"],
+ extra:["화학 플랜트 증설 프로젝트 경험자","에너지관리산업기사 보유자"]},
+ {id:"electrical",title:"인프라팀 · 전기",role:"인프라팀",site:commonSite,type:"모집중",headcount:1,tags:["PLC","전기설비","자동제어"],
+ intro:"해당 포지션은 PLC 기반 공정 자동제어 시스템과 수·변전설비를 포함한 전력계통 전반의 운영 및 개선 경험을 보유한 분께 적합합니다.\n\n본 채용은 테라클 당진공장에서 전력 및 제어설비의 안정적인 운영과 예방 정비·신뢰성 관리 체계를 구축하고, 전력 사용량 분석을 통한 에너지 효율 개선을 수행합니다.\n또한 설비 증설 시 전력계통 설계 검토부터 시공·시운전까지 전 과정을 총괄 관리함으로써 플랜트 전력 및 제어 시스템의 안정성과 효율성을 동시에 확보하는 역할을 수행합니다.",
+ tasks:["PLC 기반 공정 자동제어 시스템 유지관리","수·변전설비, 변압기 등 주요 전기 설비 운영 관리","전력 사용량 모니터링 및 효율 개선 방안 수립","신규 설비 전력계통 설계 및 시공/시운전 관리","전기안전 관리 및 관련 인허가 대응"],
+ qual:["전기/전자공학 관련 전공자(4년제 학사)","전기산업기사","AUTO CAD 사용 가능자","경력 8년 이상"],
+ extra:["화학 플랜트 증설 프로젝트 경험자","인버터(LS), PLC(XGT), Cimon / Edge 경험자"]},
+ {id:"safety",title:"환경안전팀 · 안전보건",role:"환경안전팀",site:commonSite,type:"모집중",headcount:1,tags:["안전보건","산업안전","PSM"],
+ intro:"해당 포지션은 사업장 내 산업안전 및 보건 관련 업무를 경험한 분께 적합합니다.\n본 채용은 산업안전보건법 등 관련 법규에 따른 기준을 준수하고, 유해·위험 요인을 사전에 발굴·개선하여 산업재해를 예방하는 역할을 수행합니다. 테라클은 당진공장의 임직원이 안전하고 건강한 환경에서 근무할 수 있는 안전보건체계를 구축하며, 사업장의 안전보건 수준을 향상시킬 인재를 찾고 있습니다.",
+ tasks:["산업안전보건법 및 중대재해 처벌법 안전 관리체계 구축","위험성 평가 수행 및 개선 조치 관리","안전보건교육 계획 수립 및 교육 실시","재해/아차사고 조사 및 재발방지 대책 수립","PSM, 유해 방지 계획서 작성 등 인허가 대응","사업장 내 보건 관리(작업환경측정, 일반 및 특수검진 등)"],
+ qual:["경력 5년 이상","환경/안전공학 관련 전공자(4년제 학사)","산업안전기사"],
+ extra:["화학 플랜트 안전 관리 경험자","PSM 대상 사업장 경험자","안전보건관리체계 구축 및 대응 경험","ISO 45001 인증 취득 및 운영 경험자","AUTO CAD 사용 가능자","위험물산업기사"]},
+ {id:"environment",title:"환경안전팀 · 환경",role:"환경안전팀",site:commonSite,type:"모집중",headcount:1,tags:["환경인허가","ISO 14001","ESG"],
+ intro:"해당 포지션은 환경 인허가 및 환경 규제 대응을 경험한 분께 적합합니다.\n본 채용은 환경보전법, 대기환경보전법, 폐기물 관리법, 화학물질 관리법 등 관련 법규에 따른 기준을 준수하고, 오염물질 발생 요인 및 환경영향 요소를 사전에 파악·개선하여 환경오염을 예방하는 역할을 수행합니다.",
+ tasks:["배출시설 운영 및 관리","사업장 내 환경 관련 인허가 대응 및 대관업무","ISO 14001 인증 운영","ESG 지표 관리"],
+ qual:["경력 5년 이상","환경/화학공학 관련 전공자(4년제 학사)","대기환경기사"],
+ extra:["화학플랜트 환경관리 경험자","ISO 14001 운영 경험자","탄소배출/온실가스 관리 경험자","AUTO CAD 사용가능자","수질환경기사"]},
+ {id:"engineering",title:"생산기술팀 · 설계",role:"생산기술팀",site:commonSite,type:"모집인원 0명",headcount:0,tags:["Aspen Plus","공정설계","PFD/P&ID"],
+ intro:"해당 포지션은 공정모사 프로그램(Aspen Plus)을 활용한 공정설계를 경험한 분께 적합합니다.\n본 채용은 Aspen 기반의 공정 시뮬레이션을 통해 물질/열수지 수립 및 공정 모델링을 수행하며, PFD/P&ID 작성 등 공정 설계 전반을 담당합니다.\n테라클은 해중합 플랜트 설계 및 운영 기술 지원을 통해 공정 효율성과 운전 안정성을 동시에 확보하고, 차후 해중합 양산설비 스케일업에 기여하는 핵심 인재를 찾고 있습니다.",
+ tasks:["Aspen Plus 기반 물질/열수지 수립 및 공정 모델링","공정 조건 최적화 및 Scale-up 검토","Design Basis 및 Engineering Spec 수립","PFD / P&ID 작성 및 검토"],
+ qual:["경력 5년 이상","화학공학 관련 전공자(4년제 학사)","Aspen Plus 사용 가능자","AUTO CAD 사용 가능자"],
+ extra:["스케일업 경험자 (Lab → Pilot → Commercial)"]},
+ {id:"supervisor",title:"생산기술팀 · 현장관리 조장급",role:"생산기술팀",site:commonSite,type:"모집인원 0명",headcount:0,tags:["현장운영","생산관리","설비점검"],
+ intro:"해당 포지션은 화공 플랜트에서 생산활동을 경험한 분께 적합합니다.\n본 채용의 해당 포지션은 교대 근무 체계 내에서 생산공정 관리와 현장 운영을 담당하며, 작업자 지휘·감독, 설비 이상 대응 및 안전 관리를 수행합니다. 또한 생산공정의 운전 상태를 모니터링하고 공정Data를 관리하며, 이상 발생 시 신속한 대응과 예방보전 활동을 통해 생산현장의 안정적인 가동과 생산 품질 확보 역할을 수행합니다.",
+ tasks:["생산공정 운전 및 상태 모니터링 (PLC 기반)","생산 스케줄 및 공정 Data 이력 관리","공정 설비 이상발생 시 초기 대응 및 조치","정기점검 및 예방보전 업무 지원","공정효율 향상 활동 참여"],
+ qual:["학력무관","교대 근무 가능자","경력 5년 이상"],
+ extra:["화공플랜트 생산 업무 경험자","PLC 운전 경험 (HMI System)","폐수처리장 관리 경험","지게차 운전 자격증"]}
+ ];
+ const $=id=>document.getElementById(id);
+ const escapeText=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let bookmarked=new Set();
+ let activeJob=null;
+ function notify(message){document.querySelector(".toast")?.remove();const n=document.createElement("div");n.className="toast";n.role="status";n.textContent=message;document.body.appendChild(n);setTimeout(()=>n.remove(),2300);}
+ function jobMeta(x){return x.role+" · "+x.site+" · "+(x.headcount?"모집 "+x.headcount+"명":"모집인원 0명");}
+
+ async function loadCareerNews(){
+  const box=$("careerNews");if(!box)return;
+  try{
+   const res=await fetch("./news-data.json",{cache:"no-store"});
+   if(!res.ok)throw new Error("news-data.json "+res.status);
+   const data=await res.json();
+   if(!Array.isArray(data))throw new Error("Invalid News format");
+   const items=data.filter(n=>Number.isInteger(Number(n.id))&&n.title&&n.date)
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);
+   if(!items.length)throw new Error("Empty News");
+   box.innerHTML=items.map(n=>'<a class="side-card" href="./?page=news&article='+encodeURIComponent(n.id)+'"><strong>'+escapeText(n.title)+'</strong><time>'+escapeText(n.source||"Terracle News")+' · '+escapeText(n.date)+'</time></a>').join("");
+  }catch(err){
+   box.innerHTML='<p class="side-status">뉴스를 불러올 수 없습니다. <a href="./?page=news" style="color:#9edbe5;text-decoration:underline">뉴스 페이지로 이동</a></p>';
+  }
+ }
+
+ function initializeCustomFilters(){
+  const controls=[];
+  function closeAll(except){
+   for(const c of controls){
+    if(c===except)continue;
+    c.box.classList.remove("is-open");
+    c.menu.hidden=true;
+    c.trigger.setAttribute("aria-expanded","false");
+   }
+  }
+  document.querySelectorAll(".filters .filter-field.select").forEach((box,index)=>{
+   const select=box.querySelector("select");if(!select)return;
+   const trigger=document.createElement("button");
+   trigger.type="button";trigger.className="tc-select-trigger";
+   trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+   trigger.setAttribute("aria-label",select.getAttribute("aria-label")||"필터 선택");
+   const label=document.createElement("span");label.className="select-label";
+   const chevron=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   chevron.setAttribute("viewBox","0 0 24 24");chevron.setAttribute("fill","none");chevron.setAttribute("stroke-width","1.8");
+   const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","m5 9 7 7 7-7");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-linecap","round");chevron.appendChild(path);
+   trigger.append(label,chevron);
+   const menu=document.createElement("div");menu.className="tc-select-menu";menu.hidden=true;
+   menu.id="tc-filter-menu-"+index;menu.setAttribute("role","listbox");menu.setAttribute("aria-label",select.getAttribute("aria-label")||"필터 목록");
+   trigger.setAttribute("aria-controls",menu.id);
+   const choices=Array.from(select.options);
+   let focusIndex=0;
+   const renderOptions=()=>{
+    menu.replaceChildren();
+    choices.forEach((option,i)=>{
+     const b=document.createElement("button");b.type="button";b.className="tc-select-option";
+     b.textContent=option.textContent;b.setAttribute("role","option");b.setAttribute("aria-selected",String(select.value===option.value));b.tabIndex=-1;
+     b.id=menu.id+"-option-"+i;
+     b.addEventListener("click",()=>choose(i));
+     b.addEventListener("mouseenter",()=>{focusIndex=i;paintFocus()});
+     menu.appendChild(b);
+    });
+    label.textContent=select.selectedOptions[0]?.textContent||choices[0]?.textContent||"선택";
+   };
+   const paintFocus=()=>{menu.querySelectorAll(".tc-select-option").forEach((el,i)=>el.classList.toggle("is-focused",i===focusIndex))};
+   const open=()=>{
+    closeAll();menu.hidden=false;box.classList.add("is-open");trigger.setAttribute("aria-expanded","true");
+    focusIndex=Math.max(0,choices.findIndex(o=>o.value===select.value));paintFocus();
+   };
+   const close=()=>{menu.hidden=true;box.classList.remove("is-open");trigger.setAttribute("aria-expanded","false")};
+   const choose=i=>{
+    const opt=choices[i];if(!opt)return;
+    select.value=opt.value;close();renderOptions();select.dispatchEvent(new Event("change",{bubbles:true}));trigger.focus();
+   };
+   trigger.addEventListener("click",()=>menu.hidden?open():close());
+   trigger.addEventListener("keydown",e=>{
+    if(["ArrowDown","ArrowUp","Enter"," "].includes(e.key)){
+     e.preventDefault();
+     if(menu.hidden)open();
+     else if(e.key==="ArrowDown"||e.key==="ArrowUp"){focusIndex=(focusIndex+(e.key==="ArrowDown"?1:-1)+choices.length)%choices.length;paintFocus();menu.children[focusIndex]?.scrollIntoView({block:"nearest"})}
+     else choose(focusIndex);
+    }else if(e.key==="Escape"){close();e.stopPropagation()}
+   });
+   menu.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){e.preventDefault();close();trigger.focus()}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();focusIndex=(focusIndex+(e.key==="ArrowDown"?1:-1)+choices.length)%choices.length;paintFocus()}
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(focusIndex)}
+   });
+   select.addEventListener("change",renderOptions);
+   box.classList.add("is-enhanced");box.append(trigger,menu);renderOptions();
+   controls.push({box,menu,trigger});
+  });
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest(".filter-field.select"))closeAll()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+ }
+ function render(){
+  const query=$("searchInput").value.trim().toLowerCase(),role=$("roleFilter").value,site=$("siteFilter").value,type=$("typeFilter").value;
+  const found=jobs.filter(x=>(!role||x.role===role)&&(!site||x.site===site)&&(!type||x.type===type)&&(!query||[x.title,x.role,x.site,x.intro,...x.tags].join(" ").toLowerCase().includes(query)));
+  $("resultCount").textContent=found.length;
+  $("jobList").innerHTML=found.length?found.map(x=>'<button class="job" type="button" data-job="'+x.id+'"><div><h3>'+escapeText(x.title)+(x.headcount===0?'<span class="sample-label">모집인원 0명</span>':'')+'</h3><p>'+escapeText(x.tags.join(" · "))+' · '+x.site+'</p></div><div class="job-tags"><span>'+x.role+'</span><span>'+(x.headcount?x.headcount+"명":"모집 미정")+'</span></div></button>').join(""):'<div class="empty"><h3>검색 결과가 없습니다.</h3><p>검색어 또는 필터를 변경해보세요.</p></div>';
+  $("jobList").querySelectorAll("[data-job]").forEach(btn=>btn.addEventListener("click",()=>showDetail(btn.dataset.job)));
+ }
+ function icons(){
+  return {share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 14v5h14v-5"/></svg>',mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v17l-6-4-6 4z"/></svg>'};
+ }
+ function renderSide(){
+  $("detailSideList").innerHTML=jobs.map(x=>'<button type="button" class="detail-side-job'+(activeJob===x.id?' is-active':'')+'" data-side-job="'+x.id+'" '+(activeJob===x.id?'aria-current="true"':'')+'><span class="unit">TERRACLE · '+escapeText(x.role)+'</span><strong>'+escapeText(x.title)+'</strong><small>'+(x.headcount?'모집 '+x.headcount+'명':'모집인원 0명')+' · '+x.site+'</small></button>').join("");
+  $("detailSideList").querySelectorAll("[data-side-job]").forEach(b=>b.addEventListener("click",()=>showDetail(b.dataset.sideJob)));
+ }
+
+ const roleGuides={
+  mechanical:{
+   summary:"생산설비와 유틸리티 설비의 안정적인 운영을 위해 예방정비, 신뢰성 관리, 신규 설비 설계·시공·시운전 업무를 연결하는 역할입니다. 설비가 실제 생산환경에서 효율적으로 운영되도록 현장과 기술자료를 함께 살펴봅니다.",
+   fit:"기계설비 문제를 진단하고 개선 방안을 수립해, 안정적인 운전과 에너지 효율 향상으로 이어간 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["담당한 생산·유틸리티 설비의 종류와 규모, 직접 수행한 업무를 적어주세요.","예방정비, 설비 개선, 고장 원인 분석의 사례를 문제·조치·결과 순서로 정리해 주세요.","설비 신설·증설 시 설계·시공·시운전 참여 범위를 구분해 주세요.","공조냉동·에너지 관련 자격과 AUTO CAD, 인허가 대응 경험을 구체적으로 기재해 주세요."]},
+  electrical:{
+   summary:"당진공장의 전력·제어설비를 안정적으로 운영하고, PLC 기반 자동제어와 수·변전설비 유지관리, 전력 사용량 분석 및 신규 설비 전력계통 설계 검토를 담당하는 포지션입니다.",
+   fit:"안정적인 전력계통 운영과 자동제어 시스템 관리, 에너지 효율 개선을 함께 고려하고 실행해 본 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["운영한 수·변전설비, 변압기, PLC 시스템과 담당 범위를 적어주세요.","전력 사용량 절감이나 설비 안정성 개선 경험을 개선 전후 상황과 함께 설명해 주세요.","신규 설비 전력계통 설계 검토, 시공, 시운전 경험을 구분해 주세요.","LS 인버터, XGT PLC, Cimon / Edge 등의 실무 활용 사례를 제시해 주세요."]},
+  safety:{
+   summary:"사업장의 위험 요인을 사전에 발굴하고 예방체계를 정비하는 역할입니다. 산업안전보건 관련 법규 준수, 위험성 평가, 현장 교육, 사고 조사, PSM 등 안전보건 관리 활동을 연결합니다.",
+   fit:"규정을 이해하는 데 그치지 않고 현장에서 문제를 확인하고 예방·개선 조치를 실제로 실행한 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["위험성 평가, 안전보건 교육 및 관리체계 구축에서 담당한 업무를 적어주세요.","사고·아차사고 조사와 재발방지 대책 수립 경험을 구체적으로 설명해 주세요.","PSM 또는 ISO 45001 관련 실무 경험이 있다면 담당 역할을 구분해 주세요.","산업안전기사 등 보유 자격과 화학 플랜트 현장 경험을 함께 정리해 주세요."]},
+  environment:{
+   summary:"플랜트의 환경 관련 법규와 인허가 요건을 관리하고, 배출시설 운영, 환경 규제 대응, ISO 14001 인증 운영과 ESG 지표 관리 업무를 지원하는 역할입니다.",
+   fit:"정확한 인허가·대관업무 수행과 함께 현장 데이터를 활용해 환경 관련 개선 과제를 파악하고 관리한 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["운영하거나 관리했던 배출시설 및 환경 관련 인허가의 범위를 작성해 주세요.","대관업무와 환경 법규 대응 과정에서 직접 수행한 역할을 정리해 주세요.","ISO 14001, 온실가스·탄소배출, ESG 지표 관리 경험을 구분해 주세요.","대기환경기사·수질환경기사 등 자격증과 현장 실무 경험을 기재해 주세요."]},
+  engineering:{
+   summary:"Aspen Plus를 활용한 물질·열수지 및 공정 모델링, 공정 조건 최적화, Design Basis·Engineering Spec, PFD·P&ID 검토 등 해중합 공정 설계 업무를 담당하는 포지션입니다.",
+   fit:"공정 시뮬레이션 결과를 실제 설계 요구사항과 연결하고 운전 안정성, 스케일업 가능성을 검토한 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["Aspen Plus 활용 프로젝트에서 모델링한 공정과 담당 범위를 적어주세요.","물질·열수지, 공정 조건 최적화, 설계 산출물 작성 경험을 구체적으로 설명해 주세요.","Lab·Pilot·Commercial 단계의 Scale-up 검토 경험이 있다면 구분해 주세요.","현재 제공된 채용자료상 모집 인원은 0명이며, 실제 모집 재개 여부는 확인이 필요합니다."]},
+  supervisor:{
+   summary:"교대 근무 체계 내에서 생산공정 운전 상태를 확인하고 작업자를 지휘·감독하며, 설비 이상 대응과 정기 점검, 생산 데이터 관리를 수행하는 현장관리 포지션입니다.",
+   fit:"현장 상황을 빠르게 파악하고 작업자와 협업해 공정의 안정적인 가동, 안전관리, 생산 품질을 함께 확보한 경험을 중요하게 살펴볼 수 있습니다.",
+   tips:["담당한 생산공정, 교대 근무 방식, 현장 관리 인원과 책임 범위를 설명해 주세요.","설비 이상 발생 시 조치한 과정과 결과를 사례로 작성해 주세요.","PLC·HMI 활용, 생산 스케줄 및 공정 Data 관리 경험을 정리해 주세요.","현재 제공된 채용자료상 모집 인원은 0명이며, 실제 모집 재개 여부는 확인이 필요합니다."]}
+ };
+ const sharedGuides=[
+  "주요 업무에서 요구하는 경험과 역량을 중심으로 지원서를 작성해 주세요.",
+  "이력과 프로젝트는 본인이 수행한 역할, 문제 해결 과정, 결과가 드러나도록 정리해 주세요.",
+  "자격증과 활용 도구, 포트폴리오 등 역량을 보여줄 수 있는 자료를 함께 제시해 주세요.",
+  "자기소개와 지원동기를 실제 직무 경험 및 본인의 강점과 연결해 작성해 주세요."
+ ];
+ const sharedNotice=[
+  "모집 인원과 자격 요건은 제공된 채용자료 기준입니다. 실제 모집 여부와 일정은 공식 안내를 확인해 주세요.",
+  "학력·경력·자격증 등의 내용은 사실에 근거해 작성해 주세요.",
+  "전형 단계, 인터뷰 방식 및 사전과제 진행 여부는 확정 자료가 없어 별도 안내가 필요합니다.",
+  "본 테스트 사이트는 지원서 자동 접수나 파일 업로드 기능을 제공하지 않습니다."
+ ];
+
+ function section(label,content){return '<section class="detail-section"><h2>'+label+'</h2>'+content+'</section>';}
+ function list(items){return '<ul>'+items.map(v=>'<li>'+escapeText(v)+'</li>').join("")+'</ul>';}
+ function showDetail(id,push=true){
+  $("applyPage").classList.remove("active");
+  const x=jobs.find(job=>job.id===id);if(!x){showList(false);return;}
+  activeJob=id;$("listPage").classList.add("hidden");$("detailPage").classList.add("active");
+  $("detailPage").innerHTML='<div class="detail-layout"><aside class="detail-left"><button type="button" class="detail-back" id="backToList">← 전체 공고로 돌아가기</button><p class="detail-list-label">포지션 <em>6개</em></p><div class="detail-side-list" id="detailSideList" aria-label="다른 채용 포지션"></div></aside><article class="detail-main"><div class="detail-top"><div><h1>'+escapeText(x.title)+'</h1><div class="detail-sub">'+escapeText(jobMeta(x))+' · 디자인 검토용</div></div><div class="detail-controls"><button class="detail-icon-btn" id="shareJob" aria-label="공고 링크 복사" title="공고 링크 복사">'+icons().share+'</button><button class="detail-icon-btn" id="bookmarkJob" aria-label="관심 공고 저장" title="관심 공고 저장" aria-pressed="'+bookmarked.has(id)+'">'+icons().mark+'</button><button class="detail-apply" id="applyJob" '+(x.headcount===0?'disabled':'')+'>'+(x.headcount?'지원하기':'모집 미정')+'</button></div></div><div class="detail-banner detail-banner--careers concept-detail-banner"><div class="concept-detail-art"><span>TERRACLE CAREERS</span><strong>BUILD THE CIRCULAR<br>FUTURE.</strong><small>Research · Engineering · Operations</small></div></div><div class="detail-content">'+
+  section(x.title,'<div class="career-letter"><p class="career-letter__lead">테라클의 '+escapeText(x.role)+'에서 자원순환 기술의 현장 적용을 함께 이끌어갈 동료를 찾습니다.</p><p>테라클은 폐플라스틱을 화학적으로 재활용해 다시 원료로 활용할 수 있도록 기술과 공정을 연구·개발하고 있습니다. 연구개발과 생산기술, 설비 인프라, 환경안전 업무가 유기적으로 연결되어 자원순환의 가능성을 현실로 만들어 갑니다.</p><p>'+escapeText(roleGuides[x.id].summary)+'</p><p>'+escapeText(x.intro)+'</p><p class="career-letter__closing">지금까지 쌓아온 경험을 바탕으로, 테라클과 함께 다음 과제를 해결해 나갈 분을 기다립니다.</p></div>')+
+  section("이런 업무를 해요 (주요 업무)",list(x.tasks))+
+  section("이런 분을 찾고 있어요 (자격 요건)",list(x.qual))+
+  section("이런 분이면 더 좋아요 (우대 사항)",list(x.extra))+
+  section("이런 경험을 중요하게 생각해요",'<p class="long-copy">'+escapeText(roleGuides[x.id].fit)+'</p>')+
+  section("지원서는 이렇게 작성하시면 좋아요",list(roleGuides[x.id].tips.concat(sharedGuides)))+
+  section("테라클 합류 절차 안내",'<div class="career-process"><span>지원서 작성</span><span>서류 검토</span><span>인터뷰</span><span>결과 안내</span></div><p class="detail-secondary">위 단계는 디자인 검토용 절차 예시입니다. 실제 전형 순서, 인터뷰 및 사전과제 여부는 채용 담당자의 공식 안내를 확인해 주세요.</p>')+
+  section("지원 전 꼭 확인해 주세요",list(sharedNotice))+
+  '<hr class="detail-divider">'+'<div class="detail-footer-action"><button type="button" class="detail-apply" id="applyBottom" '+(x.headcount===0?'disabled':'')+'>'+(x.headcount?'지원하기':'모집 미정')+'</button><span class="detail-note">지원 접수 기능은 연결되지 않았습니다.</span></div></div></article></div>';
+  renderSide();
+  $("backToList").addEventListener("click",()=>showList());
+  $("shareJob").addEventListener("click",()=>{const url=location.origin+location.pathname+"#job="+encodeURIComponent(id);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>notify("공고 링크를 복사했습니다.")).catch(()=>notify("주소창의 링크를 복사해 주세요."));}else notify("주소창의 링크를 복사해 주세요.");});
+  $("bookmarkJob").addEventListener("click",()=>{bookmarked.has(id)?bookmarked.delete(id):bookmarked.add(id);$("bookmarkJob").setAttribute("aria-pressed",String(bookmarked.has(id)));notify(bookmarked.has(id)?"관심 공고로 표시했습니다.":"관심 표시를 해제했습니다.");});
+  const apply=()=>showApply(id);
+  if(x.headcount){$("applyJob").addEventListener("click",apply);$("applyBottom").addEventListener("click",apply);}
+  if(push)history.pushState({job:id},"","#job="+encodeURIComponent(id));
+  window.scrollTo(0,0);
+ }
+
+ function showApply(id,push=true){
+  if(window.__terracleApplicationController)window.__terracleApplicationController.abort();
+  const applicationController=new AbortController();
+  window.__terracleApplicationController=applicationController;
+  const x=jobs.find(job=>job.id===id&&job.headcount>0)||null;
+  const initialId=x?.id||"";
+  $("listPage").classList.add("hidden");
+  $("detailPage").classList.remove("active");
+  $("applyPage").classList.add("active");
+  const safeTitle="통합 입사지원";
+  const positionOptions='<option value="">지원 직군을 선택해 주세요</option>'+jobs.map(job=>'<option value="'+job.id+'" '+(job.headcount===0?'disabled':'')+' '+(job.id===initialId?'selected':'')+'>'+escapeText(job.title)+' · '+(job.headcount?job.headcount+'명 모집':'모집인원 0명')+'</option>').join("");
+  $("applyPage").innerHTML=
+   '<button type="button" class="detail-back" id="applyBack">← 채용공고로 돌아가기</button>'+
+   '<header class="apply-hero"><div class="apply-hero-content"><h1>테라클과 함께 미래를 설계할<br>진취적인 인재를 찾습니다</h1>'+
+   '<div class="apply-hero-prose">'+
+    '<p>테라클은 2021년 7월 설립된 화학적 재활용 기업으로, 해중합 기술을 통해 폐 PET와 섬유를 원료(TPA, EG)로 되돌려 다시 시장에 공급합니다. 단순한 재활용을 넘어, 폐기물을 원료로 전환하여 산업 내 순환 구조를 구축하고 있습니다.</p>'+
+    '<p>우리는 기존 기술이 해결하지 못했던 복합·유색·저급 폐기물과 섬유까지 처리하며, 선형적인 경제 구조를 순환 구조로 전환하는 일을 합니다. 플라스틱은 이미 일회용 소재가 아니라, 섬유, 의류, 전자, 건축, 자동차 등 산업 전반을 구성하는 핵심 소재입니다.<br>우리는 “플라스틱 시대”에 살고 있습니다. 테라클은 대안 없는 탈플라스틱이 아니라, 플라스틱을 환경오염 없이 반복적으로 사용할 수 있는 구조를 만듭니다. 이를 통해 석유 기반 원료를 재생 원료로 대체하고, 매립·소각 되는 폐기물을 다시 원료로 전환합니다.</p>'+
+    '<p>테라클은 해중합 기술 분야에서 압도적인 기술력과 제품을 보유하고 시리즈A 159억원의 투자를 유치, 2023년 초격차 +1000선정, 2025년 7번째 그린예비유니콘으로 선정되었습니다. 해당 기술의 본격적인 상용화와 사업 확장을 앞두고 각 분야의 새로운 팀원을 모집하고 있습니다.</p>'+
+   '</div></div></header>'+ 
+   '<div class="apply-shell"><div><header class="apply-top"><div class="apply-eyebrow">APPLICATION / DESIGN TEST</div><h1>'+safeTitle+'</h1>'+
+   '<p>지원자 정보와 자기소개를 작성할 수 있는 테스트 화면입니다. <strong>사이트에서 자동 접수되지는 않습니다.</strong></p></header>'+
+   '<form id="careerApplyForm" class="apply-form">'+
+    '<section><h2>지원 포지션</h2><div class="form-grid"><label class="full">지원 직군 <span class="required">*</span><select name="position" id="applyPosition" required>'+positionOptions+'</select></label></div><p class="form-help">현재 모집 인원이 있는 직군만 선택할 수 있습니다. 모집인원 0명 포지션은 선택할 수 없습니다.</p></section>'+ 
+    '<section><h2>기본 정보</h2><div class="form-grid">'+
+      '<label>이름 <span class="required">*</span><input name="name" type="text" maxlength="60" autocomplete="name" placeholder="이름을 입력해 주세요" required></label>'+
+      '<label>연락처 <span class="required">*</span><input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="010-0000-0000" required></label>'+
+      '<label>이메일 <span class="required">*</span><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="email@example.com" required></label>'+
+      '<label>최종 학력 <span class="required">*</span><select name="education" required><option value="">선택해 주세요</option><option>고등학교 졸업</option><option>전문학사</option><option>학사</option><option>석사</option><option>박사</option><option>기타</option></select></label>'+
+      '<label>총 경력 (년) <span class="required">*</span><input name="years" type="number" min="0" max="60" step="1" placeholder="예: 5" required></label>'+
+      '<label>현재 또는 최근 직무<input name="recentRole" type="text" maxlength="140" placeholder="담당 직무를 작성해 주세요"></label>'+
+    '</div></section>'+
+    '<section><h2>경력 및 역량</h2><div class="form-grid">'+
+      '<label class="full">핵심 경력 및 수행 프로젝트 <span class="required">*</span><textarea name="experience" maxlength="1800" required placeholder="담당 업무, 참여 프로젝트, 성과 등을 구체적으로 작성해 주세요."></textarea></label>'+
+      '<label class="full">보유 자격증 및 활용 가능 기술<textarea name="skills" maxlength="1000" placeholder="직무 관련 자격증, 프로그램, 기술 등을 작성해 주세요."></textarea></label>'+
+      '<label class="full">이력서 또는 포트폴리오 URL<input name="portfolio" type="url" maxlength="450" placeholder="https://"></label>'+
+    '</div><p class="form-help">테스트 화면에는 파일 업로드가 없습니다. 현재는 포트폴리오 URL만 입력할 수 있습니다.</p></section>'+
+    '<section><h2>자기소개</h2><div class="form-grid">'+
+      '<label class="full">자기소개 <span class="required">*</span><textarea name="introduction" maxlength="1800" required placeholder="본인의 강점과 일하는 방식을 소개해 주세요."></textarea></label>'+
+      '<label class="full">테라클 지원동기 <span class="required">*</span><textarea name="motivation" maxlength="1800" required placeholder="테라클에 지원하게 된 계기와 이유를 작성해 주세요."></textarea></label>'+
+      '<label class="full">입사 후 기여할 수 있는 부분<textarea name="contribution" maxlength="1500" placeholder="담당 직무와 연결해 작성해 주세요."></textarea></label>'+
+    '</div></section>'+
+    '<section><h2>최종 확인 및 제출</h2><div class="apply-notice">현재는 채용사이트 디자인 테스트입니다. 아래 제출하기 버튼은 실제 채용 접수로 연결되지 않으며 입력한 개인정보를 서버에 저장하거나 전송하지 않습니다. 정식 채용 접수 기능은 별도로 구축할 예정입니다.</div>'+
+      '<label class="consent-label"><input name="consent" type="checkbox" required><span>테스트 페이지의 처리 방식을 확인했으며 현재 제출하기 버튼으로 실제 지원서가 접수되지 않는다는 점을 이해합니다. <span class="required">*</span></span></label>'+
+      '<div class="form-buttons"><button type="button" id="submitApplyDemo">제출하기</button><button type="button" class="secondary" id="copyApply">지원서 내용 복사</button></div><p class="form-help" id="applyStatus" role="status">테스트 페이지로, 제출하기는 실제 지원 접수가 진행되지 않습니다.</p>'+
+    '</section>'+
+   '</form></div><aside class="apply-summary"><span class="summary-eyebrow">APPLICATION GUIDE</span><h3 id="applySummaryTitle">'+(x?escapeText(x.title):'지원 직군을 선택해 주세요')+'</h3><p id="applySummaryMeta">'+(x?escapeText(jobMeta(x)):'현재 지원 가능한 포지션 4개')+'</p>'+
+     '<ul><li>지원 직군과 기본정보를 선택해 작성</li><li>경력·자기소개·포트폴리오 정보 입력</li><li>현재 제출하기는 테스트용이며 접수되지 않음</li></ul></aside></div>';
+  $("applyBack").addEventListener("click",()=>x?showDetail(x.id):showList());
+  const form=$("careerApplyForm");
+  const roleSelect=$("applyPosition");
+  roleSelect.addEventListener("change",()=>{
+   const selected=jobs.find(job=>job.id===roleSelect.value);
+   $("applySummaryTitle").textContent=selected?.title||"지원 직군을 선택해 주세요";
+   $("applySummaryMeta").textContent=selected?jobMeta(selected):"현재 지원 가능한 포지션 4개";
+  });
+  function enhanceApplicationSelects(){
+   const controls=[];
+   function closeOther(current){
+    for(const c of controls){if(c!==current)c.close();}
+   }
+   form.querySelectorAll('select').forEach((select,index)=>{
+    const wrap=document.createElement("div");
+    wrap.className="apply-select-wrap";
+    select.parentNode.insertBefore(wrap,select);
+    wrap.appendChild(select);
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="apply-select-trigger";
+    button.setAttribute("aria-haspopup","listbox");
+    button.setAttribute("aria-expanded","false");
+    button.setAttribute("aria-label",(select.name==="position"?"지원 직군":"최종 학력")+" 선택");
+    const label=document.createElement("span");
+    const arrow=document.createElement("span");
+    arrow.className="apply-select-arrow";
+    button.append(label,arrow);
+    const menu=document.createElement("div");
+    menu.id="apply-options-"+index;
+    menu.className="apply-select-menu";
+    menu.setAttribute("role","listbox");
+    menu.setAttribute("aria-label",select.name==="position"?"지원 직군 목록":"최종 학력 목록");
+    button.setAttribute("aria-controls",menu.id);
+    menu.hidden=true;
+    let currentIndex=0;
+    const options=[...select.options];
+    const repaint=()=>{
+     label.textContent=select.selectedOptions[0]?.textContent||"선택해 주세요";
+     button.classList.toggle("is-placeholder",!select.value);
+     menu.querySelectorAll("[role=option]").forEach((node,i)=>{
+      node.setAttribute("aria-selected",String(options[i].value===select.value));
+      node.classList.toggle("is-focused",i===currentIndex);
+     });
+    };
+    const focusIndex=i=>{
+     currentIndex=i;
+     const nodes=[...menu.querySelectorAll('[role="option"]')];
+     nodes.forEach((node,j)=>node.classList.toggle("is-focused",i===j));
+     nodes[i]?.scrollIntoView({block:"nearest"});
+    };
+    let api;
+    const close=()=>{menu.hidden=true;wrap.classList.remove("is-open");button.setAttribute("aria-expanded","false")};
+    const open=()=>{
+     closeOther(api);
+     menu.hidden=false;wrap.classList.add("is-open");button.setAttribute("aria-expanded","true");
+     currentIndex=Math.max(0,options.findIndex(o=>o.value===select.value));
+     focusIndex(currentIndex);
+    };
+    const choose=i=>{
+     const opt=options[i];
+     if(!opt||opt.disabled)return;
+     select.value=opt.value;
+     select.dispatchEvent(new Event("change",{bubbles:true}));
+     repaint();close();button.focus();
+    };
+    options.forEach((opt,i)=>{
+     const item=document.createElement("button");
+     item.type="button";
+     item.className="apply-select-option";
+     item.textContent=opt.textContent;
+     item.setAttribute("role","option");
+     item.disabled=opt.disabled;
+     item.addEventListener("click",()=>choose(i));
+     item.addEventListener("mouseenter",()=>{if(!opt.disabled)currentIndex=i;repaint()});
+     menu.appendChild(item);
+    });
+    button.addEventListener("click",()=>menu.hidden?open():close());
+    button.addEventListener("keydown",event=>{
+     const key=event.key;
+     if(key==="Escape"){close();event.preventDefault();return}
+     if(["ArrowDown","ArrowUp","Home","End","Enter"," "].includes(key)){
+      event.preventDefault();
+      if(menu.hidden){open();return}
+      if(key==="Enter"||key===" "){choose(currentIndex);return}
+      if(key==="Home"){currentIndex=0}else if(key==="End"){currentIndex=options.length-1}
+      else{const dir=key==="ArrowDown"?1:-1;for(let tries=0;tries<options.length;tries++){currentIndex=(currentIndex+dir+options.length)%options.length;if(!options[currentIndex].disabled)break}}
+      focusIndex(currentIndex);
+     }
+    });
+    select.addEventListener("change",repaint);
+    select.addEventListener("invalid",()=>{
+     button.classList.add("is-invalid");
+     button.setAttribute("aria-invalid","true");
+     button.focus();
+    });
+    select.addEventListener("change",()=>{button.classList.remove("is-invalid");button.removeAttribute("aria-invalid")});
+    wrap.append(button,menu);
+    wrap.classList.add("is-enhanced");
+    api={close};controls.push(api);repaint();
+   });
+   document.addEventListener("pointerdown",event=>{
+    if(!event.target.closest(".apply-select-wrap"))controls.forEach(c=>c.close());
+   },{signal:applicationController.signal});
+   document.addEventListener("keydown",event=>{
+    if(event.key==="Escape")controls.forEach(c=>c.close());
+   },{signal:applicationController.signal});
+  }
+  enhanceApplicationSelects();
+  function applicationText(){
+   const d=new FormData(form);
+   const chosen=jobs.find(job=>job.id===d.get("position"));
+   const fields=[["지원 포지션",chosen?.title||"미선택"],["이름",d.get("name")],["연락처",d.get("phone")],["이메일",d.get("email")],["최종 학력",d.get("education")],["총 경력 (년)",d.get("years")],["최근 직무",d.get("recentRole")],["주요 경력",d.get("experience")],["자격증·기술",d.get("skills")],["포트폴리오 URL",d.get("portfolio")],["자기소개",d.get("introduction")],["지원동기",d.get("motivation")],["입사 후 기여",d.get("contribution")]];
+   return "TERRACLE CAREERS · 테스트 지원서\n\n"+fields.map(([k,v])=>k+"\n"+String(v||"미기재")).join("\n\n")+"\n\n이력서 및 증빙파일은 메일에 직접 첨부해 주세요.";
+  }
+  function valid(){return form.reportValidity();}
+  $("copyApply").addEventListener("click",async()=>{
+   if(!valid())return;
+   try{await navigator.clipboard.writeText(applicationText());$("applyStatus").textContent="지원서 내용을 복사했습니다. 이메일에 붙여넣어 활용해 주세요.";}
+   catch(e){$("applyStatus").textContent="브라우저에서 자동 복사할 수 없습니다. 브라우저 권한을 확인해 주세요.";}
+  });
+  form.addEventListener("submit",e=>e.preventDefault());
+  $("submitApplyDemo").addEventListener("click",()=>{
+   $("applyStatus").textContent="현재 제출하기는 디자인 테스트용입니다. 지원서는 전송되거나 접수되지 않았습니다.";
+  });
+  if(push)history.pushState({apply:initialId||"general"},"","#apply="+encodeURIComponent(initialId||"general"));
+  window.scrollTo(0,0);
+ }
+
+ function showList(push=true){$("applyPage").classList.remove("active");activeJob=null;$("listPage").classList.remove("hidden");$("detailPage").classList.remove("active");if(push)history.pushState({},"",location.pathname);window.scrollTo(0,0);}
+ document.querySelectorAll(".filters input,.filters select").forEach(node=>node.addEventListener(node.tagName==="INPUT"?"input":"change",render));
+ $("clearFilters").addEventListener("click",()=>{$("searchInput").value="";["roleFilter","siteFilter","typeFilter"].forEach(id=>$(id).value="");render();$("searchInput").focus();});
+ window.addEventListener("popstate",()=>{const a=location.hash.match(/^#apply=([a-z0-9_-]+)$/),m=location.hash.match(/^#job=([a-z0-9_-]+)$/);a?showApply(a[1],false):m?showDetail(m[1],false):showList(false);});
+ initializeCustomFilters();render();loadCareerNews();const a=location.hash.match(/^#apply=([a-z0-9_-]+)$/),m=location.hash.match(/^#job=([a-z0-9_-]+)$/);if(a)showApply(a[1],false);else if(m)showDetail(m[1],false);
+})();
+</script>
+</body>
+</html>
