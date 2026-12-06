@@ -3489,6 +3489,30 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
  #app :is(a.tu-btn,a.tc-mono-order,.tc-service-cta a,.tc-product-actions>a,.tc-product-contact-link,button.tc-contact-submit){transition:none!important}
 }
 </style>
+<style id="terracle-h08-motion">
+/* H08: progressive enhancement; never hide whole editorial sections. */
+.terracle-intro{transition-duration:.28s}
+.terracle-intro__symbol{animation-duration:.7s}
+#app .tu-main.tu-motion-ready .tu-reveal{opacity:1;transform:none;transition:none}
+#app .tu-main.tu-motion-ready .tu-reveal.is-visible .tu-copy{animation:tc-h08-enter .42s ease-out both}
+@keyframes tc-h08-enter{from{opacity:.82;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+ #app :is(.terracle-home-news__card,.tn-card) img{transition:transform .28s ease,opacity .24s ease}
+ #app .terracle-home-news__card:hover img,#app .tn-card:hover img{transform:scale(1.025)}
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+ #app .tu-main.tu-motion-ready .tu-reveal.is-visible .tu-copy,
+ #app .terracle-hero-v3 .terracle-symbol,
+ #app .terracle-hero-v3 .terracle-title .accent,
+ #app .tu-ecosystem .tu-chain-tabs button.is-active em,
+ #app .tc-eco-motion i{animation:none!important}
+ #app :is(.terracle-home-news__card,.tn-card):hover img{transform:none!important;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .terracle-intro{display:none!important}
+ #app .tu-main.tu-motion-ready .tu-reveal{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -3664,7 +3688,7 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
                 if(!Number.isFinite(length)||length<=0)return;
                 path.style.strokeDasharray=length+' '+length;
                 path.style.strokeDashoffset=String(length);
-                path.style.transition='stroke-dashoffset 3.8s cubic-bezier(.25,.1,.25,1) '+((chartIndex*.3)+(index*.09))+'s';
+                path.style.transition='stroke-dashoffset 1.2s cubic-bezier(.25,.1,.25,1) '+((chartIndex*.3)+(index*.09))+'s';
                 paths.push(path);
               }catch(e){}
             });
@@ -3992,7 +4016,7 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
   }
 })();
 </script>
-<script>(function(){var hero=document.getElementById('terracleHeroV3');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,mx=(x-.5)*8,my=(y-.5)*6;hero.style.setProperty('--symbol-x',mx.toFixed(2)+'px');hero.style.setProperty('--symbol-y',(my*.8).toFixed(2)+'px');hero.style.setProperty('--symbol-r',(mx*.05).toFixed(2)+'deg');hero.style.setProperty('--text-x',(mx*.08).toFixed(2)+'px');hero.style.setProperty('--text-y',(my*.06).toFixed(2)+'px')});hero.addEventListener('mouseleave',function(){['--symbol-x','--symbol-y','--symbol-r','--text-x','--text-y'].forEach(function(p){hero.style.removeProperty(p)})})})();</script>
+<script>(function(){var hero=document.getElementById('terracleHeroV3');if(!hero||!window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,mx=(x-.5)*8,my=(y-.5)*6;hero.style.setProperty('--symbol-x',mx.toFixed(2)+'px');hero.style.setProperty('--symbol-y',(my*.8).toFixed(2)+'px');hero.style.setProperty('--symbol-r',(mx*.05).toFixed(2)+'deg');hero.style.setProperty('--text-x',(mx*.08).toFixed(2)+'px');hero.style.setProperty('--text-y',(my*.06).toFixed(2)+'px')});hero.addEventListener('mouseleave',function(){['--symbol-x','--symbol-y','--symbol-r','--text-x','--text-y'].forEach(function(p){hero.style.removeProperty(p)})})})();</script>
 <script>(function(){const footer=document.getElementById('tc-compact-footer');if(!footer)return;footer.querySelector('#tcCompactYear').textContent=new Date().getFullYear();const input=footer.querySelector('#tcCompactSearchInput'),form=footer.querySelector('#tcCompactSearchForm'),results=footer.querySelector('#tcCompactSearchResults');const pages=[['About us','테라클 기업 소개와 비전','about','회사 소개 기업 비전'],['Technology','해중합과 화학적 재활용 기술','technology','기술 pet polymer tpa eg'],['Recycled Monomer','재생 TPA와 EG 제품','product','모노머 단량체 tpa eg'],['BlackTiO₂','Black TiO₂ 촉매 및 Terra-X 기술','product','blacktio2 black tio2 광촉매'],['Service','재활용 테스트와 협업 지원','service','서비스 협업 테스트'],['News','테라클의 새로운 소식','news','뉴스 보도자료 미디어'],['Contact us','제품·투자·제휴 문의','contact','문의 연락 투자 제휴'],['Recruit','테라클 채용 정보','recruit','채용 입사 지원 인재'],['Online Meeting','커리어 미팅 예약','meeting','온라인 미팅 커리어 상담 예약']];function match(q){const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);return words.length?pages.map(p=>({p,score:words.reduce((n,w)=>n+(p[0].toLowerCase().includes(w)?4:0)+((p.join(' ').toLowerCase().includes(w))?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.p):[]}function close(){results.classList.remove('is-open');input.setAttribute('aria-expanded','false')}function render(){results.replaceChildren();if(!input.value.trim()){close();return}const found=match(input.value);if(!found.length){const d=document.createElement('div');d.className='tc-cf__no-result';d.textContent='검색 결과가 없습니다.';results.append(d)}found.forEach(p=>{const a=document.createElement('a');a.className='tc-cf__result';a.href='?page='+encodeURIComponent(p[2]);const t=document.createElement('strong');t.className='tc-cf__result-title';t.textContent=p[0];const d=document.createElement('span');d.className='tc-cf__result-desc';d.textContent=p[1];a.append(t,d);results.append(a)});results.classList.add('is-open');input.setAttribute('aria-expanded','true')}input.addEventListener('input',render);input.addEventListener('focus',()=>{if(input.value.trim())render()});input.addEventListener('keydown',e=>{if(e.key==='Escape')close()});form.addEventListener('submit',e=>{e.preventDefault();const a=results.querySelector('a');if(a)location.href=a.href;else render()});document.addEventListener('click',e=>{if(!footer.querySelector('.tc-cf__search-box').contains(e.target))close()});footer.querySelector('#tcCompactTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))})();</script>
 <script>(function(){
   const root=document.getElementById('terracleUnifiedMain');
@@ -4109,7 +4133,7 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
 })();</script>
 <script>(function(){const root=document.getElementById('terracleLanguage');if(!root)return;const button=root.querySelector('#terracleLanguageButton');const menu=root.querySelector('#terracleLanguageMenu');function setOpen(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open))}button.addEventListener('click',function(){setOpen(menu.hidden)});document.addEventListener('click',function(e){if(!root.contains(e.target))setOpen(false)});root.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);button.focus()}else if(e.key==='ArrowDown'&&document.activeElement===button){e.preventDefault();setOpen(true);menu.querySelector('a')?.focus()}})})();</script>
 <script>(function(){const root=document.getElementById('teracleDepolySection');if(!root)return;const cards=[...root.querySelectorAll('.td-item')];const step=root.querySelector('#tdDetailStep'),title=root.querySelector('#tdDetailTitle'),desc=root.querySelector('#tdDetailDesc');function activate(card){cards.forEach(x=>{const selected=x===card;x.classList.toggle('is-active',selected);x.setAttribute('aria-pressed',String(selected))});if(step)step.textContent=card.dataset.step||'';if(title)title.textContent=card.dataset.title||'';if(desc)desc.textContent=card.dataset.desc||''}cards.forEach(card=>{card.addEventListener('mouseenter',()=>activate(card));card.addEventListener('focus',()=>activate(card));card.addEventListener('click',()=>activate(card))});if(cards[0])activate(cards[0])})();</script>
-<script>(function(){const root=document.getElementById('terracleUnifiedMain');if(!root||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const sections=[...root.querySelectorAll('.tu-reveal')];if(!('IntersectionObserver'in window))return;root.classList.add('tu-motion-ready');const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});sections.forEach(section=>{if(section.getBoundingClientRect().top<window.innerHeight*.8)section.classList.add('is-visible');else observer.observe(section)})})();</script>
+<script>(function(){const root=document.getElementById('terracleUnifiedMain');if(!root||!window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;const sections=[...root.querySelectorAll('.tu-reveal')];if(!('IntersectionObserver'in window))return;root.classList.add('tu-motion-ready');const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});sections.forEach(section=>{if(section.getBoundingClientRect().top<window.innerHeight*.8)section.classList.add('is-visible');else observer.observe(section)})})();</script>
 <script>(function(){const root=document.getElementById('applications');if(!root)return;const buttons=[...root.querySelectorAll('.tu-hotspot')];buttons.forEach(b=>b.addEventListener('click',()=>{const on=b.classList.contains('is-open');buttons.forEach(x=>{x.classList.remove('is-open');x.setAttribute('aria-pressed','false')});if(!on){b.classList.add('is-open');b.setAttribute('aria-pressed','true')}}));document.addEventListener('click',e=>{if(!root.contains(e.target))buttons.forEach(x=>{x.classList.remove('is-open');x.setAttribute('aria-pressed','false')})})})();</script>
 <script>(function(){
   const header=document.querySelector('.header');
@@ -4118,10 +4142,10 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
   const intro=document.getElementById('terracleIntro');if(!intro)return;
   let visited=false;
   try{visited=sessionStorage.getItem('terracle-intro-seen')==='1';sessionStorage.setItem('terracle-intro-seen','1')}catch(e){}
-  function finish(){intro.classList.add('is-done');window.setTimeout(()=>intro.remove(),700)}
-  if(visited||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+  function finish(){intro.classList.add('is-done');window.setTimeout(()=>intro.remove(),320)}
+  if(visited||new URLSearchParams(location.search).has('page')||location.hash||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches){intro.remove();return}
   document.body.style.overflow='hidden';
-  window.setTimeout(()=>{document.body.style.overflow='';finish()},1180);
+  window.setTimeout(()=>{document.body.style.overflow='';finish()},720);
 })();</script>
 <script>
 (function(){
