@@ -3597,6 +3597,29 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
  #app .tc-black-page .tc-black-charts figcaption span{font-size:13px;overflow-wrap:break-word}
 }
 </style>
+<style id="terracle-h14-service">
+/* H14: preserve service copy, media and certification claims. */
+#app .tc-service-page :is(.tc-service-copy,.tc-service-video-column,.tc-service-cert__content,.tc-service-events__gallery figure){min-width:0;max-width:100%}
+#app .tc-service-page .tc-service-copy p,#app .tc-service-page .tc-service-cert__content>p{max-width:75ch;overflow-wrap:break-word}
+#app .tc-service-page .tc-service-test-video{aspect-ratio:16/9;max-width:100%}
+#app .tc-service-page .tc-service-video-fallback{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;overflow-wrap:break-word}
+#app .tc-service-page .tc-service-process__cta{min-height:46px;border-radius:0;font-size:14px;font-weight:600;line-height:1.5;white-space:normal}
+#app .tc-service-page :is(.tc-service-process__cta,.tc-service-video-fallback):focus-visible{outline:2px solid var(--tc-ui-accent);outline-offset:3px}
+#app .tc-service-page .tc-service-events__gallery figure{margin-inline:0}
+#app .tc-service-page .tc-service-cert__mark img{object-fit:contain}
+@media(max-width:800px){
+ #app .tc-service-page .tc-service-test .tc-service-split{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ #app .tc-service-page .tc-service-test-process-bottom{margin-top:0;padding-top:20px}
+ #app .tc-service-page .tc-service-events__gallery{grid-template-columns:minmax(0,1fr);margin-top:24px;gap:24px}
+ #app .tc-service-page .tc-service-cert .tc-service-cert__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+ #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #app .tc-service-page .tc-service-process__cta{width:100%}
+ #app .tc-service-page .tc-service-cert__marks{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #app .tc-service-page .tc-service-cert__mark{min-height:0;padding:18px 0!important}
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -3908,7 +3931,7 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
     if(serviceRoot){
       const gallery=serviceRoot.querySelectorAll('.tc-service-events__gallery img');
       const gallerySources=["https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261119-082013-rectangle-29-1f4d8c64.webp","https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261119-082014-rectangle-4026-7f9dabb3.webp"];
-      gallery.forEach((img,index)=>{if(gallerySources[index]){img.src=gallerySources[index];img.loading='lazy';}});
+      gallery.forEach((img,index)=>{if(gallerySources[index]){const original=img.getAttribute('src');img.addEventListener('error',()=>{if(original&&img.getAttribute('src')!==original)img.src=original},{once:true});img.src=gallerySources[index];img.loading='lazy';img.decoding='async';}});
       const certMarks=serviceRoot.querySelectorAll('.tc-service-cert__mark');
       const certImages=["https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261119-082012-iscc-white-mit-schatten-rgb-1-e5175f74.webp","https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261119-082012-layer-1-dfb1c212.webp"];
       certMarks.forEach((mark,index)=>{
@@ -3916,7 +3939,8 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
         mark.textContent='';
         const img=document.createElement('img');
         img.src=certImages[index];img.alt=index===0?'ISCC Certification':'Green Certification';
-        img.loading='lazy';
+        img.loading='lazy';img.decoding='async';
+        img.addEventListener('error',()=>{const label=document.createElement('strong');label.textContent=img.alt;img.replaceWith(label)},{once:true});
         mark.appendChild(img);
       });
       // Play the supplied recycling test video in the original right-side media area.
