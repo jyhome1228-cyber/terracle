@@ -3403,6 +3403,47 @@ html[lang="zh-CN"] :is(.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,
   margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box;min-width:0;
 }
 </style>
+<style id="terracle-h05-type">
+/* H05: shared editorial typography, excluding recruitment and scientific graphics. */
+:root{
+ --tc-type-page:clamp(32px,2.8vw,44px);
+ --tc-type-section:clamp(27px,2.35vw,38px);
+ --tc-type-subhead:clamp(21px,1.8vw,28px);
+ --tc-type-body:clamp(15px,1.05vw,16px);
+ --tc-type-tracking:-.03em;
+}
+@media(max-width:800px){
+ :root{--tc-type-page:clamp(28px,7vw,34px);--tc-type-section:clamp(25px,6vw,30px);--tc-type-subhead:clamp(20px,5vw,24px);--tc-type-body:15px}
+}
+html[lang="en"]{--tc-type-tracking:-.02em}
+html[lang="zh-CN"]{--tc-type-tracking:0em}
+#app :is(.tc-unified-hero,.tc-product-hero) h1{
+ font-size:var(--tc-type-page)!important;line-height:1.25!important;font-weight:600;letter-spacing:var(--tc-type-tracking)!important;
+}
+#app :is(.tu-main,.tc-tech-page) .tu-title,
+#app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo) h2,
+#app .tc-service-page .tc-service-section h2,
+#app .tc-product-detail .tc-product-information h2,
+#app .tc-black-page .tc-black-heading h2,
+#app .terracle-home-news__header h2{
+ font-size:var(--tc-type-section)!important;line-height:1.35!important;font-weight:600;letter-spacing:var(--tc-type-tracking)!important;
+}
+#app .tc-about .tc-about-feature__title,
+#app .tc-product-detail .tc-product-details h3{
+ font-size:var(--tc-type-subhead)!important;line-height:1.4!important;letter-spacing:var(--tc-type-tracking)!important;
+}
+#app :is(.tu-main,.tc-tech-page) .tu-body,
+#app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-qa__answer) p,
+#app .tc-service-page :is(.tc-service-copy p,.tc-service-cert__content>p),
+#app .tc-black-page .tc-black-copy>p{
+ font-size:var(--tc-type-body)!important;line-height:1.8!important;letter-spacing:var(--tc-type-tracking)!important;
+}
+/* Keep Korean words together where possible; allow emergency wrapping.
+   English wraps at word boundaries; Chinese follows CJK punctuation rules. */
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-service-page,.tc-native-news,.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,p){word-break:keep-all;overflow-wrap:break-word}
+html:is([lang="en"],[lang="zh-CN"]) #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-service-page,.tc-native-news,.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,p){word-break:normal;overflow-wrap:break-word}
+html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-service-page,.tc-native-news,.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,p){line-break:strict;letter-spacing:0}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
