@@ -3450,6 +3450,45 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
 @media(min-width:801px){#main-nav .nav-product__submenu,#main-nav .nav-contact__submenu{transform:translate(-50%,0)}}
 @media(max-width:800px){#main-nav .nav-product__submenu,#main-nav .nav-contact__submenu{top:auto}#main-nav .nav-product__submenu a,#main-nav .nav-contact__submenu a{min-height:44px!important}}
 </style>
+<style id="terracle-h07-components">
+/* H07: shared corporate UI tokens; preserve primary/secondary CTA distinction. */
+:root{--tc-ui-accent:#8fd0d4;--tc-ui-accent-hover:#b8eaee;--tc-ui-border:rgba(255,255,255,.16);--tc-ui-control-border:#647173;--tc-ui-control-bg:#080b0b;--tc-ui-radius:0px;--tc-ui-control-height:46px}
+#app :is(a.tu-btn,a.tc-mono-order,.tc-service-cta a,.tc-product-actions>a,.tc-product-contact-link,button.tc-contact-submit){
+ box-sizing:border-box;min-height:var(--tc-ui-control-height)!important;max-width:100%;
+ border-radius:var(--tc-ui-radius)!important;font-family:inherit;font-size:14px!important;font-weight:600!important;
+ line-height:1.45!important;white-space:normal!important;overflow-wrap:break-word;
+}
+#app :is(.tc-service-cta a,.tc-product-actions>a,.tc-product-contact-link,button.tc-contact-submit){padding:12px 22px!important}
+#app :is(.tc-service-cta a,.tc-product-contact-link,button.tc-contact-submit){background:var(--tc-ui-accent);color:#041214;border:1px solid var(--tc-ui-accent)}
+@media(hover:hover) and (pointer:fine){
+ #app :is(.tc-service-cta a,.tc-product-contact-link,button.tc-contact-submit):hover{background:var(--tc-ui-accent-hover);border-color:var(--tc-ui-accent-hover)}
+}
+#app :is(a.tu-btn,a.tc-mono-order,.tc-service-cta a,.tc-product-actions>a,.tc-product-contact-link,button.tc-contact-submit):focus-visible{outline:2px solid var(--tc-ui-accent);outline-offset:4px}
+#app button.tc-contact-submit:disabled{opacity:.55;cursor:not-allowed}
+#app .tc-contact-form :is(input:not([type=checkbox]),select,textarea){
+ font-family:inherit!important;font-size:16px!important;line-height:1.5;
+ background:var(--tc-ui-control-bg);border:1px solid var(--tc-ui-control-border);border-radius:var(--tc-ui-radius);
+ color:#f5f7f7;min-height:48px;box-sizing:border-box;
+}
+#app .tc-contact-form :is(input,textarea)::placeholder{color:#a2adae;opacity:1}
+#app .tc-contact-form :is(input,select,textarea):focus-visible{border-color:var(--tc-ui-accent);outline:2px solid var(--tc-ui-accent);outline-offset:2px}
+#app .tc-contact-form input[type=checkbox]{accent-color:var(--tc-ui-accent)}
+#app :is(.tc-product-spec,.tc-black-spec) :is(th,td){vertical-align:middle;line-height:1.6;overflow-wrap:break-word}
+#app :is(.tc-product-spec,.tc-black-spec) th{font-weight:600}
+#app .tc-product-spec tr{border-bottom-color:var(--tc-ui-border)}
+#app :is(.tn-card,.terracle-home-news__card){min-width:0;border-radius:var(--tc-ui-radius)}
+#app :is(.tn-card__image,.terracle-home-news__image){border-radius:var(--tc-ui-radius);background-color:#101414}
+#app :is(.tn-card,.terracle-home-news__card):focus-visible{outline:2px solid var(--tc-ui-accent);outline-offset:4px}
+#app .tc-service-process__steps>div{border-color:var(--tc-ui-border)}
+@media(max-width:480px){
+ #app .tc-product-actions>a{flex:1 1 140px;min-width:0!important}
+ #app :is(.tc-service-cta a,.tc-product-contact-link){min-height:48px!important}
+ #app .tc-contact-form button.tc-contact-submit{min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #app :is(a.tu-btn,a.tc-mono-order,.tc-service-cta a,.tc-product-actions>a,.tc-product-contact-link,button.tc-contact-submit){transition:none!important}
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
