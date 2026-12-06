@@ -3374,6 +3374,35 @@ html[lang="zh-CN"] :is(.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,
  #app #terracleUnifiedMain #teracleDepolySection{padding-inline:clamp(26px,4vw,52px)}
 }
 </style>
+<style id="terracle-h04-layout">
+/* H04: common editorial alignment; full-bleed artwork remains untouched. */
+:root{--tc-layout-max:1840px;--tc-layout-gutter:clamp(26px,4.2vw,80px);--tc-content-max:var(--tc-layout-max);--tc-content-gutter:var(--tc-layout-gutter);--tc-page-padding:var(--tc-layout-gutter)}
+@media(max-width:800px){:root{--tc-layout-gutter:clamp(18px,5vw,28px)}}
+@media(max-width:480px){:root{--tc-layout-gutter:18px}}
+.header .header__inner,
+#tc-compact-footer .tc-cf__inner,
+#app #terracleUnifiedMain .tu-section>.tu-inner,
+#app .terracle-home-news__inner,
+#app .tc-about .tc-about-inner,
+#app .tc-tech-page .tu-inner,
+#app .tc-product-detail .tc-product-inner,
+#app .tc-black-page .tc-product-inner,
+#app .tc-service-page .tc-service-inner,
+#app .tc-native-news .tn-inner,
+#app .tc-contact-page .tc-contact-content__inner{
+  width:100%!important;max-width:var(--tc-layout-max)!important;
+  margin-inline:auto!important;padding-inline:var(--tc-layout-gutter)!important;
+  box-sizing:border-box;min-width:0;
+}
+/* Depolymerization and booking sections already own their outer gutters. */
+#app #terracleUnifiedMain #teracleDepolySection,
+#app .terracle-booking-section{padding-inline:var(--tc-layout-gutter)!important}
+#app #terracleUnifiedMain #teracleDepolySection .td-wrap,
+#app .terracle-booking-section .terracle-booking-inner{
+  width:100%;max-width:calc(var(--tc-layout-max) - 2 * var(--tc-layout-gutter))!important;
+  margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box;min-width:0;
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
