@@ -3620,6 +3620,19 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
  #app .tc-service-page .tc-service-cert__mark{min-height:0;padding:18px 0!important}
 }
 </style>
+<style id="terracle-h15-news">
+#app .tc-native-news .tn-card__meta{flex-wrap:wrap;gap:6px 14px}
+#app .tc-native-news .tn-card h3,#app .tc-native-news .tn-article h1,#app .tc-native-news .tn-article__nav strong{overflow-wrap:break-word}
+html[lang="en"] #app .tc-native-news :is(h1,h2,h3,p),html[lang="zh-CN"] #app .tc-native-news :is(h1,h2,h3,p){word-break:normal}
+#app .tc-native-news .tn-article__body img{display:block;max-width:100%;height:auto;object-fit:contain}
+#app .tc-native-news .tn-image-fallback{position:relative;min-height:110px;background:#101414}
+#app .tc-native-news .tn-image-fallback::after{content:attr(data-image-fallback);position:absolute;inset:12px;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.5;color:#bbc4c5;overflow:hidden}
+#app .tc-native-news .tn-back{min-height:44px}
+@media(max-width:800px){#app .tc-native-news .tn-article h1{font-size:clamp(25px,6.5vw,33px);line-height:1.4}
+#app .tc-native-news .tn-article__body p{font-size:15px;line-height:1.85}
+#app .tc-native-news .tn-article__nav{grid-template-columns:minmax(0,1fr)}
+#app .tc-native-news .tn-article__nav>span:empty{display:none}}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -3743,11 +3756,12 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
     main.innerHTML='<div class="tc-native-news"><div class="tn-inner tn-status">'+newsLabels.loading+'</div></div>';
     fetch((['en','zh'].includes(new URLSearchParams(location.search).get('lang'))?'./i18n/news-'+new URLSearchParams(location.search).get('lang')+'.json':'./news-data.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('News data '+r.status);return r.json()}).then(news=>{
       if(!Array.isArray(news)||!news.length)throw new Error('Empty news');
-      if(!Number.isInteger(id)||id<1||id>news.length){
+      const articleIndex=news.findIndex(item=>Number(item.id)===id);
+      if(!Number.isInteger(id)||articleIndex<0){
         document.title='News | Terracle';
-        main.innerHTML='<div class="tc-native-news"><section class="tc-unified-hero tn-hero"><div class="tn-hero__copy"><h1>News</h1></div></section><section class="tn-list"><div class="tn-inner"><div class="tn-grid">'+news.map(item=>'<a class="tn-card" href="'+detailUrl(item.id)+'"><div class="tn-card__image"><img loading="lazy" src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"></div><div class="tn-card__meta"><span>'+htmlEscape(item.source)+'</span><time>'+htmlEscape(item.date)+'</time></div><h3>'+htmlEscape(item.title)+'</h3></a>').join('')+'</div></div></section></div>';
+        main.innerHTML='<div class="tc-native-news"><section class="tc-unified-hero tn-hero"><div class="tn-hero__copy"><h1>News</h1></div></section><section class="tn-list"><div class="tn-inner"><div class="tn-grid">'+news.map(item=>'<a class="tn-card" href="'+detailUrl(item.id)+'"><div class="tn-card__image"><img loading="lazy" src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"></div><div class="tn-card__meta"><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h3>'+htmlEscape(item.title)+'</h3></a>').join('')+'</div></div></section></div>';
       }else{
-        const item=news[id-1];
+        const item=news[articleIndex];
         document.title=item.title+(new URLSearchParams(location.search).get('lang')==='zh'?' | Terracle 新闻':' | Terracle News');
         const description=document.querySelector('meta[name="description"]');
         if(description)description.setAttribute('content',(item.summary||[]).join(' ').slice(0,160));
@@ -3766,8 +3780,13 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
         });
         const sourceLabel=new URLSearchParams(location.search).get('lang')==='zh'?'来源':new URLSearchParams(location.search).get('lang')==='en'?'Source':'출처';
         const nav=(other,direction,label)=>other?'<a href="'+detailUrl(other.id)+'"><small>'+label+'</small><strong>'+htmlEscape(other.title)+'</strong></a>':'<span></span>';
-        main.innerHTML='<div class="tc-native-news"><section class="tn-article"><div class="tn-inner"><div class="tn-article__inner"><a class="tn-back" href="'+newsListUrl+'">'+newsLabels.back+'</a><div class="tn-article__meta"><span>'+htmlEscape(item.category)+'</span><span>'+htmlEscape(item.source)+'</span><time>'+htmlEscape(item.date)+'</time></div><h1>'+htmlEscape(item.title)+'</h1><div class="tn-article__lead">'+(item.summary||[]).map(t=>'<p>'+htmlEscape(t)+'</p>').join('')+'</div><figure class="tn-article__cover"><img src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"><figcaption>'+htmlEscape(item.caption)+'</figcaption></figure><div class="tn-article__body">'+body+'</div><div class="tn-article__source">'+sourceLabel+': '+htmlEscape(item.source)+'</div><nav class="tn-article__nav" aria-label="'+newsLabels.navigation+'">'+nav(news[id-2],'previous',newsLabels.previous)+nav(news[id],'next',newsLabels.next)+'</nav></div></div></section></div>';
+        main.innerHTML='<div class="tc-native-news"><section class="tn-article"><div class="tn-inner"><div class="tn-article__inner"><a class="tn-back" href="'+newsListUrl+'">'+newsLabels.back+'</a><div class="tn-article__meta"><span>'+htmlEscape(item.category)+'</span><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h1>'+htmlEscape(item.title)+'</h1><div class="tn-article__lead">'+(item.summary||[]).map(t=>'<p>'+htmlEscape(t)+'</p>').join('')+'</div><figure class="tn-article__cover"><img src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"><figcaption>'+htmlEscape(item.caption)+'</figcaption></figure><div class="tn-article__body">'+body+'</div><div class="tn-article__source">'+sourceLabel+': '+htmlEscape(item.source)+'</div><nav class="tn-article__nav" aria-label="'+newsLabels.navigation+'">'+nav(news[articleIndex-1],'previous',newsLabels.previous)+nav(news[articleIndex+1],'next',newsLabels.next)+'</nav></div></div></section></div>';
       }
+      main.querySelectorAll('.tc-native-news img').forEach(img=>{
+        img.decoding='async';
+        const fallback=()=>{img.classList.add('tn-image-unavailable');img.style.visibility='hidden';const parent=img.parentElement;if(parent){parent.classList.add('tn-image-fallback');parent.setAttribute('data-image-fallback',img.alt||'Terracle')}};
+        img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();
+      });
       window.scrollTo(0,0);
     }).catch(err=>{
       console.error('[Terracle News]',err);
