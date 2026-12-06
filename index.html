@@ -3579,6 +3579,24 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
  #app .tc-product-detail .tc-product-spec th{width:40%;padding-right:12px}
 }
 </style>
+<style id="terracle-h13-blacktio2">
+/* H13: preserve source measurements and graph geometry; improve data presentation. */
+#app .tc-black-page .tc-black-research__heading h2{line-height:1.35!important;overflow-wrap:break-word;word-break:normal}
+#app .tc-black-page .tc-black-spec-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#app .tc-black-page .tc-black-spec{table-layout:auto}
+#app .tc-black-page .tc-black-spec th,#app .tc-black-page .tc-black-spec td{line-height:1.6;vertical-align:middle}
+#app .tc-black-page .tc-black-charts figure,#app .tc-black-page .tc-black-research__imaging figure{min-width:0;max-width:100%;margin-inline:0}
+#app .tc-black-page .tc-black-charts svg{display:block;width:100%;height:auto;max-width:100%}
+#app .tc-black-page .tc-black-research__imaging img{display:block;max-width:100%;height:auto;object-fit:contain}
+#app .tc-black-page .tc-black-charts figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+@media(max-width:800px){
+ #app .tc-black-page .tc-black-charts{grid-template-columns:minmax(0,1fr)!important;gap:24px}
+ #app .tc-black-page .tc-black-research__imaging{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+ #app .tc-black-page .tc-black-spec-scroll .tc-black-spec{min-width:540px}
+ #app .tc-black-page .tc-black-spec th,#app .tc-black-page .tc-black-spec td{font-size:13px!important;padding:12px 10px}
+ #app .tc-black-page .tc-black-charts figcaption span{font-size:13px;overflow-wrap:break-word}
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -3856,6 +3874,13 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
         scroll.tabIndex=0;
         table.parentNode.insertBefore(scroll,table);
         scroll.appendChild(table);
+        const heading=table.closest('.tc-black-research')?.querySelector('h2');
+        if(heading?.id){scroll.setAttribute('aria-labelledby',heading.id);scroll.removeAttribute('aria-label')}
+      });
+      blackPage?.querySelectorAll('.tc-black-charts figure').forEach(figure=>{
+        const svg=figure.querySelector('svg');
+        const caption=figure.querySelector('figcaption');
+        if(svg&&caption){svg.setAttribute('role','img');svg.setAttribute('aria-label',caption.textContent.trim())}
       });
     }
     window.scrollTo(0,0);
