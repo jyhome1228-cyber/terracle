@@ -3545,6 +3545,23 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
  #app .tc-about .tc-about-ceo__intro{max-width:100%;overflow-wrap:break-word}
 }
 </style>
+<style id="terracle-h11-technology">
+#app .tc-tech-page #teracleDepolySection .td-title{font-size:var(--tc-type-section)!important;line-height:1.38!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-tech-page #teracleDepolySection .td-copy>*{min-width:0}
+#app .tc-tech-page .tu-tech-visual{min-width:0;max-width:100%}
+#app .tc-tech-page .tu-tech-visual img{max-width:100%;height:auto;object-fit:contain}
+#app .tc-tech-page .tu-feature-grid article{min-width:0;overflow-wrap:break-word}
+#app .tc-tech-page .td-mobile-details{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--tc-ui-border)}
+#app .tc-tech-page .td-mobile-details details{border-bottom:1px solid var(--tc-ui-border)}
+#app .tc-tech-page .td-mobile-details summary{display:grid;grid-template-columns:32px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:52px;padding:12px 0;list-style:none;cursor:pointer;font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:break-word}
+#app .tc-tech-page .td-mobile-details summary::-webkit-details-marker{display:none}
+#app .tc-tech-page .td-mobile-details summary::after{content:"+";color:var(--tc-ui-accent);font-size:18px;text-align:center}
+#app .tc-tech-page .td-mobile-details details[open] summary::after{content:"−"}
+#app .tc-tech-page .td-mobile-step{font-size:12px;color:var(--tc-ui-accent);font-variant-numeric:tabular-nums}
+#app .tc-tech-page .td-mobile-details p{margin:0 0 18px;padding-left:44px;font-size:15px;line-height:1.8;color:#bbc4c5;overflow-wrap:break-word}
+#app .tc-tech-page .td-mobile-details summary:focus-visible{outline:2px solid var(--tc-ui-accent);outline-offset:3px}
+@media(max-width:1080px){#app .tc-tech-page #teracleDepolySection .td-mobile{display:block!important}#app .tc-tech-page #teracleDepolySection .td-mobile img{border-radius:0}}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -4010,6 +4027,22 @@ html[lang="zh-CN"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,
         const body=copy.querySelector('.td-body');
         if(body)right.append(body);
         copy.replaceChildren(left,right);
+      }
+      const diagram=depoly.querySelector('.td-mobile');
+      if(diagram){
+        const details=document.createElement('div');
+        details.className='td-mobile-details';
+        depoly.querySelectorAll('.td-item').forEach((card,index)=>{
+          const item=document.createElement('details');
+          const heading=document.createElement('summary');
+          const number=document.createElement('span');
+          number.className='td-mobile-step';number.textContent=card.dataset.step||String(index+1);
+          const label=document.createElement('span');label.textContent=card.dataset.title||'';
+          heading.append(number,label);
+          const description=document.createElement('p');description.textContent=card.dataset.desc||'';
+          item.append(heading,description);details.append(item);
+        });
+        diagram.append(details);
       }
       root.append(depoly);
     }
