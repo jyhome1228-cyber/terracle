@@ -4083,7 +4083,7 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
 .tc-hero-meteors .tc-hero-twinkle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#e3f8ff;box-shadow:0 0 4px rgba(175,224,241,.48);opacity:.16;animation:tc-soft-twinkle var(--period) ease-in-out var(--delay) infinite}
 @keyframes tc-soft-twinkle{0%,100%{opacity:.12;transform:scale(.85)}45%{opacity:.64;transform:scale(1.15)}65%{opacity:.28;transform:scale(1)}}
 .tc-hero-meteors:not(.is-visible) .tc-hero-twinkle{animation-play-state:paused}
-@media(max-width:767px){.tc-hero-meteors i:nth-child(n+3):nth-child(-n+6){display:block}.tc-hero-meteors .tc-hero-twinkle:nth-child(n+32){display:none}#app :is(.tc-technology-hero.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-contact-intro.tc-unified-hero){background-size:auto 110%!important;background-position:right center!important}}
+@media(max-width:767px){.tc-hero-meteors i:nth-child(n+3):nth-child(-n+6){display:block}.tc-hero-meteors .tc-hero-twinkle:nth-child(n+49){display:none}#app :is(.tc-technology-hero.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-contact-intro.tc-unified-hero){background-size:auto 110%!important;background-position:right center!important}}
 @media(prefers-reduced-motion:reduce){.tc-hero-meteors .tc-hero-twinkle{animation:none!important}}
 #app .tc-about .tc-about-ceo__intro{overflow-wrap:break-word!important;word-break:keep-all!important}
 @media(min-width:801px){#app .tc-about .tc-about-ceo__intro .tc-vision-break{display:initial!important}#app .tc-about .tc-about-ceo__intro{max-width:900px!important}}
@@ -5025,10 +5025,10 @@ document.addEventListener('click',function(e){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-visible',e.isIntersecting)),{threshold:0.05}):null;
  const stars=[['8%','13%','64px','13s','1.2s'],['72%','8%','85px','17s','4.5s'],['19%','3%','42px','19s','9s'],['83%','29%','50px','23s','12s'],['3%','25%','48px','21s','6s'],['65%','2%','56px','18s','2.8s'],['24%','20%','38px','26s','15s'],['88%','9%','68px','24s','7.5s'],['12%','39%','46px','20s','11s'],['76%','38%','52px','25s','17s'],['30%','5%','40px','28s','19s'],['92%','18%','36px','29s','23s']];
- const twinkles=Array.from({length:36},(_,i)=>({x:(i*37.13%97+1)+'%',y:(i*19.71%72+3)+'%',size:(i%5===0?2:1)+'px',period:(3.6+i%7*.83)+'s',delay:(-i*.71)+'s'}));
+ const twinkles=Array.from({length:72},(_,i)=>({x:((i*37.13)%97+1)+'%',y:((i*19.71)%72+3)+'%',size:(i%7===0?2.4:i%3===0?1.6:1)+'px',period:(3.6+i%9*.58)+'s',delay:(-i*.73)+'s'}));
  function attach(){
  if(motion.matches)return;
- app.querySelectorAll('.tc-unified-hero,.tc-product-detail .tc-product-hero').forEach(hero=>{
+ app.querySelectorAll('.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-technology-hero,.tc-service-hero,.tn-hero,.tc-contact-intro').forEach(hero=>{
  if(hero.querySelector(':scope > .tc-hero-meteors'))return;
  const layer=document.createElement('div');layer.className='tc-hero-meteors';layer.setAttribute('aria-hidden','true');
  stars.forEach(([x,y,w,period,delay])=>{const star=document.createElement('i');for(const [key,value] of Object.entries({x,y,w,period,delay}))star.style.setProperty('--'+key,value);layer.append(star)});
