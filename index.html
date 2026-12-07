@@ -3768,6 +3768,20 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(pointer:coarse){#app .tc-unified-hero::before{transform:none;will-change:auto}#app .tc-unified-hero::after{animation-duration:16s}}
 @media(prefers-reduced-motion:reduce){#app .tc-unified-hero::before,#app .tc-unified-hero::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
+<style id="terracle-ambient-family-20261207">
+/* Extend the existing corporate hero motion to equivalent product banners. */
+#app .tc-product-detail .tc-product-hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 23% 53%,rgba(0,143,158,.18),transparent 43%),radial-gradient(ellipse at 88% 65%,rgba(0,109,121,.15),transparent 42%),#01050b!important}
+#app .tc-product-detail .tc-product-hero::before{content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 27% 48% at 35% 56%,rgba(26,177,182,.27),transparent 78%),radial-gradient(ellipse 24% 50% at 76% 62%,rgba(10,134,150,.20),transparent 76%);opacity:.75;transform:translate3d(var(--tc-glow-x,0px),var(--tc-glow-y,0px),0);transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease;will-change:transform}
+#app .tc-product-detail .tc-product-hero::after{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 36% 25% at 25% 53%,rgba(22,164,177,.32),transparent 78%),radial-gradient(ellipse 32% 34% at 78% 58%,rgba(9,115,137,.27),transparent 78%);animation:tc-hero-flow 11s ease-in-out infinite alternate;opacity:.8;will-change:transform}
+#app .tc-product-detail .tc-product-hero__content{position:relative;z-index:2}
+#app .tc-service-page .tc-service-cta{position:relative;isolation:isolate;overflow:hidden}
+#app .tc-service-page .tc-service-cta::before{content:"";position:absolute;inset:-30%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 35% 42% at 35% 75%,rgba(20,157,162,.17),transparent 78%),radial-gradient(ellipse 32% 36% at 80% 65%,rgba(4,111,126,.14),transparent 78%);transform:translate3d(var(--tc-unified-x,0px),var(--tc-unified-y,0px),0);transition:transform .9s ease-out}
+#app .tc-service-page .tc-service-cta::after{content:"";position:absolute;inset:-25%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 35% 28% at 30% 70%,rgba(22,164,177,.13),transparent 78%),radial-gradient(ellipse 32% 30% at 78% 60%,rgba(9,115,137,.12),transparent 78%);animation:tc-hero-flow 18s ease-in-out infinite alternate}
+#app .tc-service-page .tc-service-cta__inner{position:relative;z-index:2}
+@media(hover:hover) and (pointer:fine){#app .tc-product-detail .tc-product-hero:hover::before{opacity:1}}
+@media(pointer:coarse){#app .tc-product-detail .tc-product-hero::before{transform:none;will-change:auto}#app .tc-product-detail .tc-product-hero::after{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){#app .tc-product-detail .tc-product-hero::before,#app .tc-product-detail .tc-product-hero::after,#app .tc-service-page .tc-service-cta::before,#app .tc-service-page .tc-service-cta::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4019,8 +4033,8 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         const rect=productHero.getBoundingClientRect();
         const px=(event.clientX-rect.left)/rect.width-.5;
         const py=(event.clientY-rect.top)/rect.height-.5;
-        productHero.style.setProperty('--tc-glow-x',Math.round(px*52)+'px');
-        productHero.style.setProperty('--tc-glow-y',Math.round(py*32)+'px');
+        productHero.style.setProperty('--tc-glow-x',Math.round(px*190)+'px');
+        productHero.style.setProperty('--tc-glow-y',Math.round(py*85)+'px');
       },{passive:true});
       productHero.addEventListener('pointerleave',()=>{
         productHero.style.setProperty('--tc-glow-x','0px');
@@ -4488,14 +4502,14 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 (function(){
   if(!window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
   document.addEventListener('pointermove',function(e){
-    const hero=e.target.closest&&e.target.closest('.tc-unified-hero');
+    const hero=e.target.closest&&e.target.closest('.tc-unified-hero,.tc-service-cta');
     if(!hero)return;
     const rect=hero.getBoundingClientRect();
     hero.style.setProperty('--tc-unified-x',Math.round(((e.clientX-rect.left)/rect.width-.5)*190)+'px');
     hero.style.setProperty('--tc-unified-y',Math.round(((e.clientY-rect.top)/rect.height-.5)*85)+'px');
   },{passive:true});
   document.addEventListener('pointerout',function(e){
-    const hero=e.target.closest&&e.target.closest('.tc-unified-hero');
+    const hero=e.target.closest&&e.target.closest('.tc-unified-hero,.tc-service-cta');
     if(hero&&(!e.relatedTarget||!hero.contains(e.relatedTarget))){
       hero.style.setProperty('--tc-unified-x','0px');
       hero.style.setProperty('--tc-unified-y','0px');
