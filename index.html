@@ -4184,12 +4184,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
         iframe.setAttribute('allowfullscreen','');
         video.appendChild(iframe);
-        const fallback=document.createElement('a');
-        fallback.className='tc-service-video-fallback';
-        fallback.href='https://www.youtube.com/watch?v=arCUoYVPSUM';
-        fallback.target='_blank';fallback.rel='noopener noreferrer';
-        fallback.textContent='YouTube에서 영상 보기';
-        videoCol.append(video,fallback);
+        videoCol.appendChild(video);
         split.replaceChild(videoCol,process);
         const processBottom=document.createElement('div');
         processBottom.className='tc-service-test-process-bottom';
