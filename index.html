@@ -3725,6 +3725,29 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
  document.documentElement.lang=lang==='zh'?'zh-CN':lang;
 })();
 </script>
+<style id="terracle-final-responsive">
+/* Final corporate responsive safeguards; preserve intentional wide diagrams and tables. */
+#app :is(.tc-product-inner,.tc-about-inner,.tc-service-inner,.tn-inner,.tc-contact-content__inner,.terracle-booking-inner){min-width:0}
+#app :is(.tc-product-details,.tc-contact-form-col,.tc-contact-info-col,.tu-copy,.td-copy)>*{min-width:0}
+#app :is(.tc-product-structure,.tu-tech-visual,.tc-service-video-column,.tc-contact-map){max-width:100%}
+#app :is(.tc-product-tabs,.tu-tabs){flex-wrap:wrap}
+#app :is(.tc-product-tabs a,.tu-tabs button){max-width:100%;white-space:normal}
+@media(min-width:801px) and (max-width:1024px){
+ .header #main-nav{gap:8px}
+ .header #main-nav>a,.header #main-nav>div>a{font-size:12px}
+ .header .header__inner{padding-inline:18px!important;column-gap:8px!important}
+}
+@media(max-width:800px){
+ #app .tc-unified-hero{padding-inline:var(--tc-layout-gutter)!important}
+ #app :is(.tc-product-tabs,.tu-tabs){gap:8px}
+ #app .tc-product-tabs a{flex:1 1 125px;width:auto;min-width:0}
+ #app .tc-contact-form :is(input,select,textarea){max-width:100%;font-size:16px}
+ #app .terracle-email-box{max-width:100%}
+ #app .tc-black-spec-scroll{max-width:100%}
+ #tc-compact-footer .tc-cf__search-results{max-height:45dvh}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
