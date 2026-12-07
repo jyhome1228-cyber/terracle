@@ -3782,6 +3782,11 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(pointer:coarse){#app .tc-product-detail .tc-product-hero::before{transform:none;will-change:auto}#app .tc-product-detail .tc-product-hero::after{animation-duration:16s}}
 @media(prefers-reduced-motion:reduce){#app .tc-product-detail .tc-product-hero::before,#app .tc-product-detail .tc-product-hero::after,#app .tc-service-page .tc-service-cta::before,#app .tc-service-page .tc-service-cta::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
+<style id="terracle-service-video-autoplay">
+#app .tc-service-page .tc-service-test-video{border:0;background:#050505}
+#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:32px;text-decoration:none}
+#app .tc-service-page .tc-service-video-fallback:hover,#app .tc-service-page .tc-service-video-fallback:focus-visible{opacity:1;text-decoration:underline}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4132,7 +4137,10 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         const video=document.createElement('div');
         video.className='tc-service-test-video';
         const iframe=document.createElement('iframe');
-        iframe.src='https://www.youtube-nocookie.com/embed/arCUoYVPSUM?rel=0';
+        const videoBase='https://www.youtube-nocookie.com/embed/arCUoYVPSUM';
+        const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'1',loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
+        iframe.src=videoBase+'?'+videoParams.toString();
         iframe.title='Terracle Recycling Test 영상';
         iframe.setAttribute('loading','lazy');
         iframe.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
