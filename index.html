@@ -3981,6 +3981,21 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
 #tc-msds-notice-dialog form{display:flex;justify-content:flex-end;margin:0}
 #tc-msds-notice-dialog button{background:#8fd0d4;color:#071113;border:0;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer}
 </style>
+<style id="terracle-about-original-artwork">
+#app .tc-about .tc-about-business{position:relative;isolation:isolate;background:#03080c!important;overflow:hidden}
+#app .tc-about .tc-about-business::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#03080c 0%,rgba(3,8,12,.94) 20%,rgba(3,8,12,.3) 65%,#03080c 100%),url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074845-rectangle-3955-3318aa59.webp') center bottom / cover no-repeat;pointer-events:none}
+#app .tc-about .tc-about-business>.tc-about-inner{display:block!important;position:relative}
+#app .tc-about .tc-about-business__editorial{max-width:760px!important}
+#app .tc-about .tc-about-business__visual{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:auto!important;position:relative!important;inset:auto!important;margin:clamp(36px,5vw,80px) 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important}
+#app .tc-about .tc-about-business__visual img{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;border-radius:0!important;transform:none!important}
+#app .tc-about .tc-about-feature__visual--facility{padding:0!important;aspect-ratio:4/3!important;background:transparent!important;overflow:hidden}
+#app .tc-about .tc-about-feature__visual--facility img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important}
+#app .tc-about .tc-about-vision{position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(3,8,12,.96) 0%,rgba(3,8,12,.85) 38%,rgba(3,8,12,.34) 100%),url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074845-image-30-656b71cf.webp') center / cover no-repeat!important}
+#app .tc-about .tc-about-vision__prose p{color:#d4dddd!important}
+#app .tc-about .tc-about-ceo{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 92% 72%,rgba(18,80,78,.18),transparent 52%),#050909!important}
+#app .tc-about .tc-about-ceo__mark--art{width:clamp(180px,24vw,380px)!important;height:auto!important;position:absolute!important;right:var(--tc-layout-gutter)!important;bottom:12%!important;opacity:1!important;filter:none!important;z-index:-1!important;pointer-events:none}
+@media(max-width:1000px){#app .tc-about .tc-about-ceo__mark--art{position:relative!important;display:block!important;right:auto!important;bottom:auto!important;margin:30px 0 0 auto!important;width:min(45%,220px)!important;z-index:auto!important}#app .tc-about .tc-about-vision{background-position:65% center!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4405,7 +4420,7 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
           const visual=document.createElement('div');
           visual.className='tc-about-feature__visual'+(index===1?' tc-about-feature__visual--symbol':'');
           const img=document.createElement('img');
-          img.src=index===0?(image?.getAttribute('src')||'./symbol.svg'):'./symbol.svg';
+          img.src=index===0?'https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074844-a8a47bff1367f-d8514ec0.webp':'./symbol.svg';
           img.alt=index===0?'테라클 기업 비주얼':'Terracle 심볼';
           img.loading='lazy';
           visual.appendChild(img);
@@ -4427,7 +4442,7 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
-        const img=photo.cloneNode(false);img.decoding='async';img.alt='Earth';
+        const img=document.createElement('img');img.src='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074843-7a546e1ca3449-90904eae.webp';img.decoding='async';img.alt='Terracle circular recycling value chain';img.loading='lazy';
         visual.appendChild(img);business.insertBefore(visual,businessCopy);
         const editorial=document.createElement('div');editorial.className='tc-about-business__editorial';
         business.insertBefore(editorial,statement);editorial.append(statement,businessCopy);
@@ -4435,9 +4450,9 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
       const technologyFeature=aboutRoot.querySelector('.tc-about-feature:first-child .tc-about-feature__visual');
       if(technologyFeature){
         const diagram=document.createElement('img');
-        diagram.src='./assets/terra-x-original.svg';diagram.alt='Terra-X 기술 이미지';diagram.loading='lazy';diagram.decoding='async';
+        diagram.src='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074844-a8a47bff1367f-d8514ec0.webp';diagram.alt='Terracle production facility';diagram.loading='lazy';diagram.decoding='async';
         technologyFeature.replaceChildren(diagram);
-        technologyFeature.classList.add('tc-about-feature__visual--technical');
+        technologyFeature.classList.remove('tc-about-feature__visual--technical');technologyFeature.classList.add('tc-about-feature__visual--facility');
       }
       // Move existing Vision paragraphs into a readable editorial column.
       const vision=aboutRoot.querySelector('.tc-about-vision__copy');
@@ -4449,6 +4464,7 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
       }
       // Visually promote the existing CEO greeting without duplicating or rewriting copy.
       const ceo=aboutRoot.querySelector('.tc-about-ceo');
+      if(ceo){const mark=ceo.querySelector('.tc-about-ceo__mark');if(mark){mark.src='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074843-1-5751a4f7.webp';mark.classList.add('tc-about-ceo__mark--art');}}
       const introParagraph=ceo?.querySelector('.tc-about-ceo__grid > div:first-child p:first-child');
       if(ceo && introParagraph){
         const intro=document.createElement('p');
