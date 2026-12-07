@@ -4046,6 +4046,17 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
 #app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)::after{display:none!important;animation:none!important}
 @media(max-width:767px){#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero){background-position:60% center!important}}
 </style>
+<style id="terracle-hero-meteors">
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero){position:relative;isolation:isolate;overflow:hidden}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)>.tc-hero-meteors{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)>:not(.tc-hero-meteors){position:relative;z-index:2}
+.tc-hero-meteors i{position:absolute;display:block;top:var(--y);left:var(--x);width:var(--w,65px);height:1px;transform-origin:right center;background:linear-gradient(90deg,transparent,rgba(156,218,231,.18) 35%,rgba(224,250,255,.78));opacity:0;animation:tc-meteor-pass var(--period,13s) linear var(--delay,0s) infinite;filter:drop-shadow(0 0 2px rgba(160,224,239,.35))}
+.tc-hero-meteors i::after{content:"";position:absolute;right:0;top:-.5px;width:2px;height:2px;border-radius:50%;background:#dcfaff}
+@keyframes tc-meteor-pass{0%,3%{opacity:0;transform:translate(0,0) rotate(31deg)}5%{opacity:.72}10%{opacity:.5}14%,100%{opacity:0;transform:translate(145px,87px) rotate(31deg)}}
+.tc-hero-meteors:not(.is-visible) i{animation-play-state:paused}
+@media(max-width:767px){.tc-hero-meteors i:nth-child(n+3){display:none}.tc-hero-meteors i{width:45px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.tc-hero-meteors{display:none!important}.tc-hero-meteors i{animation:none!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4965,6 +4976,23 @@ document.addEventListener('click',function(e){
  if(!d){d=document.createElement('dialog');d.id='tc-msds-notice-dialog';d.setAttribute('aria-labelledby','tc-msds-notice-title');d.setAttribute('aria-describedby','tc-msds-notice-body');d.setAttribute('data-no-translate','');d.innerHTML='<h2 id="tc-msds-notice-title"></h2><p id="tc-msds-notice-body"></p><form method="dialog"><button autofocus></button></form>';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d){const b=d.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)d.close()}});}
  d.querySelector('h2').textContent=copy[0];d.querySelector('p').textContent=copy[1];d.querySelector('button').textContent=copy[2];if(!d.open)d.showModal();
 });
+</script>
+<script id="terracle-hero-meteors-init">
+(function(){
+ const app=document.getElementById('app');if(!app)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-visible',e.isIntersecting)),{threshold:0.05}):null;
+ const stars=[['8%','13%','64px','13s','1.2s'],['72%','8%','85px','17s','4.5s'],['19%','3%','42px','19s','9s'],['83%','29%','50px','23s','12s']];
+ function attach(){
+ if(motion.matches)return;
+ app.querySelectorAll('.tc-unified-hero,.tc-product-detail .tc-product-hero').forEach(hero=>{
+ if(hero.querySelector(':scope > .tc-hero-meteors'))return;
+ const layer=document.createElement('div');layer.className='tc-hero-meteors';layer.setAttribute('aria-hidden','true');
+ stars.forEach(([x,y,w,period,delay])=>{const star=document.createElement('i');for(const [key,value] of Object.entries({x,y,w,period,delay}))star.style.setProperty('--'+key,value);layer.append(star)});
+ hero.append(layer);if(observer)observer.observe(layer);else layer.classList.add('is-visible');
+ });}
+ attach();new MutationObserver(attach).observe(app,{childList:true,subtree:true});motion.addEventListener?.('change',attach);
+})();
 </script>
 </body>
 </html>
