@@ -3661,6 +3661,32 @@ html[lang="en"] #app .tc-native-news :is(h1,h2,h3,p),html[lang="zh-CN"] #app .tc
 #tc-compact-footer .tc-cf__result{display:block;min-height:44px;overflow-wrap:break-word}
 #tc-compact-footer .tc-cf__result:focus-visible,#tc-compact-footer .tc-cf__search-input:focus-visible{outline:2px solid #8fd0d4;outline-offset:-2px}
 </style>
+<style id="terracle-h21-english-layout">
+/* English editorial layout: allow natural wrapping without altering source content. */
+html[lang="en"] #app :is(.tu-main,.tc-about,.tc-product-detail,.tc-service-page,.tc-native-news,.tc-contact-page,.terracle-booking-section) :is(h1,h2,h3,p,figcaption){word-break:normal;overflow-wrap:break-word;hyphens:manual}
+html[lang="en"] #app #terracleUnifiedMain .td-title-line{display:inline;white-space:normal}
+html[lang="en"] #app #terracleUnifiedMain .td-title-line+.td-title-line::before{content:" "}
+html[lang="en"] #app #terracleUnifiedMain .td-title br{display:inline}
+html[lang="en"] #app :is(.tc-product-actions>a,.tc-service-process__cta,.terracle-calendar-external,.terracle-copy-button){white-space:normal!important;text-align:center;overflow-wrap:break-word}
+html[lang="en"] #app .tu-feature-grid article>strong{overflow-wrap:break-word;line-height:1.4}
+html[lang="en"] #app .tc-product-spec :is(th,td){word-break:normal;overflow-wrap:break-word}
+html[lang="en"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.tc-cf__result-title,.tc-cf__result-desc){white-space:normal;overflow-wrap:break-word}
+@media(min-width:801px) and (max-width:1200px){
+ html[lang="en"] .header #main-nav{gap:clamp(8px,1.1vw,14px)}
+ html[lang="en"] .header #main-nav>a,html[lang="en"] .header #main-nav>div>a{font-size:clamp(12px,1.2vw,14px);letter-spacing:-.02em}
+ html[lang="en"] .header .header__inner{column-gap:10px!important}
+}
+@media(max-width:800px){
+ html[lang="en"]{--tc-type-page:clamp(26px,6.6vw,34px);--tc-type-section:clamp(24px,5.8vw,30px)}
+ html[lang="en"] #app #terracleUnifiedMain .td-title br{display:none}
+ html[lang="en"] #app #terracleUnifiedMain .td-title{font-size:var(--tc-type-section)!important}
+ html[lang="en"] #app .tc-tech-page .tu-feature-grid{grid-template-columns:minmax(0,1fr)}
+ html[lang="en"] #app .tc-about .tc-about-feature__title{font-size:clamp(20px,5vw,24px)!important}
+ html[lang="en"] #app .tc-native-news .tn-article h1{font-size:clamp(24px,6.2vw,32px)}
+ html[lang="en"] #app .tc-product-detail .tc-product-spec th{width:42%}
+ html[lang="en"] #app .terracle-booking-section .terracle-email-box{gap:12px}
+}
+</style>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
