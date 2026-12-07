@@ -3716,10 +3716,12 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 (function(){
  const url=new URL(location.href),p=url.searchParams;
  const raw=(p.get('lang')||'ko').toLowerCase().trim();
- const lang=({'en':'en','en-us':'en','en-gb':'en','zh':'zh','zh-cn':'zh','zh-hans':'zh','cn':'zh','ko':'ko','ko-kr':'ko'})[raw]||'ko';
+ const aliases={'en':'en','en-us':'en','en-gb':'en','zh':'zh','zh-cn':'zh','zh-hans':'zh','cn':'zh','ko':'ko','ko-kr':'ko'};
+ const lang=Object.hasOwn(aliases,raw)?aliases[raw]:'ko';
  if(lang==='ko')p.delete('lang');else p.set('lang',lang);
  const page=p.get('page');
  if(page==='product')p.set('page','monomer');
+ else if(page&&!['about','technology','monomer','blacktio2','service','news','contact','meeting','recruit'].includes(page))p.delete('page');
  if(p.get('page')!=='news')p.delete('article');
  if(url.href!==location.href)history.replaceState(history.state,'',url.pathname+url.search+url.hash);
  document.documentElement.lang=lang==='zh'?'zh-CN':lang;
@@ -3748,8 +3750,17 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
+<style id="terracle-final-qa">
+.tc-skip-link{position:fixed;left:16px;top:12px;z-index:10001;transform:translateY(-180%);padding:12px 18px;background:#8fd0d4;color:#041214;font-size:14px;font-weight:600}
+.tc-skip-link:focus{transform:none}
+#app :is(.tc-about-inner,.tc-product-inner,.tc-service-inner,.tn-inner,.terracle-booking-inner){min-width:0}
+#app :is(.tc-contact-form,.terracle-calendar-frame,.tc-black-spec-scroll){max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+<noscript><style>.terracle-intro{display:none!important}</style></noscript>
 </head>
 <body>
+<a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
 <header class="header">
   <div class="header__inner">
@@ -3776,7 +3787,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
     </div>
   </div>
 </header>
-<main id="app">
+<main id="app" tabindex="-1">
   <section class="terracle-hero-video-section" aria-label="Terracle factory hero video">
  <div class="terracle-hero-video-bg"><iframe id="terracleHeroVideo" src="https://player.vimeo.com/video/1204027920?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&autopause=0&dnt=1" title="Terracle Hero Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="terracle-hero-video-shield" aria-hidden="true"></div></div>
 </section>
@@ -4618,5 +4629,6 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
  });
 })();
 </script>
+<script>(function(){const a=document.getElementById('tcSkipLink');if(a){const lang=document.documentElement.lang;a.textContent=lang==='en'?'Skip to content':lang==='zh-CN'?'跳转到正文':'본문 바로가기'}})();</script>
 </body>
 </html>
