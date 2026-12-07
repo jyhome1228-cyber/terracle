@@ -4088,6 +4088,20 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
 #app .tc-about .tc-about-ceo__intro{overflow-wrap:break-word!important;word-break:keep-all!important}
 @media(min-width:801px){#app .tc-about .tc-about-ceo__intro .tc-vision-break{display:initial!important}#app .tc-about .tc-about-ceo__intro{max-width:900px!important}}
 </style>
+<style id="terracle-why-fixed-layout">
+#app .tc-about .tc-why-fixed-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,70px);align-items:start}
+#app .tc-about .tc-why-editorial-left{min-width:0}
+#app .tc-about .tc-why-editorial-left .tc-why-tabs{width:100%;margin:0 0 28px}
+#app .tc-about .tc-why-editorial-left .tc-about-feature:not([hidden]){display:block!important}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__copy{padding-top:0}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body{width:100%;max-width:none!important}
+#app .tc-about .tc-why-fixed-visual{width:100%!important;max-width:none!important;margin:0!important;aspect-ratio:4/3!important;align-self:start;overflow:hidden}
+#app .tc-about .tc-why-fixed-visual img{width:100%!important;height:100%!important;object-fit:cover!important}
+#app .tc-about .tc-why-sentence{display:block}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body p{margin:0 0 20px!important;line-height:1.85!important;word-break:keep-all;overflow-wrap:break-word}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body p:last-child{margin-bottom:0!important}
+@media(max-width:800px){#app .tc-about .tc-why-fixed-layout{grid-template-columns:minmax(0,1fr);gap:28px}#app .tc-about .tc-why-fixed-visual{aspect-ratio:4/3!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4507,7 +4521,14 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
           const body=document.createElement('div');
           body.className='tc-about-feature__body';
           const answer=node.querySelector('.tc-about-qa__answer');
-          if(answer){answer.querySelectorAll('p').forEach(p=>body.appendChild(p.cloneNode(true)))}
+          if(answer){answer.querySelectorAll('p').forEach(p=>{
+            const clone=p.cloneNode(true);
+            if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){
+              const parts=clone.textContent.trim().split(/(?<=\.)\s+(?=[가-힣A-Za-z])/u);
+              if(parts.length>1)clone.replaceChildren(...parts.map((part,i)=>{const span=document.createElement('span');span.className='tc-why-sentence';span.textContent=part+(i<parts.length-1?' ':'');return span;}));
+            }
+            body.appendChild(clone);
+          })}
           copy.append(number,title,body);
           const visual=document.createElement('div');
           visual.className='tc-about-feature__visual'+(index===1?' tc-about-feature__visual--symbol':'');
@@ -4528,7 +4549,11 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
 
           feature.id='tc-why-panel-'+index;feature.setAttribute('role','tabpanel');feature.setAttribute('aria-labelledby',button.id);feature.tabIndex=0;tablist.append(button);return button;
         });
-        featureList.before(tablist);
+        const whyLayout=document.createElement('div');whyLayout.className='tc-why-fixed-layout';
+        const left=document.createElement('div');left.className='tc-why-editorial-left';
+        const fixedVisual=features[0].querySelector('.tc-about-feature__visual');fixedVisual.classList.add('tc-about-feature__visual--facility','tc-why-fixed-visual');
+        features[1].querySelector('.tc-about-feature__visual')?.remove();
+        featureList.before(whyLayout);left.append(tablist,featureList);whyLayout.append(left,fixedVisual);
         function selectWhy(index,focus=false){buttons.forEach((b,i)=>{const on=i===index;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;features[i].hidden=!on;});if(focus)buttons[index].focus();}
         buttons.forEach((b,i)=>{b.addEventListener('click',()=>selectWhy(i));b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=1-i;else if(e.key==='Home')n=0;else if(e.key==='End')n=buttons.length-1;else return;e.preventDefault();selectWhy(n,true);});});selectWhy(0);
       }
