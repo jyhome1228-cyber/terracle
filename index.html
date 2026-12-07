@@ -3920,6 +3920,14 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 #app .tc-about .tc-about-vision__prose p,#app .tc-about .tc-about-business .tc-about-two-col p{font-size:15px!important}
 }
 </style>
+<style id="terracle-about-feature-direction">
+#app .tc-about .tc-about-feature>.tc-about-feature__copy{order:0!important;grid-column:1!important;grid-row:1!important}
+#app .tc-about .tc-about-feature>.tc-about-feature__visual{order:1!important;grid-column:2!important;grid-row:1!important}
+@media(max-width:800px){
+#app .tc-about .tc-about-feature{display:flex!important;flex-direction:column!important}
+#app .tc-about .tc-about-feature>.tc-about-feature__copy,#app .tc-about .tc-about-feature>.tc-about-feature__visual{grid-column:auto!important;grid-row:auto!important}
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
