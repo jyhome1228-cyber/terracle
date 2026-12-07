@@ -3758,6 +3758,16 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
 <noscript><style>.terracle-intro{display:none!important}</style></noscript>
+<style id="terracle-hero-flow-20261207">
+/* A restrained, continuous light field; copy remains stationary. */
+#app .tc-unified-hero{background:radial-gradient(ellipse at 23% 53%,rgba(0,143,158,.18),transparent 43%),radial-gradient(ellipse at 88% 65%,rgba(0,109,121,.15),transparent 42%),#01050b!important}
+#app .tc-unified-hero::before{inset:-18%;background:radial-gradient(ellipse 27% 48% at 35% 56%,rgba(26,177,182,.27),transparent 78%),radial-gradient(ellipse 24% 50% at 76% 62%,rgba(10,134,150,.20),transparent 76%);opacity:.75;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease;will-change:transform}
+#app .tc-unified-hero:hover::before{opacity:1}
+#app .tc-unified-hero::after{inset:-25%;background:radial-gradient(ellipse 36% 25% at 25% 53%,rgba(22,164,177,.32),transparent 78%),radial-gradient(ellipse 32% 34% at 78% 58%,rgba(9,115,137,.27),transparent 78%);animation:tc-hero-flow 11s ease-in-out infinite alternate;opacity:.8;will-change:transform}
+@keyframes tc-hero-flow{0%{transform:translate3d(-7%,-4%,0) scale(1) rotate(-3deg);opacity:.64}50%{transform:translate3d(3%,2%,0) scale(1.12) rotate(1deg);opacity:.95}100%{transform:translate3d(8%,-1%,0) scale(1.03) rotate(4deg);opacity:.72}}
+@media(pointer:coarse){#app .tc-unified-hero::before{transform:none;will-change:auto}#app .tc-unified-hero::after{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){#app .tc-unified-hero::before,#app .tc-unified-hero::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4481,8 +4491,8 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
     const hero=e.target.closest&&e.target.closest('.tc-unified-hero');
     if(!hero)return;
     const rect=hero.getBoundingClientRect();
-    hero.style.setProperty('--tc-unified-x',Math.round(((e.clientX-rect.left)/rect.width-.5)*52)+'px');
-    hero.style.setProperty('--tc-unified-y',Math.round(((e.clientY-rect.top)/rect.height-.5)*32)+'px');
+    hero.style.setProperty('--tc-unified-x',Math.round(((e.clientX-rect.left)/rect.width-.5)*190)+'px');
+    hero.style.setProperty('--tc-unified-y',Math.round(((e.clientY-rect.top)/rect.height-.5)*85)+'px');
   },{passive:true});
   document.addEventListener('pointerout',function(e){
     const hero=e.target.closest&&e.target.closest('.tc-unified-hero');
