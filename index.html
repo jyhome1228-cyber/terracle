@@ -4102,6 +4102,12 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
 #app .tc-about .tc-why-editorial-left .tc-about-feature__body p:last-child{margin-bottom:0!important}
 @media(max-width:800px){#app .tc-about .tc-why-fixed-layout{grid-template-columns:minmax(0,1fr);gap:28px}#app .tc-about .tc-why-fixed-visual{aspect-ratio:4/3!important}}
 </style>
+<style id="terracle-about-locale-wrap">
+html:is([lang="en"],[lang="zh-CN"]) #app .tc-about :is(.tc-about-business__statement,.tc-about-vision h3,.tc-about-ceo__intro){word-break:normal!important;overflow-wrap:break-word!important;text-wrap:balance}
+html[lang="zh-CN"] #app .tc-about .tc-about-vision h2::before{content:"愿景"}
+html[lang="zh-CN"] #app .tc-about .tc-about-business h2::before{content:"业务"}
+html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4946,6 +4952,13 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.
       if(fixed!==href)a.setAttribute('href',fixed);
     });
     const root=document.querySelector('#app');
+    // Translate complete sentences before walking individual text nodes. Korean
+    // editorial line breaks must not fragment translation dictionary keys.
+    root?.querySelectorAll('.tc-about-business__statement,.tc-about-vision h3,.tc-about-ceo__intro').forEach(el=>{
+      const source=el.textContent.replace(/\s+/g,' ').trim();
+      const translated=Object.hasOwn(dict,source)?dict[source]:undefined;
+      if(typeof translated==='string' && translated!==source)el.textContent=translated;
+    });
     const roots=[document.querySelector('#main-nav'),document.querySelector('#tc-compact-footer'),root].filter(Boolean);
     for(const subtree of roots){
       const walker=document.createTreeWalker(subtree,NodeFilter.SHOW_TEXT);
