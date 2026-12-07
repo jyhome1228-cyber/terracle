@@ -3829,6 +3829,27 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(max-width:800px){#app .tc-native-news .tn-card h3{font-size:17px}}
 @media(max-width:400px){#app .tc-native-news .tn-card h3{font-size:16px}}
 </style>
+<style id="terracle-about-hierarchy-fix">
+/* Align Our Business with Why Terracle, keeping the globe as a standalone visual. */
+#app .tc-about .tc-about-inner{max-width:var(--tc-layout-max)!important;padding-inline:var(--tc-layout-gutter)!important;margin-inline:auto!important}
+#app .tc-about :is(.tc-about-business,.tc-about-why) h2{font-size:var(--tc-type-section)!important;font-weight:600!important;line-height:1.35!important;letter-spacing:var(--tc-type-tracking)!important;margin:0 0 36px!important}
+#app .tc-about .tc-about-business h2{grid-column:1/-1;grid-row:1;margin-bottom:0!important}
+#app .tc-about .tc-about-business h2::after{display:none!important;content:none!important}
+#app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3vw,48px) clamp(38px,5vw,88px);align-items:center}
+#app .tc-about .tc-about-business__editorial{grid-column:1;grid-row:2;min-width:0;align-self:center}
+#app .tc-about .tc-about-business__statement{font-size:clamp(22px,2vw,32px)!important;font-weight:550!important;line-height:1.5!important;max-width:none;margin:0 0 28px!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-two-col{display:block!important;max-width:100%;margin:0!important}
+#app .tc-about .tc-about-business__visual{grid-column:2;grid-row:2;align-self:center;justify-self:center;width:min(100%,580px);aspect-ratio:1/1;border:0!important;border-radius:50%;background:transparent;overflow:hidden;margin:0;mask-image:radial-gradient(circle closest-side,#000 91%,transparent 100%);-webkit-mask-image:radial-gradient(circle closest-side,#000 91%,transparent 100%)}
+#app .tc-about .tc-about-business__visual img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;display:block}
+#app .tc-about .tc-about-feature__title{font-size:clamp(22px,2vw,32px)!important;font-weight:550!important;line-height:1.5!important}
+#app .tc-about .tc-about-feature__body p,#app .tc-about .tc-about-two-col p{font-size:var(--tc-type-body)!important;line-height:1.85!important}
+@media(max-width:800px){
+ #app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+ #app .tc-about .tc-about-business__editorial,#app .tc-about .tc-about-business__visual{grid-column:1;grid-row:auto}
+ #app .tc-about .tc-about-business__visual{width:min(88%,380px);aspect-ratio:1/1}
+ #app .tc-about .tc-about-business__statement,#app .tc-about .tc-about-feature__title{font-size:clamp(21px,5.3vw,26px)!important}
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4274,8 +4295,10 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
-        const img=photo.cloneNode(false);img.decoding='async';img.alt='테라클 생산 설비';
+        const img=photo.cloneNode(false);img.decoding='async';img.alt='Earth';
         visual.appendChild(img);business.insertBefore(visual,businessCopy);
+        const editorial=document.createElement('div');editorial.className='tc-about-business__editorial';
+        business.insertBefore(editorial,statement);editorial.append(statement,businessCopy);
       }
       const technologyFeature=aboutRoot.querySelector('.tc-about-feature:first-child .tc-about-feature__visual');
       if(technologyFeature){
