@@ -4493,11 +4493,11 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
   function translateString(s,dict){
     const trimmed=s.trim();
     if(!trimmed)return s;
-    const direct=dict[trimmed];
-    if(direct!==undefined)return s.slice(0,s.indexOf(trimmed))+direct+s.slice(s.indexOf(trimmed)+trimmed.length);
+    const direct=Object.hasOwn(dict,trimmed)?dict[trimmed]:undefined;
+    if(typeof direct==='string')return s.slice(0,s.indexOf(trimmed))+direct+s.slice(s.indexOf(trimmed)+trimmed.length);
     return s;
   }
-  const skip=node=>node.parentElement?.closest('script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu');
+  const skip=node=>node.parentElement?.closest('script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu,.tn-article,.tn-grid');
   let dict={};
   let scheduled=false;
   function apply(){
@@ -4519,6 +4519,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         if(result!==node.nodeValue)node.nodeValue=result;
       }
       subtree.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(el=>{
+        if(el.closest('[data-no-translate],.tn-article,.tn-grid'))return;
         for(const attr of ['placeholder','aria-label','alt','title']){
           if(!el.hasAttribute(attr))continue;
           const prev=el.getAttribute(attr);
