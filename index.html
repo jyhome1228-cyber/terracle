@@ -3712,6 +3712,19 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
  html[lang="zh-CN"] #app .tc-contact-form :is(input,select,textarea){font-size:16px}
 }
 </style>
+<script id="terracle-h25-route-normalizer">
+(function(){
+ const url=new URL(location.href),p=url.searchParams;
+ const raw=(p.get('lang')||'ko').toLowerCase().trim();
+ const lang=({'en':'en','en-us':'en','en-gb':'en','zh':'zh','zh-cn':'zh','zh-hans':'zh','cn':'zh','ko':'ko','ko-kr':'ko'})[raw]||'ko';
+ if(lang==='ko')p.delete('lang');else p.set('lang',lang);
+ const page=p.get('page');
+ if(page==='product')p.set('page','monomer');
+ if(p.get('page')!=='news')p.delete('article');
+ if(url.href!==location.href)history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+})();
+</script>
 </head>
 <body>
 <div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
@@ -4460,9 +4473,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
   if(!params.get('article'))document.title=titleSection+' | Terracle';
   const description=document.querySelector('meta[name="description"]');
   if(description && !params.get('article'))description.setAttribute('content',language==='zh'?'Terracle 化学回收与资源循环技术：将废塑料转化为高品质再生原料。':'Terracle develops chemical recycling and circularity technologies that turn waste plastics into high-quality recycled feedstocks.');
-  const activePage=params.get('page');
   const langText={en:'English',zh:'中文'}[language];
-  const menu=document.getElementById('terracleLanguageMenu');
   const toggle=document.getElementById('terracleLanguageButton');
   if(toggle)toggle.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=langText+' '});
   const localizedHref=(href)=>{
@@ -4470,26 +4481,14 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
     try{
       const url=new URL(href,location.href);
       if(url.origin!==location.origin)return href;
-      if(url.pathname.endsWith('recruit-content.html')||url.pathname.endsWith('.json'))return href;
+      const base=new URL('./',location.href).pathname;
+      if(![base,base+'index.html'].includes(url.pathname))return href;
+      if(url.searchParams.has('lang')&&url.searchParams.get('lang')!==language)return href;
       url.searchParams.set('lang',language);
       return url.pathname+url.search+url.hash;
     }catch(e){return href}
   };
-  if(menu){
-    const destinations=menu.querySelectorAll('a');
-    const choices=['ko','en','zh'];
-    destinations.forEach((a,index)=>{
-      const dest=new URL(location.pathname,location.origin);
-      if(activePage)dest.searchParams.set('page',activePage);
-      const article=params.get('article');
-      if(article)dest.searchParams.set('article',article);
-      if(choices[index]!=='ko')dest.searchParams.set('lang',choices[index]);
-      a.href=dest.pathname+dest.search;
-      a.classList.toggle('is-current',choices[index]===language);
-      if(choices[index]===language)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-    });
-  }
-  const processed=new WeakSet();
+
   function translateString(s,dict){
     const trimmed=s.trim();
     if(!trimmed)return s;
