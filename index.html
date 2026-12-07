@@ -3850,6 +3850,48 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
  #app .tc-about .tc-about-business__statement,#app .tc-about .tc-about-feature__title{font-size:clamp(21px,5.3vw,26px)!important}
 }
 </style>
+<style id="terracle-meeting-editorial-20261207">
+/* Meeting: consistent heading hierarchy, compact contact panel and schedule. */
+#app .terracle-booking-section{padding-block:clamp(48px,5vw,80px) 90px!important}
+#app .terracle-booking-intro{grid-template-columns:minmax(180px,.32fr) minmax(0,.68fr);align-items:center;gap:24px clamp(30px,5vw,70px);padding:0 0 36px;margin:0 0 38px;border-bottom:1px solid var(--tc-ui-border)}
+#app :is(.terracle-intro-title,.terracle-time-head){display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#app :is(.terracle-intro-title,.terracle-time-head)>p{font-size:11px;letter-spacing:.12em;margin:0;color:#8fd0d4}
+#app :is(.terracle-intro-title,.terracle-time-head) h2{font-size:clamp(22px,1.9vw,28px);font-weight:550;line-height:1.4;margin:0;letter-spacing:var(--tc-type-tracking)}
+#app .terracle-intro-content{min-width:0}
+#app .terracle-intro-content p{margin:0 0 12px;color:#c0c8c8}
+#app .terracle-email-box{display:flex;align-items:center;gap:14px;max-width:100%}
+#app .terracle-mail-link{font-size:18px;font-weight:550;text-decoration:none;border-bottom:0}
+#app .terracle-copy-button{border:1px solid rgba(143,208,212,.38);color:#8fd0d4;padding:10px 16px;min-height:44px;background:transparent;line-height:1.4}
+#app .terracle-copy-button:is(:hover,.is-copied){background:#8fd0d4;color:#041214}
+#app .terracle-time-head{margin-bottom:20px}
+#app .terracle-time-area{margin:0 0 36px}
+#app .terracle-booking-section .terracle-time-list{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tc-ui-border);background:#0a0e10}
+#app .terracle-booking-section .terracle-time-item{padding:22px clamp(18px,2.4vw,32px);border-bottom:0;border-right:1px solid var(--tc-ui-border);min-width:0}
+#app .terracle-booking-section .terracle-time-item:last-child{border-right:0}
+#app .terracle-time-item span{font-size:13px;color:#8fd0d4;margin:0 0 8px}
+#app .terracle-booking-section .terracle-time-item strong{font-size:clamp(16px,1.35vw,20px);font-weight:550;line-height:1.55;font-variant-numeric:tabular-nums}
+#app .terracle-booking-section .terracle-calendar-area{margin-top:0;background:#090c0e;color:#f4f7f7;border:1px solid var(--tc-ui-border);padding:clamp(18px,2.5vw,32px)}
+#app .terracle-calendar-label{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:0 0 16px}
+#app .terracle-calendar-label h2{font-size:clamp(21px,1.8vw,26px);font-weight:550;letter-spacing:var(--tc-type-tracking);margin:0 0 8px}
+#app .terracle-calendar-label p,#app .terracle-calendar-tools p{color:#b9c5c6;font-size:14px;line-height:1.65}
+#app .terracle-calendar-label>span{color:#8fd0d4;font-size:12px;white-space:nowrap}
+#app .terracle-calendar-external{background:#8fd0d4;color:#041214;border:1px solid #8fd0d4;padding:10px 18px;font-size:14px;font-weight:550}
+#app .terracle-calendar-external:hover{background:#b8eaee}
+#app .terracle-calendar-tools{margin:0 0 22px}
+#app .terracle-calendar-frame{border:0;background:#fff}
+#app .terracle-booking-note{margin-top:28px}
+@media(max-width:800px){
+ #app .terracle-booking-intro{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:28px;margin-bottom:28px}
+ #app .terracle-time-area{margin-bottom:28px}
+ #app .terracle-booking-section .terracle-time-list{grid-template-columns:minmax(0,1fr)}
+ #app .terracle-booking-section .terracle-time-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-right:0;border-bottom:1px solid var(--tc-ui-border)}
+ #app .terracle-booking-section .terracle-time-item:last-child{border-bottom:0}
+ #app .terracle-time-item span{margin:0}
+ #app .terracle-calendar-label{align-items:flex-start;flex-wrap:wrap}
+ #app .terracle-calendar-external{width:100%}
+ #app .terracle-booking-section .terracle-calendar-area{padding:14px}
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
