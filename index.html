@@ -4371,7 +4371,7 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
         const iframe=document.createElement('iframe');
         const videoBase='https://www.youtube-nocookie.com/embed/arCUoYVPSUM';
         const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'1',loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
+        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'0',disablekb:'1',fs:'0',loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
         iframe.src=videoBase+'?'+videoParams.toString();
         iframe.title='Terracle Recycling Test 영상';
         iframe.setAttribute('loading','lazy');
