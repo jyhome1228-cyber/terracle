@@ -4572,7 +4572,7 @@ html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
         const statement=document.createElement('p');
         statement.className='tc-about-business__statement';
         statement.textContent=lead.textContent;
-        if(statement.textContent.includes('폐PET와 폐의류를 화학적으로')){const phrase='폐PET와 폐의류를 화학적으로';const pos=statement.textContent.indexOf(phrase);const value=statement.textContent;const br=document.createElement('br');br.className='tc-vision-break';statement.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
+        if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))&&statement.textContent.includes('폐PET와 폐의류를 화학적으로')){const phrase='폐PET와 폐의류를 화학적으로';const pos=statement.textContent.indexOf(phrase);const value=statement.textContent;const br=document.createElement('br');br.className='tc-vision-break';statement.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
@@ -4590,6 +4590,9 @@ html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
       }
       // Move existing Vision paragraphs into a readable editorial column.
       const vision=aboutRoot.querySelector('.tc-about-vision__copy');
+      if(vision&&['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){
+        const heading=vision.querySelector('h3');if(heading)heading.textContent=heading.textContent.replace(/\s+/g,' ').trim();
+      }
       if(vision){
         const prose=document.createElement('div');
         prose.className='tc-about-vision__prose';
@@ -4605,7 +4608,7 @@ html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
         intro.className='tc-about-ceo__intro';
         const quote=ceo.querySelector('.tc-about-ceo__grid > div:first-child p:nth-child(2)');
         intro.textContent=quote?.textContent||'';
-        if(intro.textContent.includes('기술만이 해결할 수 있는 문제가')){const phrase='기술만이 해결할 수 있는 문제가';const comma=intro.textContent.indexOf(',');const pos=comma>=0?comma+1:intro.textContent.indexOf(phrase);const value=intro.textContent;const br=document.createElement('br');br.className='tc-vision-break';intro.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos).trimStart()));}
+        if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))&&intro.textContent.includes('기술만이 해결할 수 있는 문제가')){const phrase='기술만이 해결할 수 있는 문제가';const comma=intro.textContent.indexOf(',');const pos=comma>=0?comma+1:intro.textContent.indexOf(phrase);const value=intro.textContent;const br=document.createElement('br');br.className='tc-vision-break';intro.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos).trimStart()));}
         if(quote)quote.remove();
         ceo.querySelector('.tc-about-ceo__grid').insertAdjacentElement('beforebegin',intro);
         // Preserve the Korean wording while separating the requests and closing sentences.
@@ -4956,7 +4959,8 @@ html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
     // editorial line breaks must not fragment translation dictionary keys.
     root?.querySelectorAll('.tc-about-business__statement,.tc-about-vision h3,.tc-about-ceo__intro').forEach(el=>{
       const source=el.textContent.replace(/\s+/g,' ').trim();
-      const translated=Object.hasOwn(dict,source)?dict[source]:undefined;
+      const key=el.matches('.tc-about-business__statement')?'테라클은 친환경 재활용 기술을 기반으로 폐PET와 폐의류를 화학적으로 분해·정제하여 고품질 단량체로 되돌립니다.':el.matches('.tc-about-ceo__intro')?'저희는 기술만으로는 세상의 모든 문제를 해결할 수는 없지만, 기술만이 해결할 수 있는 문제가 분명히 존재한다고 믿습니다.':'저희는 환경에 해를 끼치지 않으면서 플라스틱과 섬유의 무한한 사용을 가능하게 합니다.';
+      const translated=dict[key];
       if(typeof translated==='string' && translated!==source)el.textContent=translated;
     });
     const roots=[document.querySelector('#main-nav'),document.querySelector('#tc-compact-footer'),root].filter(Boolean);
