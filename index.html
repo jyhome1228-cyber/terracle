@@ -3787,6 +3787,43 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 #app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:32px;text-decoration:none}
 #app .tc-service-page .tc-service-video-fallback:hover,#app .tc-service-page .tc-service-video-fallback:focus-visible{opacity:1;text-decoration:underline}
 </style>
+<style id="terracle-about-editorial-20261207">
+/* About: an industrial editorial narrative, without adding unverified facts. */
+#app .tc-about{background:#050505}
+#app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo){padding-block:clamp(80px,7vw,132px)!important;border-top:1px solid rgba(255,255,255,.09)}
+#app .tc-about .tc-about-business>.tc-about-inner{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px clamp(38px,5vw,88px);align-items:start}
+#app .tc-about .tc-about-business h2{grid-column:1/-1;margin:0!important}
+#app .tc-about .tc-about-business__statement{grid-column:1;grid-row:2;margin:0;color:#f4f7f7;font-size:clamp(24px,2.45vw,40px);font-weight:550;line-height:1.43;letter-spacing:var(--tc-type-tracking);max-width:34ch;overflow-wrap:break-word}
+#app .tc-about .tc-about-business__visual{grid-column:2;grid-row:2/span 2;margin:0;min-width:0;aspect-ratio:4/3;overflow:hidden;background:#101616;border:1px solid rgba(255,255,255,.12);align-self:stretch}
+#app .tc-about .tc-about-business__visual img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s ease}
+#app .tc-about .tc-about-two-col{grid-column:1;grid-row:3;display:block!important;min-width:0}
+#app .tc-about .tc-about-two-col p{color:#c0c8c8;line-height:1.85!important;margin:0 0 17px!important}
+#app .tc-about .tc-about-why{background:#090b0c}
+#app .tc-about .tc-about-feature-list{gap:clamp(42px,5vw,80px)}
+#app .tc-about .tc-about-feature{align-items:center;gap:clamp(32px,5vw,76px);padding-bottom:clamp(35px,4vw,70px)}
+#app .tc-about .tc-about-feature__number{color:#8fd0d4;font-size:12px}
+#app .tc-about .tc-about-feature__title{font-size:clamp(25px,2.3vw,36px)!important;line-height:1.35!important;color:#f4f7f7}
+#app .tc-about .tc-about-feature__visual--technical{background:radial-gradient(ellipse at center,#142527,#070b0c 75%);display:flex;align-items:center;justify-content:center;min-height:0!important;aspect-ratio:4/3;padding:clamp(20px,3vw,48px)}
+#app .tc-about .tc-about-feature__visual--technical img{width:100%;height:100%;object-fit:contain}
+#app .tc-about .tc-about-feature__visual--symbol{background:radial-gradient(ellipse at 50% 55%,#122b2e,#080d10 73%);border:1px solid rgba(143,208,212,.12)}
+#app .tc-about .tc-about-vision{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 20% 52%,rgba(24,100,109,.24),transparent 60%),#080e12}
+#app .tc-about .tc-about-vision::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 30% 35% at 30% 52%,rgba(22,164,177,.14),transparent 80%);animation:tc-hero-flow 18s ease-in-out infinite alternate}
+#app .tc-about .tc-about-vision h3{font-size:clamp(26px,2.55vw,42px)!important;line-height:1.44!important;font-weight:550!important;color:#f4f7f7;max-width:100%!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-ceo__intro{font-size:clamp(23px,2.1vw,34px)!important;line-height:1.5!important;color:#f4f7f7;font-weight:500!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-ceo__grid{border-left-color:rgba(143,208,212,.35)}
+@media(hover:hover) and (pointer:fine){#app .tc-about .tc-about-business__visual:hover img{transform:scale(1.025)}}
+@media(max-width:800px){
+ #app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo){padding-block:66px!important}
+ #app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr);gap:22px}
+ #app .tc-about :is(.tc-about-business h2,.tc-about-business__statement,.tc-about-business__visual,.tc-about-two-col){grid-column:1;grid-row:auto}
+ #app .tc-about .tc-about-business__statement{font-size:clamp(23px,5.9vw,30px);max-width:100%}
+ #app .tc-about .tc-about-business__visual{aspect-ratio:16/10}
+ #app .tc-about .tc-about-feature__title{font-size:clamp(22px,5.5vw,28px)!important}
+ #app .tc-about .tc-about-vision h3{font-size:clamp(24px,6vw,32px)!important}
+ #app .tc-about .tc-about-ceo__intro{font-size:clamp(21px,5.5vw,27px)!important}
+}
+@media(prefers-reduced-motion:reduce){#app .tc-about .tc-about-vision::before{animation:none!important}#app .tc-about .tc-about-business__visual img{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4225,6 +4262,28 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         });
         grid.replaceWith(featureList);
       }
+      // Use existing production imagery and approved business copy as an editorial lead.
+      const business=aboutRoot.querySelector('.tc-about-business>.tc-about-inner');
+      const businessCopy=business?.querySelector('.tc-about-two-col');
+      const lead=businessCopy?.querySelector('p');
+      const photo=aboutRoot.querySelector('.tc-about-feature__visual:not(.tc-about-feature__visual--symbol) img');
+      if(business&&businessCopy&&lead&&photo){
+        const statement=document.createElement('p');
+        statement.className='tc-about-business__statement';
+        statement.textContent=lead.textContent;
+        lead.remove();
+        business.insertBefore(statement,businessCopy);
+        const visual=document.createElement('figure');visual.className='tc-about-business__visual';
+        const img=photo.cloneNode(false);img.decoding='async';img.alt='테라클 생산 설비';
+        visual.appendChild(img);business.insertBefore(visual,businessCopy);
+      }
+      const technologyFeature=aboutRoot.querySelector('.tc-about-feature:first-child .tc-about-feature__visual');
+      if(technologyFeature){
+        const diagram=document.createElement('img');
+        diagram.src='./assets/terra-x-original.svg';diagram.alt='Terra-X 기술 이미지';diagram.loading='lazy';diagram.decoding='async';
+        technologyFeature.replaceChildren(diagram);
+        technologyFeature.classList.add('tc-about-feature__visual--technical');
+      }
       // Move existing Vision paragraphs into a readable editorial column.
       const vision=aboutRoot.querySelector('.tc-about-vision__copy');
       if(vision){
@@ -4239,7 +4298,9 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
       if(ceo && introParagraph){
         const intro=document.createElement('p');
         intro.className='tc-about-ceo__intro';
-        intro.textContent='저희는 기술만으로는 세상의 모든 문제를 해결할 수는 없지만, 기술만이 해결할 수 있는 문제가 분명히 존재한다고 믿습니다.';
+        const quote=ceo.querySelector('.tc-about-ceo__grid > div:first-child p:nth-child(2)');
+        intro.textContent=quote?.textContent||'';
+        if(quote)quote.remove();
         ceo.querySelector('.tc-about-ceo__grid').insertAdjacentElement('beforebegin',intro);
       }
     }
