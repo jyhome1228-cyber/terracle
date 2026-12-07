@@ -3947,6 +3947,10 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 #app .tc-about .tc-about-vision h3{word-break:keep-all!important}
 @media(max-width:600px){#app .tc-about .tc-vision-break{display:none}#app .tc-about .tc-vision-break::after{content:" "}}
 </style>
+<style id="terracle-semantic-heading-wrap">
+html[lang="ko"] #app :is(h1,h2,h3,.tc-about-business__statement,.tc-about-ceo__intro){word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance}
+html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__intro,.tc-about-vision h3){text-wrap:wrap}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4389,6 +4393,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         const statement=document.createElement('p');
         statement.className='tc-about-business__statement';
         statement.textContent=lead.textContent;
+        if(statement.textContent.includes('폐PET와 폐의류를 화학적으로')){const phrase='폐PET와 폐의류를 화학적으로';const pos=statement.textContent.indexOf(phrase);const value=statement.textContent;const br=document.createElement('br');br.className='tc-vision-break';statement.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
@@ -4420,6 +4425,7 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
         intro.className='tc-about-ceo__intro';
         const quote=ceo.querySelector('.tc-about-ceo__grid > div:first-child p:nth-child(2)');
         intro.textContent=quote?.textContent||'';
+        if(intro.textContent.includes('기술만이 해결할 수 있는 문제가')){const phrase='기술만이 해결할 수 있는 문제가';const pos=intro.textContent.indexOf(phrase);const value=intro.textContent;const br=document.createElement('br');br.className='tc-vision-break';intro.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
         if(quote)quote.remove();
         ceo.querySelector('.tc-about-ceo__grid').insertAdjacentElement('beforebegin',intro);
       }
