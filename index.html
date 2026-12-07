@@ -4002,6 +4002,23 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
 #app .tc-about .tc-about-business .tc-about-two-col>div:last-child p{margin:0!important}
 #app .tc-about .tc-about-business .tc-about-two-col>div:last-child p+p{margin-top:3px!important}
 </style>
+<style id="terracle-why-tab-editorial">
+#app .tc-about .tc-why-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-bottom:1px solid #303c3e;margin:30px 0 36px}
+#app .tc-about .tc-why-tab{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-height:64px;padding:14px 22px;border:0;border-bottom:2px solid transparent;background:#0a1011;color:#aebbbb;font:inherit;font-size:clamp(15px,1.2vw,18px);font-weight:550;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+#app .tc-about .tc-why-tab+button{border-left:1px solid #283436}
+#app .tc-about .tc-why-tab[aria-selected="true"]{background:#132326;color:#a8e4e6;border-bottom-color:#8fd0d4}
+#app .tc-about .tc-why-tab:hover{background:#152123;color:#fff}
+#app .tc-about .tc-why-tab:focus-visible{outline:2px solid #8fd0d4;outline-offset:-3px}
+#app .tc-about .tc-why-tab-arrow{font-size:18px;font-weight:400}
+#app .tc-about .tc-about-feature-list{display:block!important}
+#app .tc-about .tc-about-feature[hidden]{display:none!important}
+#app .tc-about .tc-about-feature:not([hidden]){padding:0!important;border:0!important;align-items:start!important;animation:tcWhyIn .36s ease-out both}
+#app .tc-about .tc-about-feature__copy{padding-top:8px}
+#app .tc-about .tc-about-feature__visual--symbol{aspect-ratio:4/3!important}
+@keyframes tcWhyIn{from{opacity:.35;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){#app .tc-about .tc-why-tabs{margin:20px 0 26px}#app .tc-about .tc-why-tab{padding:12px;min-height:60px;font-size:14px}#app .tc-about .tc-why-tab-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){#app .tc-about .tc-about-feature:not([hidden]),#app .tc-about .tc-why-tab{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4434,6 +4451,17 @@ html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__
           featureList.appendChild(feature);
         });
         grid.replaceWith(featureList);
+        const tablist=document.createElement('div');tablist.className='tc-why-tabs';tablist.setAttribute('role','tablist');tablist.setAttribute('aria-label','Why Terracle');
+        const features=[...featureList.children];
+        const buttons=features.map((feature,index)=>{
+          const button=document.createElement('button');button.type='button';button.className='tc-why-tab';button.id='tc-why-tab-'+index;button.setAttribute('role','tab');button.setAttribute('aria-controls','tc-why-panel-'+index);
+          const label=document.createElement('span');label.textContent=feature.querySelector('h3').textContent;button.append(label);
+          const arrow=document.createElement('span');arrow.className='tc-why-tab-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';button.append(arrow);
+          feature.id='tc-why-panel-'+index;feature.setAttribute('role','tabpanel');feature.setAttribute('aria-labelledby',button.id);feature.tabIndex=0;tablist.append(button);return button;
+        });
+        featureList.before(tablist);
+        function selectWhy(index,focus=false){buttons.forEach((b,i)=>{const on=i===index;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;features[i].hidden=!on;});if(focus)buttons[index].focus();}
+        buttons.forEach((b,i)=>{b.addEventListener('click',()=>selectWhy(i));b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=1-i;else if(e.key==='Home')n=0;else if(e.key==='End')n=buttons.length-1;else return;e.preventDefault();selectWhy(n,true);});});selectWhy(0);
       }
       // Use existing production imagery and approved business copy as an editorial lead.
       const business=aboutRoot.querySelector('.tc-about-business>.tc-about-inner');
