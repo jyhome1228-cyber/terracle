@@ -4269,6 +4269,12 @@ html[lang="ko"] #app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc
 html[lang="ko"] #app .tc-about .tc-about-ceo__grid .tc-about-sentence{display:block!important}
 html[lang="ko"] #app .tc-about .tc-about-ceo__grid .tc-about-sentence+.tc-about-sentence::before{content:none!important}
 </style>
+<style id="terracle-technology-editorial-qa-20261211">
+html[lang="ko"] #app .tc-tech-page .td-mobile-details p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important;font-size:16px!important}
+html[lang="ko"] #app .tc-tech-page .td-mobile-details p br{display:inline!important}
+#app .tc-tech-page .tu-terrax .tu-features>div>*{min-width:0}
+#app .tc-tech-page .tu-terrax .tu-features strong{overflow-wrap:break-word}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4836,7 +4842,7 @@ html[lang="ko"] #app .tc-about .tc-about-ceo__grid .tc-about-sentence+.tc-about-
           number.className='td-mobile-step';number.textContent=card.dataset.step||String(index+1);
           const label=document.createElement('span');label.textContent=card.dataset.title||'';
           heading.append(number,label);
-          const description=document.createElement('p');description.textContent=card.dataset.desc||'';
+          const description=document.createElement('p');const descriptionText=card.dataset.desc||'';if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){descriptionText.split(/(?<=\.)\s+/u).forEach((sentence,i)=>{if(i)description.append(document.createElement('br'));description.append(document.createTextNode((i?' ':'')+sentence));});}else{description.textContent=descriptionText;}
           item.append(heading,description);details.append(item);
         });
         diagram.append(details);
