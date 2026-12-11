@@ -4108,6 +4108,27 @@ html[lang="zh-CN"] #app .tc-about .tc-about-vision h2::before{content:"愿景"}
 html[lang="zh-CN"] #app .tc-about .tc-about-business h2::before{content:"业务"}
 html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
 </style>
+<style id="terracle-refinement-phase1-20261211">
+/* Shared editorial foundation. Preserve full-bleed media, scientific diagrams and functional controls. */
+:root{--tc-type-page:clamp(32px,3vw,44px);--tc-type-section:clamp(26px,2.5vw,36px);--tc-type-subhead:clamp(21px,1.8vw,26px);--tc-type-body:17px;--tc-type-label:14px;--tc-copy:#d2d9da;--tc-ui-accent:#9edbe5;--tc-space-section:clamp(90px,7vw,126px);--tc-layout-gutter:clamp(26px,4.4vw,80px)}
+#app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3,p){overflow-wrap:break-word}
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3,p){word-break:keep-all!important}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero) h1{font-size:var(--tc-type-page)!important;line-height:1.22!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-title,.td-title),#app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo) h2,#app .tc-service-page .tc-service-section h2,#app .tc-product-detail .tc-product-information h2,#app .tc-black-page .tc-black-heading h2,#app .terracle-home-news__header h2{font-size:var(--tc-type-section)!important;line-height:1.32!important;font-weight:600!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-body,.td-body),#app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid) p,#app .tc-service-page :is(.tc-service-copy p,.tc-service-cert__content>p),#app .tc-black-page .tc-black-copy>p{font-size:var(--tc-type-body)!important;line-height:1.78!important;color:var(--tc-copy)!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-kicker,.td-kicker),#app .terracle-home-news__kicker{font-size:var(--tc-type-label)!important;line-height:1.5!important;letter-spacing:.07em!important;color:var(--tc-ui-accent)!important;font-weight:600!important}
+#app .terracle-home-news__content p{font-size:15px;line-height:1.7;color:var(--tc-copy)}
+#app .terracle-home-news__meta{font-size:12px;color:#b8bfc0}
+#app .terracle-hero-v3 .terracle-title .accent{background:none;-webkit-text-fill-color:#9edbe5;color:#9edbe5;animation:none}
+#app .terracle-hero-v3 .terracle-title .line:hover,#app .terracle-hero-v3 .terracle-sub:hover{transform:none;text-shadow:none}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)::before{background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.22) 55%,#000 100%)!important}
+#app .tc-about .tc-about-business{background-color:#000!important}
+#app .tc-about .tc-about-business::before{mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 85%,transparent)}
+#app .tc-hero-meteors i{display:none!important}
+#app .tc-hero-meteors .tc-hero-twinkle{animation:none!important;opacity:.12;box-shadow:none}
+@media(min-width:801px){#app .tu-main .tu-section,#app .terracle-home-news{padding-block:var(--tc-space-section)}}
+@media(max-width:800px){:root{--tc-type-page:clamp(28px,7vw,32px);--tc-type-section:clamp(25px,6vw,28px);--tc-type-subhead:21px;--tc-type-body:16px;--tc-type-label:13px;--tc-layout-gutter:clamp(18px,5vw,28px);--tc-space-section:clamp(64px,9vw,80px)}#app .tu-main .tu-section,#app .terracle-home-news{padding-block:var(--tc-space-section)}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
