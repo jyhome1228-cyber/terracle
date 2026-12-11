@@ -4199,6 +4199,15 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) 
 #app .tc-about .tc-about-vision__prose p:last-child{margin-bottom:0!important}
 #app .tc-about .tc-about-ceo__grid .tc-about-ceo__intro{font-size:var(--tc-type-body)!important;font-weight:400!important;line-height:1.8!important;margin-bottom:24px!important}
 </style>
+<style id="terracle-technology-p16-p17-20261211">
+#app .tc-tech-page .tc-technology-hero{border-bottom:0!important;background-color:#000!important}
+#app .tc-tech-page .tc-technology-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.08) 55%,#000 100%)!important}
+#app .tc-tech-page #teracleDepolySection{background-color:#000!important;border-top:0!important}
+#app .tc-tech-page #teracleDepolySection .td-copy-right{padding-top:0!important;align-self:center}
+#app .tc-tech-page #teracleDepolySection .td-detail-panel{display:none!important}
+html[lang="ko"] #app .tc-tech-page #teracleDepolySection :is(.td-title,.td-body) br{display:inline!important}
+html[lang="ko"] #app .tc-tech-page #teracleDepolySection :is(.td-title,.td-body){word-break:keep-all!important;text-wrap:wrap!important}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4736,12 +4745,12 @@ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) 
     root.className='tu-main tc-tech-page';
     const hero=document.createElement('section');
     hero.className='tc-technology-hero tc-unified-hero';
-    hero.innerHTML='<div class="tc-technology-hero__copy"><p class="tc-unified-kicker">TECHNOLOGY</p><h1>Technology</h1><p>Terracle’s Core Recycling Technology</p></div>';
+    hero.innerHTML='<div class="tc-technology-hero__copy"><h1>Technology</h1></div>';
     root.append(hero);
     if(depoly){
       depoly.classList.remove('tu-reveal');
       const title=depoly.querySelector('.td-title');
-      if(title)title.innerHTML='빵을 깨끗한 밀가루와 물로 되돌리는 것처럼, <br>원재료로 되돌리는 기술';
+      // Retain the shared homepage depolymerization heading and semantic breaks.
       const copy=depoly.querySelector('.td-copy');
       if(copy){
         const left=document.createElement('div');
