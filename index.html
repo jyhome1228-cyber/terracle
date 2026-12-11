@@ -4360,6 +4360,18 @@ html[lang="ko"] #app .terracle-booking-section :is(h2,p,strong){word-break:keep-
 #app .tc-service-page .tc-service-hero.tc-unified-hero,#app .tc-native-news .tn-hero.tc-unified-hero{height:auto!important;max-height:none!important;min-height:var(--tc-reference-hero-height,430px)!important}
 @media(max-width:767px){#app .tc-service-page .tc-service-hero.tc-unified-hero,#app .tc-native-news .tn-hero.tc-unified-hero{min-height:330px!important}}
 </style>
+<style id="terracle-header-hero-seam-20261211">
+/* Blend the existing dark header into each subpage hero without moving navigation or changing artwork. */
+body:not(:has(.terracle-hero-video-section)) .header{border-bottom-color:transparent!important;box-shadow:none!important;background:#000!important}
+#app .tc-about .tc-about-hero.tc-unified-hero::before,
+#app .tc-service-page .tc-service-hero.tc-unified-hero::before,
+#app .tc-native-news .tn-hero.tc-unified-hero::before{
+background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(3,8,12,.08) 24%,rgba(3,8,12,.08) 60%,#03080c 100%)!important;
+}
+#app :is(.tc-technology-hero.tc-unified-hero,.tc-contact-intro.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-meeting-unified-hero)::before{
+background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%,rgba(0,0,0,.20) 60%,#000 100%)!important;
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
