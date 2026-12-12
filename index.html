@@ -4331,11 +4331,10 @@ html[lang="ko"] #app .terracle-booking-section :is(h2,p,strong){word-break:keep-
 @media(max-width:600px){#app .terracle-booking-section .terracle-email-box{flex-wrap:wrap}#app .terracle-booking-section .terracle-calendar-external{max-width:100%}}
 </style>
 <style id="terracle-product-hero-restore-20261211">
-/* Restore the original full-width Product artwork framing shown in the review PPT.
-   Scope to Product only; keep all approved copy, tabs and product information. */
-#app .tc-product-detail .tc-product-hero{background-size:cover!important;background-position:center 52%!important;background-repeat:no-repeat!important;background-color:#03080d!important}
-#app .tc-product-detail .tc-product-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(0,0,0,.36))!important;inset:0!important}
-@media(max-width:767px){#app .tc-product-detail .tc-product-hero{background-size:cover!important;background-position:60% center!important}}
+/* Match Contact hero framing on both Product pages, retaining the product navigation and copy. */
+#app .tc-product-detail .tc-product-hero{box-sizing:border-box;width:100%;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:430px!important;height:auto!important;max-height:none!important;padding:90px var(--tc-page-padding,6.2vw) 95px!important;margin:0!important;background-size:auto 145%!important;background-position:right center!important;background-repeat:no-repeat!important;background-color:#000!important}
+#app .tc-product-detail .tc-product-hero__content{width:100%;text-align:center}
+@media(max-width:767px){#app .tc-product-detail .tc-product-hero{min-height:330px!important;padding:70px 20px 74px!important;background-size:auto 110%!important;background-position:right center!important}}
 </style>
 <style id="terracle-subhero-about-reference-20261211">
 /* Use the existing About us artwork and its exact framing on the requested Service and News banners. */
