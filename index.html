@@ -4415,6 +4415,20 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 #app .terracle-booking-section :is(.terracle-booking-meta,.terracle-booking-note){border-top-color:var(--tc-ui-border)}
 @media(max-width:480px){:root{--tc-layout-gutter:18px}#app .tc-product-detail .tc-product-hero{padding-inline:var(--tc-layout-gutter)!important}}
 </style>
+<style id="terracle-responsive-final-pass-20261212">
+/* Keep the approved desktop layout; accommodate short and narrow viewports. */
+@media(max-width:800px){
+ .header #main-nav.is-open{max-height:calc(100vh - var(--header,66px));max-height:calc(100dvh - var(--header,66px));overflow-y:auto;overscroll-behavior-y:contain}
+ #app :is(.tc-contact-form-col,.tc-contact-details,.terracle-calendar-area,.terracle-calendar-label){min-width:0;max-width:100%;box-sizing:border-box}
+ #app .tc-contact-details :is(a,p),#app .tn-article__source a{overflow-wrap:anywhere}
+ #app .terracle-calendar-label>span{min-width:0;white-space:normal;overflow-wrap:break-word}
+ #app .tc-contact-form :is(input,select,textarea){box-sizing:border-box;min-width:0}
+}
+@media(max-width:480px){
+ #app .tc-product-tabs a{white-space:normal;text-align:center;overflow-wrap:break-word}
+ #app .terracle-booking-section .terracle-calendar-area{padding:8px}
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
