@@ -4372,6 +4372,13 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(3,8,12,.08) 24
 background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%,rgba(0,0,0,.20) 60%,#000 100%)!important;
 }
 </style>
+<style id="terracle-maintenance-notice-20261212">
+#tc-maintenance-dialog{box-sizing:border-box;width:min(420px,calc(100% - 40px));max-height:calc(100% - 40px);margin:auto;padding:36px 30px 28px;border:1px solid #35474a;border-radius:4px;background:#090e10;color:#f5f7f7;font-family:inherit;text-align:center;box-shadow:0 20px 80px rgba(0,0,0,.45)}
+#tc-maintenance-dialog::backdrop{background:rgba(0,0,0,.72)}
+#tc-maintenance-dialog h2{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.4;margin:0 0 26px;word-break:keep-all}
+#tc-maintenance-dialog button{display:block;width:100%;min-height:46px;background:#9edbe5;color:#071315;border:0;font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#tc-maintenance-dialog button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -5297,5 +5304,20 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 })();
 </script>
 <script id="terracle-contact-align-p25">(function(){const root=document.querySelector('.tc-contact-page');if(!root)return;const left=root.querySelector('.tc-contact-form-col'),field=root.querySelector('#tc-contact-name');if(!left||!field)return;function align(){root.style.setProperty('--tc-contact-align',Math.max(0,field.getBoundingClientRect().top-left.getBoundingClientRect().top)+'px')}align();window.addEventListener('resize',align);if('ResizeObserver'in window)new ResizeObserver(align).observe(left);document.fonts?.ready.then(align)})();</script>
+<dialog id="tc-maintenance-dialog" aria-labelledby="tc-maintenance-title" data-no-translate><h2 id="tc-maintenance-title">사이트 수정 중입니다.</h2><form method="dialog"><button type="submit" autofocus>확인</button></form></dialog>
+<script id="tc-maintenance-init">
+(function(){
+ const ENABLED=true;if(!ENABLED)return;
+ const dialog=document.getElementById('tc-maintenance-dialog');if(!dialog||typeof dialog.showModal!=='function')return;
+ const key='terracle-maintenance-notice-20261212';
+ try{if(sessionStorage.getItem(key)==='1')return}catch(e){}
+ const lang=(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();
+ const copy=lang.startsWith('en')?['Website updates in progress.','OK']:lang.startsWith('zh')?['网站正在更新中。','确定']:['사이트 수정 중입니다.','확인'];
+ dialog.querySelector('h2').textContent=copy[0];dialog.querySelector('button').textContent=copy[1];
+ dialog.addEventListener('close',()=>{try{sessionStorage.setItem(key,'1')}catch(e){}});
+ dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
+ dialog.showModal();
+})();
+</script>
 </body>
 </html>
