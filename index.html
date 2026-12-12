@@ -4405,6 +4405,16 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 #app .tc-product-detail .tc-product-spec td,#app .tc-black-page .tc-black-spec td:nth-child(2){font-variant-numeric:tabular-nums}
 @media(max-width:480px){#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(2) td,#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(3) td{white-space:normal;overflow-wrap:anywhere}}
 </style>
+<style id="terracle-editorial-spacing-rules-20261212">
+/* Harmonize existing editorial rules without changing approved section layouts. */
+#app .tc-native-news :is(.tn-list__intro,.tn-card__meta){border-bottom-color:var(--tc-ui-border)}
+#app .tc-native-news :is(.tn-article__source,.tn-article__nav a),#app .tc-product-detail .tc-product-item,#app .tc-black-page .tc-black-research{border-top-color:var(--tc-ui-border)}
+#app .tc-black-page .tc-black-spec :is(th,td){border-bottom-color:var(--tc-ui-border)}
+#app .tc-tech-page .tu-terrax .tu-features{border-top-color:var(--tc-ui-border)}
+#app .tc-tech-page .tu-terrax .tu-features>div{border-bottom-color:var(--tc-ui-border)}
+#app .terracle-booking-section :is(.terracle-booking-meta,.terracle-booking-note){border-top-color:var(--tc-ui-border)}
+@media(max-width:480px){:root{--tc-layout-gutter:18px}#app .tc-product-detail .tc-product-hero{padding-inline:var(--tc-layout-gutter)!important}}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
