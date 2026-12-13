@@ -54,7 +54,7 @@
   margin-top: 16px;
 }
 
-/* Compact the shared depolymerization diagram while preserving all source artwork. */
+/* Keep the shared diagram compact in height and aligned to the full body width. */
 @media (min-width: 1081px) {
   #app #teracleDepolySection {
     padding-block: clamp(64px, 5vw, 88px) !important;
@@ -65,7 +65,7 @@
   #app #terracleUnifiedMain #teracleDepolySection .td-flow-layout,
   #app .tc-tech-page #teracleDepolySection .td-flow-layout {
     width: 100%;
-    max-width: 1240px !important;
+    max-width: none !important;
     margin-inline: 0 auto !important;
     grid-template-columns: minmax(0, .98fr) 32px minmax(0, 1.08fr) 32px minmax(0, .88fr) !important;
     gap: 18px !important;
