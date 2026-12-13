@@ -1,0 +1,217 @@
+/* Final feedback refinements. Keep source copy and scientific artwork intact. */
+
+/* The supplied molecule PNGs include substantial transparent margins.
+   Size their visible alpha bounds to the card, without cropping atom/bond data.
+   Measured source bounds: PET 90,486–938,772 / 1029×1219;
+   oligomer 126,462–1033,751 / 1159×1219. */
+#app #teracleDepolySection .td-card[data-step] {
+  overflow: visible !important;
+  padding-inline: 14px !important;
+}
+#app #teracleDepolySection .td-card[data-step] .td-card-visual {
+  position: relative;
+  /* Only transparent canvas margins exceed this viewport. The measured
+     atom/bond bounds remain inside it, including hover and active states. */
+  overflow: hidden !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+#app #teracleDepolySection .td-card[data-step] .td-card-visual img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--tc-molecule-canvas-width, 113%) !important;
+  height: var(--tc-molecule-canvas-height, 360%) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  translate: -50% -50% !important;
+  pointer-events: none;
+}
+#app #teracleDepolySection .td-card[data-step="02"] {
+  --tc-molecule-canvas-width: 119%;
+  --tc-molecule-canvas-height: 370%;
+}
+#app #teracleDepolySection .td-card[data-step="03"] {
+  --tc-molecule-canvas-width: 150%;
+  --tc-molecule-canvas-height: 160%;
+}
+#app #teracleDepolySection .td-card[data-step="04"] {
+  --tc-molecule-canvas-width: 270%;
+  --tc-molecule-canvas-height: 240%;
+}
+#app #teracleDepolySection .td-card[data-step] .td-card-label {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  margin-top: 16px;
+}
+
+/* Let narrow news cards wrap as complete paragraphs; retain the authored
+   semantic breaks when a card is wide enough to accommodate both clauses. */
+#app .terracle-home-news__content {
+  container-type: inline-size;
+  container-name: tc-news-copy;
+  min-width: 0;
+}
+html[lang="ko"] #app .terracle-home-news__content p {
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  letter-spacing: -.025em !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty !important;
+}
+html[lang="ko"] #app .terracle-home-news__content p br {
+  display: none !important;
+}
+@container tc-news-copy (min-width: 420px) {
+  html[lang="ko"] #app .terracle-home-news__content p br {
+    display: initial !important;
+  }
+}
+
+/* Product explanation: balance the long contrast sentence and avoid an
+   isolated final verb. No product claims or analysis artwork are altered. */
+#app .tc-black-page .tc-black-copy {
+  container-type: inline-size;
+  container-name: tc-black-copy;
+}
+html[lang="ko"] #app .tc-black-page .tc-black-copy > p {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty !important;
+}
+html[lang="ko"] #app .tc-black-page .tc-black-copy > p br {
+  display: none !important;
+}
+html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
+  text-wrap: balance !important;
+}
+@container tc-black-copy (min-width: 720px) {
+  html[lang="ko"] #app .tc-black-page .tc-black-copy > p br {
+    display: initial !important;
+  }
+  html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
+    text-wrap: pretty !important;
+  }
+}
+
+/* Use the existing Terracle star geometry for the PPT's News banner. */
+#app .tc-native-news .tn-hero.tc-unified-hero {
+  min-height: clamp(320px, 26vw, 400px) !important;
+  background: radial-gradient(ellipse at 15% 50%, rgba(30, 132, 150, .16), transparent 37%), #03080c !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#app .tc-native-news .tn-hero.tc-unified-hero::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0;
+  background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .12) 28%, transparent 58%, #03080c 100%) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  pointer-events: none;
+}
+#app .tc-native-news .tn-hero.tc-unified-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto !important;
+  top: 50% !important;
+  left: clamp(26px, 6vw, 110px) !important;
+  width: clamp(210px, 20vw, 290px) !important;
+  height: clamp(210px, 20vw, 290px) !important;
+  background: url("./terracle-news-star.svg") center / contain no-repeat !important;
+  opacity: .96 !important;
+  transform: translateY(-50%) !important;
+  animation: none !important;
+  filter: drop-shadow(0 0 24px rgba(86, 216, 231, .3));
+  z-index: 1;
+  pointer-events: none;
+}
+#app .tc-native-news .tn-hero .tn-hero__copy {
+  position: relative;
+  z-index: 2 !important;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: 28px;
+  text-align: center;
+}
+#app .tc-native-news .tn-hero .tn-hero__copy > p {
+  text-wrap: balance;
+}
+
+/* The exact night-sky artwork used by the existing recruitment page. */
+#app .tc-about .tc-about-ceo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000 url("https://cdn.imweb.me/upload/S2023030963558ef55ba8e/8645293d553d9.png") center center / cover no-repeat !important;
+}
+#app .tc-about .tc-about-ceo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .08) 13%, rgba(0, 0, 0, .14) 76%, #000 100%);
+  pointer-events: none;
+}
+#app .tc-about .tc-about-ceo > .tc-about-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* A lighter setting for the supplied transparent product application art.
+   Padding belongs to the outer visual only; each hotspot retains its original
+   coordinate system relative to the unchanged desktop image wrapper. */
+#app #applications .tc-application-visual {
+  box-sizing: border-box;
+  padding: clamp(18px, 2.2vw, 30px);
+  background: linear-gradient(145deg, #f4f8f8 0%, #dae8eb 100%) !important;
+}
+#app #applications :is(.tc-app-desktop, .tc-app-mobile) > img {
+  filter: brightness(1.45) contrast(.96) !important;
+}
+#app #applications .tc-app-mobile {
+  /* White callout labels are baked into the supplied mobile artwork. */
+  background: linear-gradient(145deg, #284c59, #3b6471);
+}
+
+@media (max-width: 800px) {
+  #app .tc-native-news .tn-hero.tc-unified-hero {
+    min-height: 300px !important;
+  }
+  #app .tc-native-news .tn-hero.tc-unified-hero::after {
+    left: -48px !important;
+    width: 190px !important;
+    height: 190px !important;
+    opacity: .64 !important;
+  }
+  #app .tc-native-news .tn-hero .tn-hero__copy {
+    padding-inline: 30px;
+  }
+  #app .tc-about .tc-about-ceo {
+    background-position: 38% top !important;
+  }
+  #app #applications .tc-application-visual {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app #teracleDepolySection .td-card[data-step] .td-card-visual img {
+    transition: none !important;
+  }
+}

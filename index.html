@@ -4429,6 +4429,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
  #app .terracle-booking-section .terracle-calendar-area{padding:8px}
 }
 </style>
+<link rel="stylesheet" href="./assets/feedback-refinements-20261213.css?v=1">
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4804,7 +4805,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
   }else if(page==='contact'){
     document.title='Contact us | Terracle';
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page==='contact')a.setAttribute('aria-current','page')});
-    document.getElementById('app').innerHTML="<div class=\"tc-contact-page\">\n<section class=\"tc-contact-intro tc-unified-hero\"><div class=\"tc-contact-intro__inner\"><h1>Contact us</h1><p>We respond to all inquiries within 48 hours.</p></div></section>\n<section class=\"tc-contact-content\"><div class=\"tc-contact-content__inner\">\n<div class=\"tc-contact-form-col\"><p class=\"tc-contact-help\">제품, 투자, 제휴 및 사업 관련 문의를 남겨주세요.</p><form id=\"tcContactForm\" class=\"tc-contact-form\">\n<label for=\"tc-contact-name\">이름 / Name <b>*</b></label><input id=\"tc-contact-name\" name=\"name\" required autocomplete=\"name\">\n<label for=\"tc-contact-phone\">연락처 / Contact <b>*</b></label><input id=\"tc-contact-phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\" inputmode=\"tel\" maxlength=\"40\" required placeholder=\"+82 10 1234 5678\">\n<label for=\"tc-contact-email\">이메일 / E-mail <b>*</b></label><input id=\"tc-contact-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"tc-contact-type\">문의유형 / Type of Inquiry <b>*</b></label><select id=\"tc-contact-type\" name=\"type\" required><option value=\"\">(선택)</option><option value=\"product\">제품 문의</option><option value=\"technology\">기술·재활용 테스트</option><option value=\"partnership\">사업 제휴</option><option value=\"investment\">투자 문의</option><option value=\"other\">기타 문의</option></select>\n<label for=\"tc-contact-detail\">문의내용 / Inquiry Detail <b>*</b></label><textarea id=\"tc-contact-detail\" name=\"message\" rows=\"5\" required></textarea>\n<label for=\"tc-contact-agree\">개인정보 수집 및 이용 동의 <b>*</b></label><div class=\"tc-contact-privacy\" id=\"tc-contact-privacy\" tabindex=\"0\"><strong>개인정보 수집·이용 안내</strong><p>문의 회신을 위해 이름, 연락처, 이메일, 문의유형 및 문의내용을 사용합니다. <br>동의하지 않으실 수 있으나, 이 경우 문의 메일 작성 기능을 이용할 수 없습니다.</p><p>이 화면은 입력값을 서버에 저장하지 않습니다. <br>아래 버튼을 누르면 사용자의 메일 앱에서 문의 내용을 작성하도록 연결됩니다. <br>메일 발송 이후의 개인정보 처리에 관한 상세 내용은 테라클에 확인해 주세요.</p></div>\n<label class=\"tc-contact-agree\"><input id=\"tc-contact-agree\" type=\"checkbox\" aria-describedby=\"tc-contact-privacy\" required><span>개인정보 수집 및 이용에 동의합니다.</span></label>\n<button class=\"tc-contact-submit\" type=\"submit\">이메일로 문의하기</button><p class=\"tc-contact-feedback\" id=\"tcContactFeedback\" role=\"status\" aria-live=\"polite\">메일 앱에서 발송을 완료해야 문의가 전달됩니다.</p>\n</form></div>\n<div class=\"tc-contact-info-col\"><div class=\"tc-contact-map\"><iframe loading=\"lazy\" title=\"테라클 인천 R&D 센터 위치\" referrerpolicy=\"no-referrer-when-downgrade\" src=\"https://www.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%A0%95%EC%84%9C%EC%A7%84%EB%A1%9C%20410&output=embed\"></iframe></div>\n<div class=\"tc-contact-details\"><div class=\"tc-contact-details__label\">Address</div><div class=\"tc-contact-addresses\"><div><strong>본사</strong><p>충청남도 당진시 합덕읍 소소리 644</p></div><div><strong>인천 R&amp;D 센터 및 Pilot Plant</strong><p>인천광역시 서구 정서진로 410, <br>녹색융합클러스터 D 216호 PT-F동 01호</p></div><div><strong>제1공장</strong><p>충청남도 당진시 합덕읍 소소리 644</p></div></div>\n<div class=\"tc-contact-details__label\">E-mail</div><a href=\"mailto:info@terracle.im\">info@terracle.im</a>\n<div class=\"tc-contact-details__label\">Tel</div><a href=\"tel:+82327102891\">+82 32-710-2891~2</a>\n<div class=\"tc-contact-details__label\">SNS</div><div class=\"tc-contact-social\"><a href=\"https://www.youtube.com/@terracle\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"4\" fill=\"#ff0000\"/><path d=\"M10 8l6 4-6 4z\" fill=\"white\"/></svg>YouTube</a><a href=\"https://www.linkedin.com/company/terracle\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#0a66c2\"/><path fill=\"white\" d=\"M5 9h3v10H5zm1.5-5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9h3v1.4c.7-1 1.6-1.6 3-1.6 2.5 0 3.5 1.5 3.5 4V19h-3v-5.5c0-1.4-.4-2.1-1.5-2.1-1.2 0-2 1-2 2.2V19h-3z\"/></svg>LinkedIn</a></div></div>\n</div></div></section></div>";
+    document.getElementById('app').innerHTML="<div class=\"tc-contact-page\">\n<section class=\"tc-contact-intro tc-unified-hero\"><div class=\"tc-contact-intro__inner\"><h1>Contact us</h1><p>We respond to all inquiries within 48 hours.</p></div></section>\n<section class=\"tc-contact-content\"><div class=\"tc-contact-content__inner\">\n<div class=\"tc-contact-form-col\"><p class=\"tc-contact-help\">제품, 투자, 제휴 및 사업 관련 문의를 남겨주세요.</p><form id=\"tcContactForm\" class=\"tc-contact-form\">\n<label for=\"tc-contact-name\">이름 / Name <b>*</b></label><input id=\"tc-contact-name\" name=\"name\" required autocomplete=\"name\">\n<label for=\"tc-contact-phone\">연락처 / Contact <b>*</b></label><input id=\"tc-contact-phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\" inputmode=\"tel\" maxlength=\"40\" required placeholder=\"+82 10 1234 5678\">\n<label for=\"tc-contact-email\">이메일 / E-mail <b>*</b></label><input id=\"tc-contact-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>\n<label for=\"tc-contact-type\">문의유형 / Type of Inquiry <b>*</b></label><select id=\"tc-contact-type\" name=\"type\" required><option value=\"\">(선택)</option><option value=\"product\">제품 문의</option><option value=\"technology\">기술·재활용 테스트</option><option value=\"partnership\">사업 제휴</option><option value=\"investment\">투자 문의</option><option value=\"other\">기타 문의</option></select>\n<label for=\"tc-contact-detail\">문의내용 / Inquiry Detail <b>*</b></label><textarea id=\"tc-contact-detail\" name=\"message\" rows=\"5\" required></textarea>\n<label for=\"tc-contact-agree\">개인정보 수집 및 이용 동의 <b>*</b></label><div class=\"tc-contact-privacy\" id=\"tc-contact-privacy\" tabindex=\"0\"><strong>개인정보 수집·이용 안내</strong><p>문의 회신을 위해 이름, 연락처, 이메일, 문의유형 및 문의내용을 사용합니다. <br>동의하지 않으실 수 있으나, 이 경우 문의 메일 작성 기능을 이용할 수 없습니다.</p><p>이 화면은 입력값을 서버에 저장하지 않습니다. <br>아래 버튼을 누르면 사용자의 메일 앱에서 문의 내용을 작성하도록 연결됩니다. <br>메일 발송 이후의 개인정보 처리에 관한 상세 내용은 테라클에 확인해 주세요.</p></div>\n<label class=\"tc-contact-agree\"><input id=\"tc-contact-agree\" type=\"checkbox\" aria-describedby=\"tc-contact-privacy\" required><span>개인정보 수집 및 이용에 동의합니다.</span></label>\n<button class=\"tc-contact-submit\" type=\"submit\">이메일로 문의하기</button><p class=\"tc-contact-feedback\" id=\"tcContactFeedback\" role=\"status\" aria-live=\"polite\">메일 앱에서 발송을 완료해야 문의가 전달됩니다.</p>\n</form></div>\n<div class=\"tc-contact-info-col\"><div class=\"tc-contact-map\"><iframe loading=\"lazy\" title=\"테라클 인천 R&D 센터 위치\" referrerpolicy=\"no-referrer-when-downgrade\" src=\"https://www.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%A0%95%EC%84%9C%EC%A7%84%EB%A1%9C%20410&output=embed\"></iframe></div>\n<div class=\"tc-contact-details\"><div class=\"tc-contact-details__label\">Address</div><div class=\"tc-contact-addresses\"><div><strong>본사</strong><p>충청남도 당진시 합덕읍 소소리 644</p></div><div><strong>인천 R&amp;D 센터 및 Pilot Plant</strong><p>인천광역시 서구 정서진로 410, <br>녹색융합클러스터 B205호 / PT D-05호</p></div><div><strong>제1공장</strong><p>충청남도 당진시 합덕읍 소소리 644</p></div></div>\n<div class=\"tc-contact-details__label\">E-mail</div><a href=\"mailto:info@terracle.im\">info@terracle.im</a>\n<div class=\"tc-contact-details__label\">Tel</div><a href=\"tel:+82327102891\">+82 32-710-2891~2</a>\n<div class=\"tc-contact-details__label\">SNS</div><div class=\"tc-contact-social\"><a href=\"https://www.youtube.com/@terracle\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"4\" fill=\"#ff0000\"/><path d=\"M10 8l6 4-6 4z\" fill=\"white\"/></svg>YouTube</a><a href=\"https://www.linkedin.com/company/terracle\" target=\"_blank\" rel=\"noopener noreferrer\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#0a66c2\"/><path fill=\"white\" d=\"M5 9h3v10H5zm1.5-5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9h3v1.4c.7-1 1.6-1.6 3-1.6 2.5 0 3.5 1.5 3.5 4V19h-3v-5.5c0-1.4-.4-2.1-1.5-2.1-1.2 0-2 1-2 2.2V19h-3z\"/></svg>LinkedIn</a></div></div>\n</div></div></section></div>";
     const form=document.getElementById('tcContactForm');
     form?.addEventListener('submit',function(event){
       event.preventDefault();
@@ -5188,92 +5189,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
   },{passive:true});
 })();
 </script>
-<script id="terracle-i18n-runtime">
-(function(){
-  const params=new URLSearchParams(location.search);
-  const language=(params.get('lang')||'ko').toLowerCase();
-  if(!['en','zh'].includes(language))return;
-  document.documentElement.lang=language==='zh'?'zh-CN':'en';
-  const localizedTitles={
-    en:{about:'About Us',technology:'Technology',monomer:'Recycled Monomer',blacktio2:'BlackTiO₂',service:'Service',contact:'Contact Us',recruit:'Careers',meeting:'Online Meeting',news:'News'},
-    zh:{about:'关于我们',technology:'技术',monomer:'再生单体',blacktio2:'黑色 TiO₂',service:'服务',contact:'联系我们',recruit:'人才招聘',meeting:'在线会议',news:'新闻'}
-  };
-  const titleSection=localizedTitles[language][params.get('page')]||'Terracle';
-  if(!params.get('article'))document.title=titleSection+' | Terracle';
-  const description=document.querySelector('meta[name="description"]');
-  if(description && !params.get('article'))description.setAttribute('content',language==='zh'?'Terracle 化学回收与资源循环技术：将废塑料转化为高品质再生原料。':'Terracle develops chemical recycling and circularity technologies that turn waste plastics into high-quality recycled feedstocks.');
-  const langText={en:'English',zh:'中文'}[language];
-  const toggle=document.getElementById('terracleLanguageButton');
-  if(toggle)toggle.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=langText+' '});
-  const localizedHref=(href)=>{
-    if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||href.startsWith('javascript:'))return href;
-    try{
-      const url=new URL(href,location.href);
-      if(url.origin!==location.origin)return href;
-      const base=new URL('./',location.href).pathname;
-      if(![base,base+'index.html'].includes(url.pathname))return href;
-      if(url.searchParams.has('lang')&&url.searchParams.get('lang')!==language)return href;
-      url.searchParams.set('lang',language);
-      return url.pathname+url.search+url.hash;
-    }catch(e){return href}
-  };
-
-  function translateString(s,dict){
-    const trimmed=s.trim();
-    if(!trimmed)return s;
-    const direct=Object.hasOwn(dict,trimmed)?dict[trimmed]:undefined;
-    if(typeof direct==='string')return s.slice(0,s.indexOf(trimmed))+direct+s.slice(s.indexOf(trimmed)+trimmed.length);
-    return s;
-  }
-  const skip=node=>node.parentElement?.closest('script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu,.tn-article,.tn-grid');
-  let dict={};
-  let scheduled=false;
-  function apply(){
-    scheduled=false;
-    document.querySelectorAll('a[href]').forEach(a=>{
-      if(a.closest('.lang-menu')||a.hasAttribute('data-language-choice'))return;
-      const href=a.getAttribute('href');
-      const fixed=localizedHref(href);
-      if(fixed!==href)a.setAttribute('href',fixed);
-    });
-    const root=document.querySelector('#app');
-    // Translate complete sentences before walking individual text nodes. Korean
-    // editorial line breaks must not fragment translation dictionary keys.
-    root?.querySelectorAll('.tc-about-business__statement,.tc-about-vision h3,.tc-about-ceo__intro').forEach(el=>{
-      const source=el.textContent.replace(/\s+/g,' ').trim();
-      const key=el.matches('.tc-about-business__statement')?'테라클은 해중합 기술을 기반으로 PET 기반의 폐플라스틱과 폐의류를 재활용하여 원재료인 단량체로 되돌립니다.':el.matches('.tc-about-ceo__intro')?'저희는 기술만으로는 세상의 모든 문제를 해결할 수는 없지만, 기술만이 해결할 수 있는 문제가 분명히 존재한다고 믿습니다.':'테라클은 인류에게 환경오염 없이 플라스틱을 무한하게 사용하도록 합니다.';
-      const translated=dict[key];
-      if(typeof translated==='string' && translated!==source)el.textContent=translated;
-    });
-    const roots=[document.querySelector('#main-nav'),document.querySelector('#tc-compact-footer'),root].filter(Boolean);
-    for(const subtree of roots){
-      const walker=document.createTreeWalker(subtree,NodeFilter.SHOW_TEXT);
-      let node;
-      while((node=walker.nextNode())){
-        if(skip(node))continue;
-        const result=translateString(node.nodeValue,dict);
-        if(result!==node.nodeValue)node.nodeValue=result;
-      }
-      subtree.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(el=>{
-        if(el.closest('[data-no-translate],.tn-article,.tn-grid'))return;
-        for(const attr of ['placeholder','aria-label','alt','title']){
-          if(!el.hasAttribute(attr))continue;
-          const prev=el.getAttribute(attr);
-          const next=translateString(prev,dict);
-          if(prev!==next)el.setAttribute(attr,next);
-        }
-      });
-    }
-  }
-  const observer=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(apply)}});
-  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
-  fetch('./i18n/'+language+'.json',{cache:'no-store'})
-    .then(r=>{if(!r.ok)throw new Error('Locale file unavailable '+r.status);return r.json()})
-    .then(data=>{dict=data;apply()})
-    .catch(err=>{console.error('[Terracle localization]',err);apply()});
-  apply();
-})();
-</script>
+<script id="terracle-i18n-runtime" src="./assets/i18n-runtime.js?v=20261213-feedback-1"></script>
 <script id="terracle-local-language-menu">
 (function(){
   const menu=document.querySelector('#terracleLanguageMenu');
