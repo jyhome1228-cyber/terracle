@@ -5182,7 +5182,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
-        const flowUrl=new URL('./assets/about-circular-flow.svg?v=1',location.href).href;
+        const flowUrl=new URL('./assets/about-circular-flow.svg?v=2',location.href).href;
         const img=document.createElement('img');img.src=flowUrl;img.width=1580;img.height=800;img.decoding='async';img.alt='Terracle circular recycling value chain';img.loading='lazy';
         visual.appendChild(img);business.insertBefore(visual,businessCopy);
         fetch(flowUrl).then(response=>{if(!response.ok)throw new Error('Circular flow unavailable');return response.text();}).then(source=>{

@@ -4,7 +4,7 @@
   <g id="tc-cf-Terracle-Circular-flow-SVG-for-motion">
     <g id="tc-cf-circular-flow-artwork">
       <g id="tc-cf-artwork">
-        <rect id="tc-cf-diagram-backdrop" width="1580" height="800" fill="black" fill-opacity="0.6" />
+        <rect id="tc-cf-diagram-backdrop" width="1580" height="800" fill="none" />
         <g id="tc-cf-circular-flow">
           <g id="tc-cf-linear-production">
             <g id="tc-cf-node-crude-oil" class="tc-flow-node" data-flow-node="crude-oil" style="--tc-flow-delay:0ms">
