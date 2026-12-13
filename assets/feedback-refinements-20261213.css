@@ -281,20 +281,55 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   z-index: 1;
 }
 
-/* A lighter setting for the supplied transparent product application art.
-   Padding belongs to the outer visual only; each hotspot retains its original
-   coordinate system relative to the unchanged desktop image wrapper. */
+/* Use one color image and the same six hotspots at every viewport size.
+   Padding stays outside the image so the original percentage anchors hold. */
 #app #applications .tc-application-visual {
   box-sizing: border-box;
   padding: clamp(18px, 2.2vw, 30px);
-  background: linear-gradient(145deg, #f4f8f8 0%, #dae8eb 100%) !important;
+  background: transparent !important;
 }
-#app #applications :is(.tc-app-desktop, .tc-app-mobile) > img {
-  filter: brightness(1.45) contrast(.96) !important;
+#app #applications .tc-app-desktop > img {
+  filter: none !important;
 }
-#app #applications .tc-app-mobile {
-  /* White callout labels are baked into the supplied mobile artwork. */
-  background: linear-gradient(145deg, #284c59, #3b6471);
+#app #applications .tu-hotspot:is(.is-open, :focus-visible) {
+  z-index: 4;
+}
+#app #applications .tu-hotspot:focus-visible {
+  outline: 2px solid #35636a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  #app #applications .tu-hotspot {
+    width: 44px;
+    height: 44px;
+    /* Keep the original 24px button's center on the same image coordinate. */
+    transform: translate(-10px, -10px);
+    background: transparent;
+  }
+  #app #applications .tu-hotspot em {
+    width: max-content;
+    max-width: min(180px, calc(100vw - 64px));
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    bottom: calc(100% + 4px);
+    border-radius: 10px;
+  }
+  #app #applications :is(.tu-hotspot--packaging, .tu-hotspot--pet) em {
+    left: 0;
+    transform: translate(0, 4px);
+  }
+  #app #applications :is(.tu-hotspot--fiber, .tu-hotspot--dashboard) em {
+    left: auto;
+    right: 0;
+    transform: translate(0, 4px);
+  }
+  #app #applications :is(.tu-hotspot--packaging, .tu-hotspot--pet, .tu-hotspot--fiber, .tu-hotspot--dashboard):is(:hover, :focus-visible, .is-open) em {
+    transform: translate(0, 0);
+  }
 }
 
 @media (max-width: 800px) {
