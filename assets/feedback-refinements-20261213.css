@@ -53,6 +53,74 @@
   margin-top: 16px;
 }
 
+/* Compact the shared depolymerization diagram while preserving all source artwork. */
+@media (min-width: 1081px) {
+  #app #teracleDepolySection {
+    padding-block: clamp(64px, 5vw, 88px) !important;
+  }
+  #app #teracleDepolySection .td-copy {
+    margin-bottom: 36px !important;
+  }
+  #app #terracleUnifiedMain #teracleDepolySection .td-flow-layout,
+  #app .tc-tech-page #teracleDepolySection .td-flow-layout {
+    width: 100%;
+    max-width: 1240px !important;
+    margin-inline: auto !important;
+    grid-template-columns: minmax(0, .98fr) 32px minmax(0, 1.08fr) 32px minmax(0, .88fr) !important;
+    gap: 18px !important;
+  }
+  #app #teracleDepolySection .td-card-large {
+    height: 340px !important;
+    padding-block: 20px !important;
+  }
+  #app #teracleDepolySection .td-card[data-step="01"] {
+    --tc-molecule-canvas-width: 105%;
+  }
+  #app #teracleDepolySection .td-card[data-step="02"] {
+    --tc-molecule-canvas-width: 110%;
+  }
+  #app #teracleDepolySection .td-stage-right {
+    gap: 18px !important;
+  }
+  #app #teracleDepolySection .td-card-side {
+    height: 161px !important;
+    padding-block: 12px !important;
+  }
+  #app #teracleDepolySection .td-card[data-step] .td-card-label {
+    margin-top: 12px;
+  }
+  #app #teracleDepolySection .td-card-side[data-step] .td-card-label {
+    margin-top: 8px;
+  }
+  #app #teracleDepolySection .td-card-label strong {
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+  }
+  #app #teracleDepolySection .td-card-side .td-card-label strong {
+    font-size: 18px !important;
+  }
+  #app #teracleDepolySection .td-card-label small {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin-top: 4px;
+  }
+  #app #teracleDepolySection .td-card-dot {
+    width: 7px;
+    height: 7px;
+    top: 12px;
+    right: 12px;
+    box-shadow: 0 0 0 4px rgba(158, 219, 229, .1);
+  }
+  #app #teracleDepolySection .td-connector img {
+    width: 28px;
+    max-height: 90px;
+    object-fit: contain;
+  }
+  #app #teracleDepolySection .td-connector-branch {
+    height: 340px !important;
+  }
+}
+
 /* Let narrow news cards wrap as complete paragraphs; retain the authored
    semantic breaks when a card is wide enough to accommodate both clauses. */
 #app .terracle-home-news__content {
