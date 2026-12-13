@@ -2,9 +2,9 @@
   'use strict';
 
   const app = document.getElementById('app');
-  if (!app || !('IntersectionObserver' in window)) return;
+  if (!app || window.__tcTextRevealMotion || !('IntersectionObserver' in window)) return;
+  window.__tcTextRevealMotion = true;
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motionQuery.matches) return;
 
   const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
   const headingSelector = [
@@ -17,15 +17,14 @@
   const states = new WeakMap();
   const tracked = new Set();
   const inView = new Set();
-  let scheduled = false;
-  let disabled = false;
+  let scheduled = 0;
   function localeReady() {
     return !['en', 'zh'].includes(locale)
-      || document.documentElement.getAttribute('data-tc-i18n-state') === 'ready';
+      || ['ready', 'failed'].includes(document.documentElement.getAttribute('data-tc-i18n-state'));
   }
 
   function blocked() {
-    return disabled || motionQuery.matches || !localeReady()
+    return motionQuery.matches || !localeReady()
       || Boolean(document.querySelector('dialog[open]'))
       || document.visibilityState === 'hidden';
   }
@@ -43,6 +42,8 @@
     element.setAttribute('data-tc-text-reveal', 'done');
     state.playing = false;
     state.done = true;
+    intersectionObserver.unobserve(element);
+    inView.delete(element);
   }
 
   function play(element) {
@@ -51,8 +52,6 @@
     const style = window.getComputedStyle(element);
     if (style.display === 'none' || style.visibility === 'hidden') return;
     state.playing = true;
-    intersectionObserver.unobserve(element);
-    inView.delete(element);
     const isHeading = state.kind === 'heading';
     element.setAttribute('data-tc-text-reveal', isHeading ? 'rise' : 'paragraph');
     element.classList.add(isHeading ? 'tc-text-playing' : 'tc-paragraph-playing');
@@ -63,14 +62,16 @@
 
   const intersectionObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .12) {
         inView.add(entry.target);
         play(entry.target);
       } else {
         inView.delete(entry.target);
+        const state = states.get(entry.target);
+        if (!entry.isIntersecting && state && state.playing) finish(entry.target, state);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+  }, { threshold: [0, .12], rootMargin: '0px 0px -4% 0px' });
 
   function register(element, kind) {
     if (element.closest('.trf-typewriter,[data-no-translate],.tn-article') || element.matches('[class*="kicker"]')) return;
@@ -86,41 +87,56 @@
   }
 
   function scan() {
-    scheduled = false;
-    if (disabled || blocked()) return;
+    scheduled = 0;
+    const isBlocked = blocked();
+    tracked.forEach(function (element) {
+      const state = states.get(element);
+      if (!element.isConnected) {
+        if (state && state.playing) finish(element, state);
+        intersectionObserver.unobserve(element);
+        tracked.delete(element);
+        inView.delete(element);
+      } else if (isBlocked && state && state.playing) {
+        finish(element, state);
+      }
+    });
+    if (isBlocked) return;
     app.querySelectorAll(headingSelector).forEach(function (element) { register(element, 'heading'); });
     app.querySelectorAll(paragraphSelector).forEach(function (element) {
       if (!element.matches(headingSelector)) register(element, 'paragraph');
     });
     inView.forEach(play);
-    tracked.forEach(function (element) {
-      if (!element.isConnected) { intersectionObserver.unobserve(element); tracked.delete(element); inView.delete(element); }
-    });
   }
 
   function schedule() {
-    if (!scheduled && !disabled) {
-      scheduled = true;
-      window.requestAnimationFrame(scan);
-    }
+    if (!scheduled) scheduled = window.requestAnimationFrame(scan);
   }
 
   const mutationObserver = new MutationObserver(schedule);
   observeChanges();
   document.addEventListener('terracle:localized', schedule);
   document.addEventListener('close', schedule, true);
-  document.addEventListener('visibilitychange', schedule);
-  const stop = function (event) {
-    if (!event.matches) return;
-    disabled = true;
-    mutationObserver.disconnect();
-    intersectionObserver.disconnect();
+  function settleActive() {
     tracked.forEach(function (element) {
       const state = states.get(element);
       if (state && state.playing) finish(element, state);
     });
-  };
-  if (motionQuery.addEventListener) motionQuery.addEventListener('change', stop);
-  else if (motionQuery.addListener) motionQuery.addListener(stop);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') settleActive();
+    else schedule();
+  });
+  window.addEventListener('pagehide', function () {
+    window.cancelAnimationFrame(scheduled);
+    scheduled = 0;
+    settleActive();
+  });
+  window.addEventListener('pageshow', schedule);
+  function preferenceChanged() {
+    if (motionQuery.matches) settleActive();
+    schedule();
+  }
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', preferenceChanged);
+  else if (motionQuery.addListener) motionQuery.addListener(preferenceChanged);
   schedule();
 })();

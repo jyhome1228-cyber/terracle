@@ -1,21 +1,23 @@
 (function () {
   'use strict';
 
-  const root = document.getElementById('teracleDepolySection');
-  if (!root || !('IntersectionObserver' in window)) return;
+  const app = document.getElementById('app');
+  if (!app || window.__tcMoleculeMotion || !('IntersectionObserver' in window)) return;
+  window.__tcMoleculeMotion = true;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches) return;
 
-  const diagrams = Array.from(root.querySelectorAll('.td-flow-layout, .tc-molecule-mobile'));
+  const selector = '#teracleDepolySection .td-flow-layout, #teracleDepolySection .tc-molecule-mobile';
+  const diagrams = new Set();
+  const registeredCards = new WeakSet();
   const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
   const inView = new Set();
   const introTimers = new Map();
   const replayTimers = new Map();
-  let disabled = false;
+  let scheduled = 0;
 
   function blocked() {
     const state = document.documentElement.getAttribute('data-tc-i18n-state');
-    return disabled || reducedMotion.matches
+    return reducedMotion.matches
       || (['en', 'zh'].includes(locale) && !['ready', 'failed'].includes(state))
       || document.visibilityState === 'hidden'
       || Boolean(document.querySelector('dialog[open]'));
@@ -42,13 +44,14 @@
     introTimers.set(diagram, window.setTimeout(function () { finishIntro(diagram); }, 2500));
   }
 
+  function settleActive() {
+    introTimers.forEach(function (_, diagram) { finishIntro(diagram); });
+    replayTimers.forEach(function (_, svg) { finishReplay(svg); });
+  }
+
   function resume() {
-    if (document.visibilityState === 'hidden') {
-      introTimers.forEach(function (_, diagram) { finishIntro(diagram); });
-      replayTimers.forEach(function (_, svg) { finishReplay(svg); });
-      return;
-    }
-    inView.forEach(play);
+    if (blocked()) settleActive();
+    else inView.forEach(play);
   }
 
   const observer = new IntersectionObserver(function (entries) {
@@ -58,16 +61,22 @@
         play(entry.target);
       } else {
         inView.delete(entry.target);
-        if (introTimers.has(entry.target)) finishIntro(entry.target);
+        if (!entry.isIntersecting) {
+          if (introTimers.has(entry.target)) finishIntro(entry.target);
+          replayTimers.forEach(function (_, svg) {
+            if (entry.target.contains(svg)) finishReplay(svg);
+          });
+        }
       }
     });
-  }, { threshold: .18, rootMargin: '0px 0px -5% 0px' });
-  diagrams.forEach(function (diagram) { observer.observe(diagram); });
+  }, { threshold: [0, .18], rootMargin: '0px 0px -5% 0px' });
 
-  root.querySelectorAll('.td-item').forEach(function (card) {
+  function registerCard(card) {
+    if (registeredCards.has(card)) return;
     const svg = card.querySelector('.tc-molecule-vector');
     const diagram = card.closest('.td-flow-layout');
     if (!svg || !diagram) return;
+    registeredCards.add(card);
     function replay() {
       if (blocked() || !inView.has(diagram) || replayTimers.has(svg)
         || diagram.getAttribute('data-tc-molecule-motion') !== 'done') return;
@@ -75,27 +84,57 @@
       replayTimers.set(svg, window.setTimeout(function () { finishReplay(svg); }, 1250));
     }
     card.addEventListener('mouseenter', replay);
-    card.addEventListener('focus', replay);
+    card.addEventListener('focusin', replay);
     card.addEventListener('click', replay);
-  });
-
-  const localeObserver = new MutationObserver(resume);
-  localeObserver.observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-tc-i18n-state']
-  });
-  document.addEventListener('terracle:localized', resume);
-  document.addEventListener('close', resume, true);
-  document.addEventListener('visibilitychange', resume);
-
-  function stop(event) {
-    if (!event.matches) return;
-    disabled = true;
-    observer.disconnect();
-    localeObserver.disconnect();
-    introTimers.forEach(function (_, diagram) { finishIntro(diagram); });
-    replayTimers.forEach(function (_, svg) { finishReplay(svg); });
-    inView.clear();
   }
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', stop);
-  else if (reducedMotion.addListener) reducedMotion.addListener(stop);
+
+  function scan() {
+    diagrams.forEach(function (diagram) {
+      if (!diagram.isConnected) {
+        if (introTimers.has(diagram)) finishIntro(diagram);
+        observer.unobserve(diagram);
+        diagrams.delete(diagram);
+        inView.delete(diagram);
+      }
+    });
+    replayTimers.forEach(function (_, svg) {
+      if (!svg.isConnected) finishReplay(svg);
+    });
+    app.querySelectorAll(selector).forEach(function (diagram) {
+      if (diagrams.has(diagram)) return;
+      diagrams.add(diagram);
+      if (diagram.getAttribute('data-tc-molecule-motion') === 'playing') finishIntro(diagram);
+      observer.observe(diagram);
+    });
+    app.querySelectorAll('#teracleDepolySection .td-item').forEach(registerCard);
+    resume();
+  }
+
+  function scheduleScan() {
+    if (scheduled) return;
+    scheduled = window.requestAnimationFrame(function () { scheduled = 0; scan(); });
+  }
+
+  const changes = new MutationObserver(scheduleScan);
+  changes.observe(document.documentElement, {
+    childList: true, subtree: true,
+    attributes: true, attributeFilter: ['open', 'data-tc-i18n-state']
+  });
+  document.addEventListener('terracle:localized', scheduleScan);
+  document.addEventListener('close', scheduleScan, true);
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pagehide', function () {
+    window.cancelAnimationFrame(scheduled);
+    scheduled = 0;
+    settleActive();
+  });
+  window.addEventListener('pageshow', scheduleScan);
+
+  function preferenceChanged() {
+    if (reducedMotion.matches) settleActive();
+    scheduleScan();
+  }
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', preferenceChanged);
+  else if (reducedMotion.addListener) reducedMotion.addListener(preferenceChanged);
+  scan();
 })();

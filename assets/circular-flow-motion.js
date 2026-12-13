@@ -74,7 +74,7 @@
       if (figures.has(figure) || !figure.querySelector('.tc-circular-flow-svg')) return;
       figures.add(figure);
       // A translated/cloned figure may retain a completed or interrupted state.
-      if (reducedMotion.matches || figure.dataset.flowMotion) {
+      if (figure.dataset.flowMotion) {
         finish(figure);
       } else {
         figure.classList.remove('is-flow-playing');
@@ -119,8 +119,8 @@
   window.addEventListener('pageshow', scheduleScan);
 
   function motionPreferenceChanged() {
-    if (reducedMotion.matches) figures.forEach(finish);
-    else scheduleScan();
+    if (reducedMotion.matches) timers.forEach(function (_, figure) { finish(figure); });
+    scheduleScan();
   }
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionPreferenceChanged);
   else if (reducedMotion.addListener) reducedMotion.addListener(motionPreferenceChanged);
