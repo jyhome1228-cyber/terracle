@@ -1,0 +1,82 @@
+/* Keep the original vector artwork readable before and after its one-time motion. */
+#app .tc-about .tc-about-business__visual .tc-circular-flow-svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible;
+}
+
+#app .tc-about .tc-circular-flow-svg .tc-flow-tracer {
+  fill: none;
+  stroke: #dcffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: .12 1.12;
+  stroke-dashoffset: .12;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Individual translate preserves any transform matrices in the Figma export. */
+#app .tc-about .tc-about-business__visual.is-flow-playing .tc-flow-node {
+  animation: tc-circular-flow-rise 620ms cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: var(--tc-flow-delay, 0ms);
+}
+
+/* The original arrows use filled geometry, so only their opacity changes. */
+#app .tc-about .tc-about-business__visual.is-flow-playing .tc-flow-route {
+  animation: tc-circular-flow-route 650ms ease both;
+  animation-delay: var(--tc-flow-delay, 0ms);
+}
+
+#app .tc-about .tc-about-business__visual.is-flow-playing .tc-flow-recycle {
+  animation: tc-circular-flow-recycle 850ms ease both;
+  animation-delay: var(--tc-flow-delay, 1300ms);
+}
+
+#app .tc-about .tc-about-business__visual.is-flow-playing .tc-flow-brand {
+  animation: tc-circular-flow-rise 700ms cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: var(--tc-flow-delay, 2000ms);
+}
+
+#app .tc-about .tc-about-business__visual.is-flow-playing .tc-flow-tracer {
+  animation: tc-circular-flow-trace 1100ms linear both;
+  animation-delay: var(--tc-flow-delay, 1300ms);
+  filter: drop-shadow(0 0 3px rgba(143, 208, 212, .55));
+}
+
+@keyframes tc-circular-flow-rise {
+  from { opacity: .22; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes tc-circular-flow-route {
+  from { opacity: .28; }
+  to { opacity: 1; }
+}
+
+@keyframes tc-circular-flow-recycle {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+
+/* pathLength="1" makes this single light pass independent of each path's length. */
+@keyframes tc-circular-flow-trace {
+  0% { opacity: 0; stroke-dashoffset: .12; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -1.12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app .tc-about .tc-about-business__visual.is-flow-playing :is(.tc-flow-node, .tc-flow-route, .tc-flow-recycle, .tc-flow-brand) {
+    animation: none !important;
+    translate: none !important;
+  }
+  #app .tc-about .tc-circular-flow-svg .tc-flow-tracer {
+    animation: none !important;
+    opacity: 0 !important;
+    filter: none !important;
+  }
+}

@@ -4430,6 +4430,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 <link rel="stylesheet" href="./assets/feedback-refinements-20261213.css?v=8">
 <link rel="stylesheet" href="./assets/service-process-motion.css?v=1">
 <link rel="stylesheet" href="./assets/molecule-motion.css?v=1">
+<link rel="stylesheet" href="./assets/circular-flow-motion.css?v=1">
 <link rel="stylesheet" href="./assets/text-reveal.css?v=2">
 </head>
 <body>
@@ -5181,8 +5182,16 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
-        const img=document.createElement('img');img.src='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074843-7a546e1ca3449-90904eae.webp';img.decoding='async';img.alt='Terracle circular recycling value chain';img.loading='lazy';
+        const flowUrl=new URL('./assets/about-circular-flow.svg?v=1',location.href).href;
+        const img=document.createElement('img');img.src=flowUrl;img.width=1580;img.height=800;img.decoding='async';img.alt='Terracle circular recycling value chain';img.loading='lazy';
         visual.appendChild(img);business.insertBefore(visual,businessCopy);
+        fetch(flowUrl).then(response=>{if(!response.ok)throw new Error('Circular flow unavailable');return response.text();}).then(source=>{
+          if(!visual.isConnected)return;
+          const documentSvg=new DOMParser().parseFromString(source,'image/svg+xml');
+          const svg=documentSvg.documentElement;
+          if(svg.localName!=='svg'||documentSvg.querySelector('parsererror'))return;
+          visual.replaceChildren(document.importNode(svg,true));
+        }).catch(()=>{/* Keep the static local SVG when progressive enhancement is unavailable. */});
         const editorial=document.createElement('div');editorial.className='tc-about-business__editorial';
         business.insertBefore(editorial,statement);editorial.append(statement,businessCopy);
       }
@@ -5568,5 +5577,6 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 <script id="terracle-text-reveal" src="./assets/text-reveal.js?v=2"></script>
 <script id="terracle-service-process-motion" src="./assets/service-process-motion.js?v=1"></script>
 <script id="terracle-molecule-motion" src="./assets/molecule-motion.js?v=1"></script>
+<script id="terracle-circular-flow-motion" src="./assets/circular-flow-motion.js?v=1"></script>
 </body>
 </html>
