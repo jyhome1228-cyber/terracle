@@ -103,23 +103,32 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   }
 }
 
-/* News uses the supplied fine-star field and the recruitment line-and-star motif. */
+/* News uses a newly generated, losslessly encoded starfield and the recruitment motif. */
 #app .tc-native-news.tc-news-index {
   position: relative;
   isolation: isolate;
-  background: #03080c !important;
+  overflow: hidden;
+  overflow: clip;
+  background: #03080c linear-gradient(180deg, #000 0, #03080c 420px) no-repeat !important;
 }
 #app .tc-native-news.tc-news-index::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: clamp(950px, 105vw, 1700px);
+  inset: 0 auto auto 50%;
+  /* The generated source is 1672 x 941. Never enlarge beyond its native width.
+     A centered 960px crop keeps fine stars visible on narrow screens. */
+  width: clamp(960px, 100vw, 1672px);
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  transform: translateX(-50%);
   background-image:
-    linear-gradient(180deg, #000 0%, rgba(3, 8, 12, .04) 20%, rgba(3, 8, 12, .08) 56%, #03080c 100%),
-    url("./news-starfield.webp");
-  background-position: center, center 48%;
-  background-size: 100% 100%, cover;
+    linear-gradient(180deg, #000 0%, rgba(3, 8, 12, 0) 18%, rgba(3, 8, 12, .04) 64%, #03080c 100%),
+    url("./news-starfield-hd.webp");
+  background-position: center, center top;
+  background-size: 100% 100%, 100% auto;
   background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   z-index: 0;
   pointer-events: none;
 }
@@ -226,9 +235,6 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
 }
 
 @media (max-width: 800px) {
-  #app .tc-native-news.tc-news-index::before {
-    background-size: 100% 100%, auto 120%;
-  }
   #app .tc-native-news .tn-hero.tc-unified-hero {
     min-height: 320px !important;
     padding-top: 72px !important;
