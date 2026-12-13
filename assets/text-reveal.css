@@ -1,0 +1,60 @@
+/* Content is visible by default. Only an active, observed entrance animates. */
+#app .tc-text-run,
+#app .tc-text-word,
+#app .tc-text-char {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+#app .tc-text-run { display: inline; }
+#app .tc-text-word {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+#app .tc-text-char {
+  display: inline-block;
+  white-space: pre;
+  vertical-align: baseline;
+  opacity: 1;
+  transform: none;
+}
+#app .tc-text-playing .tc-text-char {
+  animation: tc-letter-enter 500ms cubic-bezier(.2,.72,.22,1) both;
+  animation-delay: var(--tc-char-delay, 0ms);
+}
+#app .tc-paragraph-playing {
+  animation: tc-paragraph-enter 620ms cubic-bezier(.2,.72,.22,1) both;
+  animation-delay: var(--tc-paragraph-delay, 0ms);
+}
+#app .tc-text-accessible {
+  position: absolute !important;
+  display: block !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  user-select: none;
+}
+@keyframes tc-letter-enter {
+  from { opacity: 0; transform: translate3d(0,.34em,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes tc-paragraph-enter {
+  from { opacity: 0; transform: translate3d(0,10px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .tc-text-playing .tc-text-char,
+  #app .tc-paragraph-playing {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

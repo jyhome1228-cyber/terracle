@@ -3,7 +3,12 @@
 
   const params = new URLSearchParams(window.location.search);
   const language = (params.get('lang') || 'ko').toLowerCase();
-  if (!['en', 'zh'].includes(language)) return;
+  if (!['en', 'zh'].includes(language)) {
+    document.documentElement.setAttribute('data-tc-i18n-state', 'ready');
+    document.dispatchEvent(new CustomEvent('terracle:localized', { detail: { language: 'ko', state: 'ready' } }));
+    return;
+  }
+  document.documentElement.setAttribute('data-tc-i18n-state', 'loading');
 
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   const pageTitles = {
@@ -30,13 +35,14 @@
   const normalize = function (value) {
     return String(value || '').replace(/\s+/g, ' ').trim();
   };
-  const protectedSelector = 'script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu,.tn-article,.tn-grid';
+  const protectedSelector = 'script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu,.tn-article,.tn-grid,.tc-text-run,.tc-text-accessible';
   const blockSelector = 'h1,h2,h3,h4,p,.tc-about-business__statement,.tc-about-ceo__intro,#tc-compact-footer .tc-cf__location > span';
   const plainTags = new Set(['BR', 'WBR', 'SPAN']);
   const translatedBlocks = new WeakMap();
   const translatedText = new WeakMap();
   const translatedAttributes = new WeakMap();
   let dictionary = new Map();
+  let localeState = 'loading';
   let scheduled = false;
   let applying = false;
 
@@ -117,7 +123,7 @@
 
   function translateAttributes(root) {
     root.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function (element) {
-      if (element.closest('[data-no-translate],.tn-article,.tn-grid,.lang-menu')) return;
+      if (element.closest('[data-no-translate],.tn-article,.tn-grid,.lang-menu,.tc-text-run,.tc-text-accessible')) return;
       const records = translatedAttributes.get(element) || new Map();
       ['placeholder', 'aria-label', 'alt', 'title'].forEach(function (attribute) {
         if (!element.hasAttribute(attribute)) return;
@@ -168,6 +174,10 @@
     } finally {
       applying = false;
       observe();
+      if (localeState !== 'loading') {
+        if (document.documentElement.getAttribute('data-tc-i18n-state') !== localeState) document.documentElement.setAttribute('data-tc-i18n-state', localeState);
+        document.dispatchEvent(new CustomEvent('terracle:localized', { detail: { language: language, state: localeState } }));
+      }
     }
   }
 
@@ -183,10 +193,12 @@
       }).map(function (entry) {
         return [normalize(entry[0]), entry[1]];
       }));
+      localeState = 'ready';
       apply();
     })
     .catch(function (error) {
       console.error('[Terracle localization]', error);
+      localeState = 'failed';
       apply();
     });
   apply();

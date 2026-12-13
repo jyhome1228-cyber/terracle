@@ -103,25 +103,19 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   }
 }
 
-/* Use the existing Terracle star geometry for the PPT's News banner. */
+/* Reuse the exact ringed, three-dimensional star already shown in CEO Message. */
 #app .tc-native-news .tn-hero.tc-unified-hero {
   min-height: clamp(320px, 26vw, 400px) !important;
-  background: radial-gradient(ellipse at 15% 50%, rgba(30, 132, 150, .16), transparent 37%), #03080c !important;
+  background: #000 !important;
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
 #app .tc-native-news .tn-hero.tc-unified-hero::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 0;
-  background: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .12) 28%, transparent 58%, #03080c 100%) !important;
-  opacity: 1 !important;
-  transform: none !important;
+  content: none !important;
+  display: none !important;
+  background: none !important;
   animation: none !important;
-  pointer-events: none;
 }
 #app .tc-native-news .tn-hero.tc-unified-hero::after {
   content: "" !important;
@@ -129,16 +123,19 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   position: absolute !important;
   inset: auto !important;
   top: 50% !important;
-  left: clamp(26px, 6vw, 110px) !important;
-  width: clamp(210px, 20vw, 290px) !important;
-  height: clamp(210px, 20vw, 290px) !important;
-  background: url("./terracle-news-star.svg") center / contain no-repeat !important;
-  opacity: .96 !important;
+  left: clamp(24px, 5vw, 110px) !important;
+  width: clamp(300px, 27vw, 420px) !important;
+  height: clamp(244px, 21.97vw, 342px) !important;
+  background: url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074843-1-5751a4f7.webp") center / contain no-repeat !important;
+  opacity: 1 !important;
   transform: translateY(-50%) !important;
   animation: none !important;
-  filter: drop-shadow(0 0 24px rgba(86, 216, 231, .3));
+  filter: none !important;
   z-index: 1;
   pointer-events: none;
+}
+#app .tc-native-news .tn-hero.tc-unified-hero > .tc-hero-meteors {
+  display: none !important;
 }
 #app .tc-native-news .tn-hero .tn-hero__copy {
   position: relative;
@@ -189,15 +186,26 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   background: linear-gradient(145deg, #284c59, #3b6471);
 }
 
+@media (min-width: 801px) and (max-width: 1100px) {
+  #app .tc-native-news .tn-hero.tc-unified-hero::after {
+    left: 4px !important;
+    width: 230px !important;
+    height: 188px !important;
+  }
+}
+
 @media (max-width: 800px) {
   #app .tc-native-news .tn-hero.tc-unified-hero {
-    min-height: 300px !important;
+    min-height: 320px !important;
+    padding-top: 150px !important;
+    padding-bottom: 48px !important;
   }
   #app .tc-native-news .tn-hero.tc-unified-hero::after {
-    left: -48px !important;
-    width: 190px !important;
-    height: 190px !important;
-    opacity: .64 !important;
+    top: 18px !important;
+    left: 24px !important;
+    width: 180px !important;
+    height: 146px !important;
+    transform: none !important;
   }
   #app .tc-native-news .tn-hero .tn-hero__copy {
     padding-inline: 30px;
