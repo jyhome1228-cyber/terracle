@@ -1,0 +1,161 @@
+/* Recruitment line-and-star motif for the recycling test process. */
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps {
+  position: relative;
+  isolation: isolate;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 15px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(158,219,229,.18), #9edbe5);
+  transform-origin: left center;
+  pointer-events: none;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  translate: 0 -50%;
+  background: url("./terracle-news-star.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div {
+  --tc-process-step: 0;
+  border-top: 0 !important;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div:nth-child(2) { --tc-process-step: 1; }
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div:nth-child(3) { --tc-process-step: 2; }
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div:nth-child(4) { --tc-process-step: 3; }
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div::before {
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background: #9edbe5;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps strong {
+  display: block;
+}
+
+/* Content is fully visible without JavaScript; temporary classes play once. */
+#app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps::before {
+  animation: tc-process-draw-x 1100ms cubic-bezier(.4,0,.2,1) both;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps::after {
+  animation: tc-process-star 540ms cubic-bezier(.22,1,.36,1) 800ms both;
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps > div::before {
+  animation: tc-process-node 400ms ease both;
+  animation-delay: calc(120ms + var(--tc-process-step) * 120ms);
+}
+#app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps > div > :is(span, strong, p) {
+  animation: tc-process-rise 620ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(180ms + var(--tc-process-step) * 100ms);
+}
+@keyframes tc-process-draw-x {
+  from { opacity: .2; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes tc-process-draw-y {
+  from { opacity: .2; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes tc-process-star {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes tc-process-node {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tc-process-rise {
+  from { opacity: 0; transform: translate3d(0,12px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+
+/* Each two-column row receives its own line and end star. */
+@media (min-width: 601px) and (max-width: 900px) {
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps {
+    gap: 36px 24px !important;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::before,
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::after {
+    display: none;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div:nth-child(odd)::after {
+    left: 0;
+    width: calc(200% + 12px);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(158,219,229,.18), #9edbe5);
+    transform-origin: left center;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div:nth-child(even)::after {
+    right: 0;
+    width: 24px;
+    height: 24px;
+    translate: 0 -50%;
+    background: url("./terracle-news-star.svg") center / contain no-repeat;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps > div:nth-child(odd)::after {
+    animation: tc-process-draw-x 1000ms cubic-bezier(.4,0,.2,1) both;
+    animation-delay: calc(var(--tc-process-step) * 100ms);
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps > div:nth-child(even)::after {
+    animation: tc-process-star 500ms cubic-bezier(.22,1,.36,1) 800ms both;
+  }
+}
+
+/* A vertical rail follows the existing single-column mobile layout. */
+@media (max-width: 600px) {
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps {
+    padding: 0 0 20px 22px !important;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::before {
+    top: 27px;
+    right: auto;
+    bottom: 12px;
+    left: 0;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, rgba(158,219,229,.18), #9edbe5);
+    transform-origin: center top;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: -11.5px;
+    width: 24px;
+    height: 24px;
+    translate: none;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div::before {
+    top: 24px;
+    left: -25px;
+  }
+  #app .tc-service-page .tc-service-test-process-bottom .tc-process-playing .tc-service-process__steps::before {
+    animation-name: tc-process-draw-y;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::before,
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps::after,
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div::before,
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div::after,
+  #app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps > div > :is(span, strong, p) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
