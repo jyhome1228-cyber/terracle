@@ -1,17 +1,15 @@
 /* Final feedback refinements. Keep source copy and scientific artwork intact. */
 
-/* The supplied molecule PNGs include substantial transparent margins.
-   Size their visible alpha bounds to the card, without cropping atom/bond data.
-   Measured source bounds: PET 90,486–938,772 / 1029×1219;
-   oligomer 126,462–1033,751 / 1159×1219. */
+/* The supplied molecule vectors retain their original geometry and colors.
+   Tight viewBoxes need no enlarged transparent canvas or crop compensation. */
 #app #teracleDepolySection .td-card[data-step] {
   overflow: visible !important;
   padding-inline: 14px !important;
 }
 #app #teracleDepolySection .td-card[data-step] .td-card-visual {
   position: relative;
-  /* Only transparent canvas margins exceed this viewport. The measured
-     atom/bond bounds remain inside it, including hover and active states. */
+  display: grid;
+  place-items: center;
   overflow: hidden !important;
   width: 100%;
   min-width: 0;
@@ -19,32 +17,35 @@
   isolation: isolate;
 }
 #app #teracleDepolySection .td-card[data-step] .td-card-visual img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: static;
   display: block;
-  width: var(--tc-molecule-canvas-width, 113%) !important;
-  height: var(--tc-molecule-canvas-height, 360%) !important;
-  max-width: none !important;
-  max-height: none !important;
+  width: var(--tc-molecule-width, 300px) !important;
+  height: var(--tc-molecule-height, 114px) !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
   margin: 0 !important;
   object-fit: contain !important;
   object-position: center !important;
   transform: none !important;
-  translate: -50% -50% !important;
+  translate: none !important;
   pointer-events: none;
 }
 #app #teracleDepolySection .td-card[data-step="02"] {
-  --tc-molecule-canvas-width: 119%;
-  --tc-molecule-canvas-height: 370%;
+  --tc-molecule-width: 234px;
 }
 #app #teracleDepolySection .td-card[data-step="03"] {
-  --tc-molecule-canvas-width: 150%;
-  --tc-molecule-canvas-height: 160%;
+  --tc-molecule-width: 144px;
+  --tc-molecule-height: 82px;
 }
 #app #teracleDepolySection .td-card[data-step="04"] {
-  --tc-molecule-canvas-width: 270%;
-  --tc-molecule-canvas-height: 240%;
+  --tc-molecule-width: 128px;
+  --tc-molecule-height: 82px;
+}
+#app #teracleDepolySection .td-mobile > img {
+  display: block;
+  width: 100%;
+  max-width: 560px !important;
+  margin-inline: auto;
 }
 #app #teracleDepolySection .td-card[data-step] .td-card-label {
   position: relative;
@@ -72,12 +73,6 @@
   #app #teracleDepolySection .td-card-large {
     height: 340px !important;
     padding-block: 20px !important;
-  }
-  #app #teracleDepolySection .td-card[data-step="01"] {
-    --tc-molecule-canvas-width: 105%;
-  }
-  #app #teracleDepolySection .td-card[data-step="02"] {
-    --tc-molecule-canvas-width: 110%;
   }
   #app #teracleDepolySection .td-stage-right {
     gap: 18px !important;

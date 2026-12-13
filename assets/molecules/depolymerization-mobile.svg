@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="625" viewBox="0 0 600 625" fill="none" role="img" aria-labelledby="depoly-mobile-title">
+  <title id="depoly-mobile-title">Depolymerization: Polymer, Oligomer, TPA and MEG</title>
+  <svg width="320" height="120" viewBox="-12.00000 216.75963 447.47937 166.48074" fill="none" role="img" aria-labelledby="polymer-title" x="140" y="20">
+    <title id="polymer-title">Polymer (PET)</title>
+    <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+    <g id="polymer-geometry">
+      <path d="M190.467 324.241L172.657 342.051M227.57 333.641L232.023 354.914M255.275 306.431L284.463 312.368M244.886 269.822L258.738 252.507M207.782 261.412L198.382 238.16" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="33.6409" cy="304.947" r="9.89437" fill="#8FD0D4" id="polymer-atom-01" />
+      <circle cx="19.7887" cy="361.346" r="9.89437" fill="#8FD0D4" id="polymer-atom-02" />
+      <circle cx="198.877" cy="238.654" r="9.89437" fill="white" id="polymer-atom-03" />
+      <circle cx="171.173" cy="341.556" r="9.89437" fill="white" id="polymer-atom-04" />
+      <circle cx="231.528" cy="354.42" r="9.89437" fill="white" id="polymer-atom-05" />
+      <circle cx="258.243" cy="252.508" r="9.89437" fill="white" id="polymer-atom-06" />
+      <circle cx="122.69" cy="301.978" r="9.89437" fill="#8FD0D4" id="polymer-atom-07" />
+      <circle cx="136.542" cy="242.613" r="9.89437" fill="#8FD0D4" id="polymer-atom-08" />
+      <circle cx="309.694" cy="289.117" r="9.89437" fill="#8FD0D4" id="polymer-atom-09" />
+      <circle cx="294.852" cy="348.482" r="9.89437" fill="#8FD0D4" id="polymer-atom-10" />
+      <mask id="polymer-stroke0_2752_4119" fill="white">
+        <path d="M207.602 259.434L245.2 269.508L255.275 307.107L227.751 334.631L190.152 324.556L180.078 286.958L207.602 259.434Z" />
+      </mask>
+      <path d="M207.602 259.434L245.2 269.508L255.275 307.107L227.751 334.631L190.152 324.556L180.078 286.958L207.602 259.434Z" stroke-width="4" stroke="#8FD0D4" mask="url(#polymer-stroke0_2752_4119)" />
+      <path d="M19.294 359.861L10.3891 326.715L32.6514 304.453L63.324 311.874M63.324 311.874L74.7025 336.115M63.324 311.874L92.0176 288.622M92.0176 288.622L102.407 268.338M92.0176 288.622L122.69 304.453L146.437 279.717M146.437 279.717L136.048 241.129M146.437 279.717L181.562 287.138" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="74.2078" cy="331.662" r="9.89437" fill="white" id="polymer-atom-11" />
+      <circle cx="102.901" cy="269.328" r="9.89437" fill="white" id="polymer-atom-12" />
+      <circle cx="64.3134" cy="311.873" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-13" />
+      <circle cx="90.0388" cy="289.117" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-14" />
+      <circle cx="9.89437" cy="327.705" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-15" />
+      <circle cx="190.961" cy="320.779" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-16" />
+      <circle cx="254.285" cy="303.957" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-17" />
+      <circle cx="181.067" cy="285.158" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-18" />
+      <circle cx="208.771" cy="262.402" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-19" />
+      <circle cx="227.57" cy="330.672" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-20" />
+      <circle cx="242.412" cy="272.297" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-21" />
+      <path d="M295.842 348.977L284.958 312.863L309.694 288.622L346.303 297.032M346.303 297.032L362.629 320.778M346.303 297.032L373.018 268.833M373.018 268.833L362.629 243.107M373.018 268.833L395.775 248.549M373.018 268.833L414.574 288.622" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="363.123" cy="245.582" r="9.89437" fill="white" id="polymer-atom-22" />
+      <circle cx="393.796" cy="249.539" r="9.89437" fill="white" id="polymer-atom-23" />
+      <circle cx="360.155" cy="317.81" r="9.89437" fill="white" id="polymer-atom-24" />
+      <circle cx="413.585" cy="289.117" r="9.89437" fill="#8FD0D4" id="polymer-atom-25" />
+      <circle cx="346.303" cy="298.021" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-26" />
+      <circle cx="373.018" cy="269.328" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-27" />
+      <circle cx="284.958" cy="311.873" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-28" />
+      <circle cx="146.437" cy="279.222" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-29" />
+    </g>
+  </svg>
+  <svg width="240" height="116" viewBox="541.47900 216.00000 347.00000 168.00000" fill="none" role="img" aria-labelledby="oligomer-title" x="180" y="220">
+    <title id="oligomer-title">Oligomer (PET, TPA, EG)</title>
+    <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+    <g id="oligomer-geometry">
+      <path d="M745.979 324.5L727.979 342.5M783.479 334L787.979 355.5M811.479 306.5L840.979 312.5M800.979 269.5L814.979 252M763.479 261L753.979 237.5" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="587.479" cy="305" r="10" fill="#8FD0D4" id="oligomer-atom-01" />
+      <circle cx="573.479" cy="362" r="10" fill="#8FD0D4" id="oligomer-atom-02" />
+      <circle cx="754.479" cy="238" r="10" fill="white" id="oligomer-atom-03" />
+      <circle cx="726.479" cy="342" r="10" fill="white" id="oligomer-atom-04" />
+      <circle cx="787.479" cy="355" r="10" fill="white" id="oligomer-atom-05" />
+      <circle cx="814.479" cy="252" r="10" fill="white" id="oligomer-atom-06" />
+      <circle cx="677.479" cy="302" r="10" fill="#8FD0D4" id="oligomer-atom-07" />
+      <circle cx="691.479" cy="242" r="10" fill="#8FD0D4" id="oligomer-atom-08" />
+      <circle cx="866.479" cy="289" r="10" fill="#8FD0D4" id="oligomer-atom-09" />
+      <circle cx="851.479" cy="349" r="10" fill="#8FD0D4" id="oligomer-atom-10" />
+      <mask id="oligomer-stroke1_2752_4119" fill="white">
+        <path d="M763.297 259L801.297 269.182L811.479 307.182L783.661 335L745.661 324.818L735.479 286.818L763.297 259Z" />
+      </mask>
+      <path d="M763.297 259L801.297 269.182L811.479 307.182L783.661 335L745.661 324.818L735.479 286.818L763.297 259Z" stroke-width="4" stroke="#8FD0D4" mask="url(#oligomer-stroke1_2752_4119)" />
+      <path d="M572.979 360.5L563.979 327L586.479 304.5L617.479 312M617.479 312L628.979 336.5M617.479 312L646.479 288.5M646.479 288.5L656.979 268M646.479 288.5L677.479 304.5L701.479 279.5M701.479 279.5L690.979 240.5M701.479 279.5L736.979 287" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="628.479" cy="332" r="10" fill="white" id="oligomer-atom-11" />
+      <circle cx="657.479" cy="269" r="10" fill="white" id="oligomer-atom-12" />
+      <circle cx="618.479" cy="312" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-13" />
+      <circle cx="644.479" cy="289" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-14" />
+      <circle cx="563.479" cy="328" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-15" />
+      <circle cx="746.479" cy="321" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-16" />
+      <circle cx="810.479" cy="304" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-17" />
+      <circle cx="736.479" cy="285" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-18" />
+      <circle cx="764.479" cy="262" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-19" />
+      <circle cx="783.479" cy="331" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-20" />
+      <circle cx="798.479" cy="272" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-21" />
+      <path d="M852.479 349.5L841.479 313L866.479 288.5" stroke-width="2" stroke="#8FD0D4" />
+      <circle cx="841.479" cy="312" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-22" />
+      <circle cx="701.479" cy="279" r="9.5" fill="black" stroke="#8FD0D4" id="oligomer-atom-23" />
+    </g>
+  </svg>
+  <svg width="160" height="84" viewBox="1173.47630 25.00000 416.70740 220.64470" fill="none" role="img" aria-labelledby="tpa-title" x="70" y="465">
+    <title id="tpa-title">TPA (Terephthalic Acid)</title>
+    <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+    <g id="tpa-geometry">
+      <g clip-path="url(#tpa-clip0_2752_4119)">
+        <path d="M1344.09 175.514L1318.25 201.35M1397.91 189.15L1404.37 220.01M1438.1 149.677L1480.45 158.289M1423.03 96.5685L1443.13 71.4496M1369.2 84.3679L1355.57 50.6367" stroke-width="2.87074" stroke="#8FD0D4" />
+        <circle cx="1356.29" cy="51.3537" r="14.3537" fill="white" id="tpa-atom-01" />
+        <circle cx="1316.1" cy="200.631" r="14.3537" fill="white" id="tpa-atom-02" />
+        <circle cx="1403.66" cy="219.291" r="14.3537" fill="white" id="tpa-atom-03" />
+        <circle cx="1442.41" cy="71.4494" r="14.3537" fill="white" id="tpa-atom-04" />
+        <circle cx="1245.77" cy="143.217" r="14.3537" fill="#8FD0D4" id="tpa-atom-05" />
+        <circle cx="1265.86" cy="57.0959" r="14.3537" fill="#8FD0D4" id="tpa-atom-06" />
+        <circle cx="1517.05" cy="124.557" r="14.3537" fill="#8FD0D4" id="tpa-atom-07" />
+        <circle cx="1495.52" cy="210.68" r="14.3537" fill="#8FD0D4" id="tpa-atom-08" />
+        <mask id="tpa-stroke2_2752_4119" fill="white">
+          <path d="M1368.94 81.4961L1423.49 96.1111L1438.1 150.655L1398.17 190.584L1343.63 175.969L1329.01 121.425L1368.94 81.4961Z" />
+        </mask>
+        <path d="M1368.94 81.4961L1423.49 96.1111L1438.1 150.655L1398.17 190.584L1343.63 175.969L1329.01 121.425L1368.94 81.4961Z" stroke-width="5.74147" stroke="#8FD0D4" mask="url(#tpa-stroke2_2752_4119)" />
+        <path d="M1201.27 123.839L1245.76 146.805L1280.21 110.921M1280.21 110.921L1265.14 54.9414M1280.21 110.921L1331.17 121.686" stroke-width="2.87074" stroke="#8FD0D4" />
+        <circle cx="1344.81" cy="170.49" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-09" />
+        <circle cx="1436.67" cy="146.088" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-10" />
+        <circle cx="1330.45" cy="118.817" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-11" />
+        <circle cx="1370.64" cy="85.8029" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-12" />
+        <circle cx="1397.91" cy="184.842" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-13" />
+        <circle cx="1419.44" cy="100.156" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-14" />
+        <path d="M1496.96 211.397L1481.17 159.006L1517.05 123.84" stroke-width="2.87074" stroke="#8FD0D4" />
+        <circle cx="1481.16" cy="157.57" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-15" />
+        <circle cx="1280.22" cy="110.203" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-16" />
+        <circle cx="1199.83" cy="124.557" r="14.3537" fill="white" id="tpa-atom-17" />
+        <path d="M1521.48 123.483L1550.93 136.414" stroke-width="2.87074" stroke="#8FD0D4" />
+        <circle cx="1563.83" cy="140.354" r="14.3537" fill="white" id="tpa-atom-18" />
+      </g>
+    </g>
+    <defs>
+      <clipPath id="tpa-clip0_2752_4119">
+        <rect width="430" height="270" fill="white" transform="translate(1148.48)" />
+      </clipPath>
+    </defs>
+  </svg>
+  <svg width="130" height="84" viewBox="1245.54910 383.00010 227.36180 140.00080" fill="none" role="img" aria-labelledby="meg-title" x="385" y="465">
+    <title id="meg-title">MEG (Mono Ethylene Glycol)</title>
+    <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+    <g id="meg-geometry">
+      <path d="M1269.73 442.258C1272.59 443.404 1294.79 433.666 1305.53 428.653L1339.9 460.876M1339.9 460.876L1305.53 477.345M1339.9 460.876L1353.5 490.233M1339.9 460.876L1387.87 438.678M1387.87 438.678L1378.57 412.9M1387.87 438.678L1407.21 421.493M1387.87 438.678L1412.94 474.48L1448.02 460.876" stroke-width="2.86419" stroke="#8FD0D4" />
+      <circle cx="1390.74" cy="437.962" r="13.6049" fill="black" stroke-width="1.43209" stroke="#8FD0D4" id="meg-atom-01" />
+      <circle cx="1343.48" cy="459.444" r="13.6049" fill="black" stroke-width="1.43209" stroke="#8FD0D4" id="meg-atom-02" />
+      <circle cx="1446.59" cy="459.444" r="14.3209" fill="white" id="meg-atom-03" />
+      <circle cx="1376.42" cy="409.321" r="14.3209" fill="white" id="meg-atom-04" />
+      <circle cx="1413.65" cy="416.481" r="14.3209" fill="white" id="meg-atom-05" />
+      <circle cx="1352.07" cy="496.68" r="14.3209" fill="white" id="meg-atom-06" />
+      <circle cx="1309.11" cy="473.766" r="14.3209" fill="white" id="meg-atom-07" />
+      <circle cx="1271.87" cy="442.258" r="14.3209" fill="white" id="meg-atom-08" />
+      <circle cx="1413.65" cy="473.764" r="14.3209" fill="#8FD0D4" id="meg-atom-09" />
+      <circle cx="1306.24" cy="427.938" r="14.3209" fill="#8FD0D4" id="meg-atom-10" />
+    </g>
+  </svg>
+  <g stroke="#8FD0D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 180V210M294 204L300 210L306 204" />
+    <path d="M270 390L150 450M150 440V450H160" />
+    <path d="M330 390L450 450M440 450H450V440" />
+  </g>
+  <g fill="white" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">
+    <text x="300" y="164">Polymer (PET)</text>
+    <text x="300" y="360">Oligomer (PET, TPA, EG)</text>
+    <text x="150" y="580">TPA</text>
+    <text x="450" y="580">MEG</text>
+    <text x="150" y="603" font-size="15" font-weight="400" fill="#b5c1c2">Terephthalic Acid</text>
+    <text x="450" y="603" font-size="15" font-weight="400" fill="#b5c1c2">Mono Ethylene Glycol</text>
+  </g>
+</svg>

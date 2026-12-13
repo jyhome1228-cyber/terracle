@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="227.36180" height="140.00080" viewBox="1245.54910 383.00010 227.36180 140.00080" fill="none" role="img" aria-labelledby="meg-title">
+  <title id="meg-title">MEG (Mono Ethylene Glycol)</title>
+  <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+  <g id="meg-geometry">
+    <path d="M1269.73 442.258C1272.59 443.404 1294.79 433.666 1305.53 428.653L1339.9 460.876M1339.9 460.876L1305.53 477.345M1339.9 460.876L1353.5 490.233M1339.9 460.876L1387.87 438.678M1387.87 438.678L1378.57 412.9M1387.87 438.678L1407.21 421.493M1387.87 438.678L1412.94 474.48L1448.02 460.876" stroke-width="2.86419" stroke="#8FD0D4" />
+    <circle cx="1390.74" cy="437.962" r="13.6049" fill="black" stroke-width="1.43209" stroke="#8FD0D4" id="meg-atom-01" />
+    <circle cx="1343.48" cy="459.444" r="13.6049" fill="black" stroke-width="1.43209" stroke="#8FD0D4" id="meg-atom-02" />
+    <circle cx="1446.59" cy="459.444" r="14.3209" fill="white" id="meg-atom-03" />
+    <circle cx="1376.42" cy="409.321" r="14.3209" fill="white" id="meg-atom-04" />
+    <circle cx="1413.65" cy="416.481" r="14.3209" fill="white" id="meg-atom-05" />
+    <circle cx="1352.07" cy="496.68" r="14.3209" fill="white" id="meg-atom-06" />
+    <circle cx="1309.11" cy="473.766" r="14.3209" fill="white" id="meg-atom-07" />
+    <circle cx="1271.87" cy="442.258" r="14.3209" fill="white" id="meg-atom-08" />
+    <circle cx="1413.65" cy="473.764" r="14.3209" fill="#8FD0D4" id="meg-atom-09" />
+    <circle cx="1306.24" cy="427.938" r="14.3209" fill="#8FD0D4" id="meg-atom-10" />
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="416.70740" height="220.64470" viewBox="1173.47630 25.00000 416.70740 220.64470" fill="none" role="img" aria-labelledby="tpa-title">
+  <title id="tpa-title">TPA (Terephthalic Acid)</title>
+  <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+  <g id="tpa-geometry">
+    <g clip-path="url(#tpa-clip0_2752_4119)">
+      <path d="M1344.09 175.514L1318.25 201.35M1397.91 189.15L1404.37 220.01M1438.1 149.677L1480.45 158.289M1423.03 96.5685L1443.13 71.4496M1369.2 84.3679L1355.57 50.6367" stroke-width="2.87074" stroke="#8FD0D4" />
+      <circle cx="1356.29" cy="51.3537" r="14.3537" fill="white" id="tpa-atom-01" />
+      <circle cx="1316.1" cy="200.631" r="14.3537" fill="white" id="tpa-atom-02" />
+      <circle cx="1403.66" cy="219.291" r="14.3537" fill="white" id="tpa-atom-03" />
+      <circle cx="1442.41" cy="71.4494" r="14.3537" fill="white" id="tpa-atom-04" />
+      <circle cx="1245.77" cy="143.217" r="14.3537" fill="#8FD0D4" id="tpa-atom-05" />
+      <circle cx="1265.86" cy="57.0959" r="14.3537" fill="#8FD0D4" id="tpa-atom-06" />
+      <circle cx="1517.05" cy="124.557" r="14.3537" fill="#8FD0D4" id="tpa-atom-07" />
+      <circle cx="1495.52" cy="210.68" r="14.3537" fill="#8FD0D4" id="tpa-atom-08" />
+      <mask id="tpa-stroke2_2752_4119" fill="white">
+        <path d="M1368.94 81.4961L1423.49 96.1111L1438.1 150.655L1398.17 190.584L1343.63 175.969L1329.01 121.425L1368.94 81.4961Z" />
+      </mask>
+      <path d="M1368.94 81.4961L1423.49 96.1111L1438.1 150.655L1398.17 190.584L1343.63 175.969L1329.01 121.425L1368.94 81.4961Z" stroke-width="5.74147" stroke="#8FD0D4" mask="url(#tpa-stroke2_2752_4119)" />
+      <path d="M1201.27 123.839L1245.76 146.805L1280.21 110.921M1280.21 110.921L1265.14 54.9414M1280.21 110.921L1331.17 121.686" stroke-width="2.87074" stroke="#8FD0D4" />
+      <circle cx="1344.81" cy="170.49" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-09" />
+      <circle cx="1436.67" cy="146.088" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-10" />
+      <circle cx="1330.45" cy="118.817" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-11" />
+      <circle cx="1370.64" cy="85.8029" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-12" />
+      <circle cx="1397.91" cy="184.842" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-13" />
+      <circle cx="1419.44" cy="100.156" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-14" />
+      <path d="M1496.96 211.397L1481.17 159.006L1517.05 123.84" stroke-width="2.87074" stroke="#8FD0D4" />
+      <circle cx="1481.16" cy="157.57" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-15" />
+      <circle cx="1280.22" cy="110.203" r="13.636" fill="black" stroke-width="1.43537" stroke="#8FD0D4" id="tpa-atom-16" />
+      <circle cx="1199.83" cy="124.557" r="14.3537" fill="white" id="tpa-atom-17" />
+      <path d="M1521.48 123.483L1550.93 136.414" stroke-width="2.87074" stroke="#8FD0D4" />
+      <circle cx="1563.83" cy="140.354" r="14.3537" fill="white" id="tpa-atom-18" />
+    </g>
+  </g>
+  <defs>
+    <clipPath id="tpa-clip0_2752_4119">
+      <rect width="430" height="270" fill="white" transform="translate(1148.48)" />
+    </clipPath>
+  </defs>
+</svg>

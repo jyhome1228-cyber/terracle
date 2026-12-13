@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="447.47937" height="166.48074" viewBox="-12.00000 216.75963 447.47937 166.48074" fill="none" role="img" aria-labelledby="polymer-title">
+  <title id="polymer-title">Polymer (PET)</title>
+  <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
+  <g id="polymer-geometry">
+    <path d="M190.467 324.241L172.657 342.051M227.57 333.641L232.023 354.914M255.275 306.431L284.463 312.368M244.886 269.822L258.738 252.507M207.782 261.412L198.382 238.16" stroke-width="2" stroke="#8FD0D4" />
+    <circle cx="33.6409" cy="304.947" r="9.89437" fill="#8FD0D4" id="polymer-atom-01" />
+    <circle cx="19.7887" cy="361.346" r="9.89437" fill="#8FD0D4" id="polymer-atom-02" />
+    <circle cx="198.877" cy="238.654" r="9.89437" fill="white" id="polymer-atom-03" />
+    <circle cx="171.173" cy="341.556" r="9.89437" fill="white" id="polymer-atom-04" />
+    <circle cx="231.528" cy="354.42" r="9.89437" fill="white" id="polymer-atom-05" />
+    <circle cx="258.243" cy="252.508" r="9.89437" fill="white" id="polymer-atom-06" />
+    <circle cx="122.69" cy="301.978" r="9.89437" fill="#8FD0D4" id="polymer-atom-07" />
+    <circle cx="136.542" cy="242.613" r="9.89437" fill="#8FD0D4" id="polymer-atom-08" />
+    <circle cx="309.694" cy="289.117" r="9.89437" fill="#8FD0D4" id="polymer-atom-09" />
+    <circle cx="294.852" cy="348.482" r="9.89437" fill="#8FD0D4" id="polymer-atom-10" />
+    <mask id="polymer-stroke0_2752_4119" fill="white">
+      <path d="M207.602 259.434L245.2 269.508L255.275 307.107L227.751 334.631L190.152 324.556L180.078 286.958L207.602 259.434Z" />
+    </mask>
+    <path d="M207.602 259.434L245.2 269.508L255.275 307.107L227.751 334.631L190.152 324.556L180.078 286.958L207.602 259.434Z" stroke-width="4" stroke="#8FD0D4" mask="url(#polymer-stroke0_2752_4119)" />
+    <path d="M19.294 359.861L10.3891 326.715L32.6514 304.453L63.324 311.874M63.324 311.874L74.7025 336.115M63.324 311.874L92.0176 288.622M92.0176 288.622L102.407 268.338M92.0176 288.622L122.69 304.453L146.437 279.717M146.437 279.717L136.048 241.129M146.437 279.717L181.562 287.138" stroke-width="2" stroke="#8FD0D4" />
+    <circle cx="74.2078" cy="331.662" r="9.89437" fill="white" id="polymer-atom-11" />
+    <circle cx="102.901" cy="269.328" r="9.89437" fill="white" id="polymer-atom-12" />
+    <circle cx="64.3134" cy="311.873" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-13" />
+    <circle cx="90.0388" cy="289.117" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-14" />
+    <circle cx="9.89437" cy="327.705" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-15" />
+    <circle cx="190.961" cy="320.779" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-16" />
+    <circle cx="254.285" cy="303.957" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-17" />
+    <circle cx="181.067" cy="285.158" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-18" />
+    <circle cx="208.771" cy="262.402" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-19" />
+    <circle cx="227.57" cy="330.672" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-20" />
+    <circle cx="242.412" cy="272.297" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-21" />
+    <path d="M295.842 348.977L284.958 312.863L309.694 288.622L346.303 297.032M346.303 297.032L362.629 320.778M346.303 297.032L373.018 268.833M373.018 268.833L362.629 243.107M373.018 268.833L395.775 248.549M373.018 268.833L414.574 288.622" stroke-width="2" stroke="#8FD0D4" />
+    <circle cx="363.123" cy="245.582" r="9.89437" fill="white" id="polymer-atom-22" />
+    <circle cx="393.796" cy="249.539" r="9.89437" fill="white" id="polymer-atom-23" />
+    <circle cx="360.155" cy="317.81" r="9.89437" fill="white" id="polymer-atom-24" />
+    <circle cx="413.585" cy="289.117" r="9.89437" fill="#8FD0D4" id="polymer-atom-25" />
+    <circle cx="346.303" cy="298.021" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-26" />
+    <circle cx="373.018" cy="269.328" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-27" />
+    <circle cx="284.958" cy="311.873" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-28" />
+    <circle cx="146.437" cy="279.222" r="9.39437" fill="black" stroke="#8FD0D4" id="polymer-atom-29" />
+  </g>
+</svg>
