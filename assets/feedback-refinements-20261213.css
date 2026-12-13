@@ -103,36 +103,40 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   }
 }
 
-/* Reuse the exact ringed, three-dimensional star already shown in CEO Message. */
+/* News uses the supplied fine-star field and the recruitment line-and-star motif. */
+#app .tc-native-news.tc-news-index {
+  position: relative;
+  isolation: isolate;
+  background: #03080c !important;
+}
+#app .tc-native-news.tc-news-index::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(950px, 105vw, 1700px);
+  background-image:
+    linear-gradient(180deg, #000 0%, rgba(3, 8, 12, .04) 20%, rgba(3, 8, 12, .08) 56%, #03080c 100%),
+    url("./news-starfield.webp");
+  background-position: center, center 48%;
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
 #app .tc-native-news .tn-hero.tc-unified-hero {
   min-height: clamp(320px, 26vw, 400px) !important;
-  background: #000 !important;
+  background: transparent !important;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  z-index: 1;
 }
-#app .tc-native-news .tn-hero.tc-unified-hero::before {
+#app .tc-native-news .tn-hero.tc-unified-hero::before,
+#app .tc-native-news .tn-hero.tc-unified-hero::after {
   content: none !important;
   display: none !important;
   background: none !important;
   animation: none !important;
-}
-#app .tc-native-news .tn-hero.tc-unified-hero::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: auto !important;
-  top: 50% !important;
-  left: clamp(24px, 5vw, 110px) !important;
-  width: clamp(300px, 27vw, 420px) !important;
-  height: clamp(244px, 21.97vw, 342px) !important;
-  background: url("https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074843-1-5751a4f7.webp") center / contain no-repeat !important;
-  opacity: 1 !important;
-  transform: translateY(-50%) !important;
-  animation: none !important;
-  filter: none !important;
-  z-index: 1;
-  pointer-events: none;
 }
 #app .tc-native-news .tn-hero.tc-unified-hero > .tc-hero-meteors {
   display: none !important;
@@ -148,6 +152,41 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
 }
 #app .tc-native-news .tn-hero .tn-hero__copy > p {
   text-wrap: balance;
+}
+#app .tc-native-news .tn-list {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+#app .tc-native-news .tn-list__intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 26px;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 32px;
+}
+#app .tc-native-news .tn-list__intro .tn-kicker {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+#app .tc-native-news .tn-list__intro::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 44px;
+  background:
+    url("./terracle-news-star.svg") right center / 44px 44px no-repeat,
+    linear-gradient(90deg, rgba(158, 219, 229, .12), #9edbe5) left center / calc(100% - 22px) 1px no-repeat;
+  pointer-events: none;
+}
+#app .tc-native-news .tn-list__intro > p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: end;
 }
 
 /* The exact night-sky artwork used by the existing recruitment page. */
@@ -186,29 +225,27 @@ html[lang="ko"] #app .tc-black-page .tc-black-copy > p:nth-of-type(2) {
   background: linear-gradient(145deg, #284c59, #3b6471);
 }
 
-@media (min-width: 801px) and (max-width: 1100px) {
-  #app .tc-native-news .tn-hero.tc-unified-hero::after {
-    left: 4px !important;
-    width: 230px !important;
-    height: 188px !important;
-  }
-}
-
 @media (max-width: 800px) {
+  #app .tc-native-news.tc-news-index::before {
+    background-size: 100% 100%, auto 120%;
+  }
   #app .tc-native-news .tn-hero.tc-unified-hero {
     min-height: 320px !important;
-    padding-top: 150px !important;
-    padding-bottom: 48px !important;
-  }
-  #app .tc-native-news .tn-hero.tc-unified-hero::after {
-    top: 18px !important;
-    left: 24px !important;
-    width: 180px !important;
-    height: 146px !important;
-    transform: none !important;
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
   }
   #app .tc-native-news .tn-hero .tn-hero__copy {
     padding-inline: 30px;
+  }
+  #app .tc-native-news .tn-list__intro {
+    gap: 8px 18px;
+  }
+  #app .tc-native-news .tn-list__intro::after {
+    height: 34px;
+    background-size: 34px 34px, calc(100% - 17px) 1px;
+  }
+  #app .tc-native-news .tn-list__intro > p {
+    justify-self: start;
   }
   #app .tc-about .tc-about-ceo {
     background-position: 38% top !important;
