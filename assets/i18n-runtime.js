@@ -41,7 +41,13 @@
   const translatedBlocks = new WeakMap();
   const translatedText = new WeakMap();
   const translatedAttributes = new WeakMap();
+  const styledParagraphs = new WeakMap();
+  const sentenceSegmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(language === 'zh' ? 'zh-CN' : 'en', { granularity: 'sentence' }) : null;
+  const wordSegmenter = language === 'zh' && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('zh-CN', { granularity: 'word' }) : null;
   let dictionary = new Map();
+  let editorialBreaks = new Map();
   let localeState = 'loading';
   let scheduled = false;
   let applying = false;
@@ -89,6 +95,78 @@
     return normalize(read(element));
   }
 
+  // Keep the approved translation byte-for-byte. The companion locale file
+  // supplies editorial boundaries, never replacement wording or HTML.
+  function editorialParts(source, translated) {
+    const units = editorialBreaks.get(source);
+    if (!Array.isArray(units) || !units.length) return null;
+    let cursor = 0;
+    const parts = [];
+    for (const unit of units) {
+      if (typeof unit !== 'string' || !unit.trim()) return null;
+      const start = translated.indexOf(unit, cursor);
+      if (start < cursor || translated.slice(cursor, start).trim()) return null;
+      parts.push({ gap: translated.slice(cursor, start), text: unit });
+      cursor = start + unit.length;
+    }
+    if (translated.slice(cursor).trim()) return null;
+    parts[parts.length - 1].text += translated.slice(cursor);
+    return parts;
+  }
+
+  function appendCopy(parent, text) {
+    // A small trailing phrase also protects against widows in browsers where
+    // text-wrap: pretty is unavailable or does not balance Chinese text.
+    let start = -1;
+    if (language === 'en') {
+      const match = text.match(/\S+\s+\S+[\s]*$/u);
+      if (match && match[0].trim().length <= 30) start = match.index;
+    } else if (wordSegmenter) {
+      // Keep whole Chinese words together; a fixed character count could cut
+      // 运行可靠性 into 运 / 行可靠性 and create a new editorial problem.
+      const words = Array.from(wordSegmenter.segment(text)).filter(function (part) { return part.isWordLike; });
+      let count = 0;
+      for (let i = words.length - 1; i >= 0 && count < 4; i -= 1) {
+        start = words[i].index;
+        count += Array.from(words[i].segment).length;
+      }
+      if (count < 4 || Array.from(text.slice(start).trim()).length > 12) start = -1;
+    }
+    if (start <= 0) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    parent.appendChild(document.createTextNode(text.slice(0, start)));
+    const tail = document.createElement('span');
+    tail.className = 'tc-locale-tail';
+    tail.textContent = text.slice(start);
+    parent.appendChild(tail);
+  }
+
+  function renderEditorialCopy(element, parts) {
+    const fragment = document.createDocumentFragment();
+    let sentence;
+    let previous = '';
+    parts.forEach(function (part) {
+      const startsSentence = part.sentence || !sentence || /[.!?。！？][)\]）】》」』”’"']*\s*$/u.test(previous);
+      if (startsSentence) {
+        fragment.appendChild(document.createTextNode(part.gap));
+        sentence = document.createElement('span');
+        sentence.className = 'tc-locale-sentence';
+        fragment.appendChild(sentence);
+      } else {
+        sentence.appendChild(document.createTextNode(part.gap));
+      }
+      const clause = document.createElement('span');
+      clause.className = 'tc-locale-clause';
+      appendCopy(clause, part.text);
+      sentence.appendChild(clause);
+      previous = part.text;
+    });
+    element.replaceChildren(fragment);
+    element.classList.add('tc-locale-copy');
+  }
+
   function translateBlocks(root) {
     root.querySelectorAll(blockSelector).forEach(function (element) {
       if (!element.isConnected || isProtected(element) || !isPlainBlock(element)) return;
@@ -98,8 +176,13 @@
       const translated = dictionary.get(source);
       if (typeof translated !== 'string' || source === translated) return;
       translatedBlocks.set(element, { source: source, output: normalize(translated) });
-      element.textContent = translated;
-      if (element.firstChild) translatedText.set(element.firstChild, { source: source, output: translated });
+      const parts = editorialParts(source, translated);
+      if (parts) {
+        renderEditorialCopy(element, parts);
+      } else {
+        element.textContent = translated;
+        if (element.firstChild) translatedText.set(element.firstChild, { source: source, output: translated });
+      }
     });
   }
 
@@ -139,6 +222,30 @@
     });
   }
 
+  function styleLocalizedParagraphs(root) {
+    if (localeState !== 'ready') return;
+    // News and Careers localize themselves. Their plain paragraphs still need
+    // the same typography, without touching links, the typewriter or controls.
+    root.querySelectorAll('p').forEach(function (element) {
+      if (!element.isConnected || !isPlainBlock(element)) return;
+      if (element.closest('script,style,code,pre,svg,textarea,[data-no-translate],.lang-menu,.tc-text-run,.tc-text-accessible,.trf-typewriter,.trf-typing-line,.trf-typing-text,.trf-3d-force-word')) return;
+      if (element.classList.contains('tc-locale-copy') && element.querySelector('.tc-locale-clause')) return;
+      const source = blockSource(element);
+      if (source.length < (language === 'en' ? 36 : 18) || styledParagraphs.get(element) === source) return;
+      const parts = [];
+      if (sentenceSegmenter) {
+        for (const segment of sentenceSegmenter.segment(source)) {
+          parts.push({ gap: '', text: segment.segment, sentence: true });
+        }
+      } else {
+        parts.push({ gap: '', text: source });
+      }
+      renderEditorialCopy(element, parts);
+      element.classList.add('tc-locale-natural');
+      styledParagraphs.set(element, source);
+    });
+  }
+
   const observer = new MutationObserver(function () {
     if (!scheduled && !applying) {
       scheduled = true;
@@ -170,6 +277,7 @@
         translateBlocks(root);
         translateTextNodes(root);
         translateAttributes(root);
+        styleLocalizedParagraphs(root);
       });
     } finally {
       applying = false;
@@ -182,13 +290,20 @@
   }
 
   observe();
-  fetch('./i18n/' + language + '.json', { cache: 'no-store' })
+  const localeRequest = fetch('./i18n/' + language + '.json', { cache: 'no-store' })
     .then(function (response) {
       if (!response.ok) throw new Error('Locale file unavailable: ' + response.status);
       return response.json();
-    })
+    });
+  const breaksRequest = fetch('./i18n/linebreaks-' + language + '.json', { cache: 'no-store' })
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .catch(function () { return {}; });
+  Promise.all([localeRequest, breaksRequest])
     .then(function (data) {
-      dictionary = new Map(Object.entries(data).filter(function (entry) {
+      editorialBreaks = new Map(Object.entries(data[1]).map(function (entry) {
+        return [normalize(entry[0]), entry[1]];
+      }));
+      dictionary = new Map(Object.entries(data[0]).filter(function (entry) {
         return typeof entry[1] === 'string';
       }).map(function (entry) {
         return [normalize(entry[0]), entry[1]];

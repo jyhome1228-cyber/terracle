@@ -1,0 +1,115 @@
+/* Language-specific copy rhythm. Korean editorial breaks stay unchanged. */
+html:is([lang="en"], [lang="zh-CN"]) body #app
+  :is(.tu-main, .tc-tech-page, .tc-about, .tc-product-detail, .tc-black-page,
+      .tc-service-page, .tc-native-news, .tc-contact-page, .terracle-booking-section)
+  :is(h1, h2, h3, h4, p, figcaption, blockquote, li, dd, dt) {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  hyphens: none;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) body #app :is(p, figcaption, blockquote) {
+  text-wrap: pretty !important;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) body #app :is(h1, h2, h3, h4) {
+  text-wrap: balance !important;
+}
+
+html[lang="en"] body #app
+  :is(.tu-main, .tc-tech-page, .tc-about, .tc-product-detail, .tc-black-page,
+      .tc-service-page, .tc-native-news, .tc-contact-page, .terracle-booking-section)
+  :is(p, figcaption, blockquote) {
+  letter-spacing: -.012em !important;
+}
+
+html[lang="zh-CN"] body #app
+  :is(.tu-main, .tc-tech-page, .tc-about, .tc-product-detail, .tc-black-page,
+      .tc-service-page, .tc-native-news, .tc-contact-page, .terracle-booking-section)
+  :is(h1, h2, h3, h4, p, figcaption, blockquote, li, dd, dt, th, td, label, summary) {
+  line-break: strict !important;
+  letter-spacing: 0 !important;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) #app .tc-locale-copy {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) #app .tc-locale-copy .tc-locale-sentence {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) #app .tc-locale-copy .tc-locale-clause {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) #app .tc-locale-copy .tc-locale-tail {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  white-space: nowrap;
+  word-break: normal;
+}
+
+/* Wide layouts retain the reviewed clause boundaries. On phones and tablets,
+   clauses rejoin naturally while complete sentences remain distinguishable. */
+@media (min-width: 1100px) {
+  html:is([lang="en"], [lang="zh-CN"]) #app
+    .tc-locale-copy:not(.tc-locale-natural) .tc-locale-clause {
+    display: block;
+    text-wrap: pretty;
+  }
+}
+
+/* Chinese pretty wrapping can leave a single character on its own in some
+   browsers. Balance each short sentence, rather than a complete long article. */
+html[lang="zh-CN"] #app .tc-locale-copy .tc-locale-sentence,
+html[lang="zh-CN"] #app .tc-locale-copy .tc-locale-clause {
+  line-break: strict;
+  text-wrap: balance;
+}
+
+/* Careers styles arrive after the main document and contain a universal
+   keep-all !important rule. Scope this stronger override to readable copy. */
+html:is([lang="en"], [lang="zh-CN"]) #app #terracleRecruitFinal
+  :is(h1, h2, h3, h4, p, li, .trf-copy, .trf-panel-desc, .trf-join-body,
+      .tc-locale-sentence, .tc-locale-clause) {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  hyphens: none;
+}
+
+html[lang="en"] #app #terracleRecruitFinal :is(p, li) {
+  letter-spacing: -.012em !important;
+  text-wrap: pretty !important;
+}
+
+html[lang="zh-CN"] #app #terracleRecruitFinal
+  :is(h1, h2, h3, h4, p, li, .trf-nowrap, .tc-locale-sentence, .tc-locale-clause) {
+  word-break: normal !important;
+  line-break: strict !important;
+  white-space: normal !important;
+  letter-spacing: 0 !important;
+}
+
+html[lang="zh-CN"] #app #terracleRecruitFinal
+  :is(.trf-copy, .trf-panel-desc, .trf-join-body p) {
+  text-wrap: balance !important;
+}
+
+html:is([lang="en"], [lang="zh-CN"]) #app #terracleRecruitFinal .tc-locale-tail {
+  word-break: normal !important;
+  white-space: nowrap !important;
+  letter-spacing: inherit !important;
+}
