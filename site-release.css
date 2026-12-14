@@ -1,0 +1,13 @@
+/* Final release: keep supplied star artwork and preserve existing spacing. */
+#app .tc-hero-meteors .tc-hero-twinkle:nth-of-type(n+25){animation:none!important;opacity:.16}
+@media(max-width:767px){#app .tc-hero-meteors .tc-hero-twinkle:nth-of-type(n+13){animation:none!important;opacity:.16}}
+#app .terracle-booking-section :is(.terracle-intro-title,.terracle-time-head){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;width:100%;gap:6px 15px;min-width:0}
+#app .terracle-booking-section :is(.terracle-intro-title,.terracle-time-head)>p{grid-column:1;grid-row:1}
+#app .terracle-booking-section :is(.terracle-intro-title,.terracle-time-head)>h2{grid-column:1/-1;grid-row:2}
+#app .terracle-booking-section :is(.terracle-intro-title,.terracle-time-head)::after{content:"";grid-column:2;grid-row:1;height:30px;min-width:0;width:100%;background:url("./assets/terracle-news-star.svg") right center/30px 30px no-repeat,linear-gradient(90deg,rgba(158,219,229,.12),#9edbe5) left center/calc(100% - 15px) 1px no-repeat;pointer-events:none}
+#app :is(.tn-list__intro,.terracle-intro-title,.terracle-time-head).tc-brand-stroke-play::after{animation:tc-brand-stroke-reveal .95s cubic-bezier(.22,1,.36,1) both}
+@keyframes tc-brand-stroke-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){#app :is(.tn-list__intro,.terracle-intro-title,.terracle-time-head).tc-brand-stroke-play::after{animation:none!important}}
+#app .tc-eco-visual[aria-busy="true"]{cursor:progress}
+#app :is(.tn-card__image,.terracle-home-news__image).tc-image-unavailable{background:#10191a url("./symbol.svg") center/42px auto no-repeat}
+#app :is(.tn-card__image,.terracle-home-news__image).tc-image-unavailable img{opacity:0}

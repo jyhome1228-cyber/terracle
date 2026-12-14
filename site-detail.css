@@ -1,0 +1,716 @@
+
+/* A restrained, continuous light field; copy remains stationary. */
+#app .tc-unified-hero{background:radial-gradient(ellipse at 23% 53%,rgba(0,143,158,.18),transparent 43%),radial-gradient(ellipse at 88% 65%,rgba(0,109,121,.15),transparent 42%),#01050b!important}
+#app .tc-unified-hero::before{inset:-18%;background:radial-gradient(ellipse 27% 48% at 35% 56%,rgba(26,177,182,.27),transparent 78%),radial-gradient(ellipse 24% 50% at 76% 62%,rgba(10,134,150,.20),transparent 76%);opacity:.75;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease;will-change:transform}
+#app .tc-unified-hero:hover::before{opacity:1}
+#app .tc-unified-hero::after{inset:-25%;background:radial-gradient(ellipse 36% 25% at 25% 53%,rgba(22,164,177,.32),transparent 78%),radial-gradient(ellipse 32% 34% at 78% 58%,rgba(9,115,137,.27),transparent 78%);animation:tc-hero-flow 11s ease-in-out infinite alternate;opacity:.8;will-change:transform}
+@keyframes tc-hero-flow{0%{transform:translate3d(-7%,-4%,0) scale(1) rotate(-3deg);opacity:.64}50%{transform:translate3d(3%,2%,0) scale(1.12) rotate(1deg);opacity:.95}100%{transform:translate3d(8%,-1%,0) scale(1.03) rotate(4deg);opacity:.72}}
+@media(pointer:coarse){#app .tc-unified-hero::before{transform:none;will-change:auto}#app .tc-unified-hero::after{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){#app .tc-unified-hero::before,#app .tc-unified-hero::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
+
+
+
+/* Extend the existing corporate hero motion to equivalent product banners. */
+#app .tc-product-detail .tc-product-hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 23% 53%,rgba(0,143,158,.18),transparent 43%),radial-gradient(ellipse at 88% 65%,rgba(0,109,121,.15),transparent 42%),#01050b!important}
+#app .tc-product-detail .tc-product-hero::before{content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 27% 48% at 35% 56%,rgba(26,177,182,.27),transparent 78%),radial-gradient(ellipse 24% 50% at 76% 62%,rgba(10,134,150,.20),transparent 76%);opacity:.75;transform:translate3d(var(--tc-glow-x,0px),var(--tc-glow-y,0px),0);transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease;will-change:transform}
+#app .tc-product-detail .tc-product-hero::after{content:"";position:absolute;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 36% 25% at 25% 53%,rgba(22,164,177,.32),transparent 78%),radial-gradient(ellipse 32% 34% at 78% 58%,rgba(9,115,137,.27),transparent 78%);animation:tc-hero-flow 11s ease-in-out infinite alternate;opacity:.8;will-change:transform}
+#app .tc-product-detail .tc-product-hero__content{position:relative;z-index:2}
+#app .tc-service-page .tc-service-cta{position:relative;isolation:isolate;overflow:hidden}
+#app .tc-service-page .tc-service-cta::before{content:"";position:absolute;inset:-30%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 35% 42% at 35% 75%,rgba(20,157,162,.17),transparent 78%),radial-gradient(ellipse 32% 36% at 80% 65%,rgba(4,111,126,.14),transparent 78%);transform:translate3d(var(--tc-unified-x,0px),var(--tc-unified-y,0px),0);transition:transform .9s ease-out}
+#app .tc-service-page .tc-service-cta::after{content:"";position:absolute;inset:-25%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 35% 28% at 30% 70%,rgba(22,164,177,.13),transparent 78%),radial-gradient(ellipse 32% 30% at 78% 60%,rgba(9,115,137,.12),transparent 78%);animation:tc-hero-flow 18s ease-in-out infinite alternate}
+#app .tc-service-page .tc-service-cta__inner{position:relative;z-index:2}
+@media(hover:hover) and (pointer:fine){#app .tc-product-detail .tc-product-hero:hover::before{opacity:1}}
+@media(pointer:coarse){#app .tc-product-detail .tc-product-hero::before{transform:none;will-change:auto}#app .tc-product-detail .tc-product-hero::after{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){#app .tc-product-detail .tc-product-hero::before,#app .tc-product-detail .tc-product-hero::after,#app .tc-service-page .tc-service-cta::before,#app .tc-service-page .tc-service-cta::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
+
+
+
+#app .tc-service-page .tc-service-test-video{border:0;background:#050505;min-height:200px}
+#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:44px;text-decoration:none}
+#app .tc-service-page .tc-service-video-fallback:hover,#app .tc-service-page .tc-service-video-fallback:focus-visible{opacity:1;text-decoration:underline}
+
+
+
+/* About: an industrial editorial narrative, without adding unverified facts. */
+#app .tc-about{background:#050505}
+#app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo){padding-block:clamp(80px,7vw,132px)!important;border-top:1px solid rgba(255,255,255,.09)}
+#app .tc-about .tc-about-business>.tc-about-inner{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px clamp(38px,5vw,88px);align-items:start}
+#app .tc-about .tc-about-business h2{grid-column:1/-1;margin:0!important}
+#app .tc-about .tc-about-business__statement{grid-column:1;grid-row:2;margin:0;color:#f4f7f7;font-size:clamp(24px,2.45vw,40px);font-weight:550;line-height:1.43;letter-spacing:var(--tc-type-tracking);max-width:34ch;overflow-wrap:break-word}
+#app .tc-about .tc-about-business__visual{grid-column:2;grid-row:2/span 2;margin:0;min-width:0;aspect-ratio:4/3;overflow:hidden;background:#101616;border:1px solid rgba(255,255,255,.12);align-self:stretch}
+#app .tc-about .tc-about-business__visual img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s ease}
+#app .tc-about .tc-about-two-col{grid-column:1;grid-row:3;display:block!important;min-width:0}
+#app .tc-about .tc-about-two-col p{color:#c0c8c8;line-height:1.85!important;margin:0 0 17px!important}
+#app .tc-about .tc-about-why{background:#090b0c}
+#app .tc-about .tc-about-feature-list{gap:clamp(42px,5vw,80px)}
+#app .tc-about .tc-about-feature{align-items:center;gap:clamp(32px,5vw,76px);padding-bottom:clamp(35px,4vw,70px)}
+#app .tc-about .tc-about-feature__number{color:#8fd0d4;font-size:12px}
+#app .tc-about .tc-about-feature__title{font-size:clamp(25px,2.3vw,36px)!important;line-height:1.35!important;color:#f4f7f7}
+#app .tc-about .tc-about-feature__visual--technical{background:radial-gradient(ellipse at center,#142527,#070b0c 75%);display:flex;align-items:center;justify-content:center;min-height:0!important;aspect-ratio:4/3;padding:clamp(20px,3vw,48px)}
+#app .tc-about .tc-about-feature__visual--technical img{width:100%;height:100%;object-fit:contain}
+#app .tc-about .tc-about-feature__visual--symbol{background:radial-gradient(ellipse at 50% 55%,#122b2e,#080d10 73%);border:1px solid rgba(143,208,212,.12)}
+#app .tc-about .tc-about-vision{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 20% 52%,rgba(24,100,109,.24),transparent 60%),#080e12}
+#app .tc-about .tc-about-vision::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 30% 35% at 30% 52%,rgba(22,164,177,.14),transparent 80%);animation:tc-hero-flow 18s ease-in-out infinite alternate}
+#app .tc-about .tc-about-vision h3{font-size:clamp(26px,2.55vw,42px)!important;line-height:1.44!important;font-weight:550!important;color:#f4f7f7;max-width:100%!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-ceo__intro{font-size:clamp(23px,2.1vw,34px)!important;line-height:1.5!important;color:#f4f7f7;font-weight:500!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-ceo__grid{border-left-color:rgba(143,208,212,.35)}
+@media(hover:hover) and (pointer:fine){#app .tc-about .tc-about-business__visual:hover img{transform:scale(1.025)}}
+@media(max-width:800px){
+ #app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo){padding-block:66px!important}
+ #app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr);gap:22px}
+ #app .tc-about :is(.tc-about-business h2,.tc-about-business__statement,.tc-about-business__visual,.tc-about-two-col){grid-column:1;grid-row:auto}
+ #app .tc-about .tc-about-business__statement{font-size:clamp(23px,5.9vw,30px);max-width:100%}
+ #app .tc-about .tc-about-business__visual{aspect-ratio:16/10}
+ #app .tc-about .tc-about-feature__title{font-size:clamp(22px,5.5vw,28px)!important}
+ #app .tc-about .tc-about-vision h3{font-size:clamp(24px,6vw,32px)!important}
+ #app .tc-about .tc-about-ceo__intro{font-size:clamp(21px,5.5vw,27px)!important}
+}
+@media(prefers-reduced-motion:reduce){#app .tc-about .tc-about-vision::before{animation:none!important}#app .tc-about .tc-about-business__visual img{transition:none!important;transform:none!important}}
+
+
+
+#app .tc-native-news .tn-card h3{font-size:clamp(16px,1.25vw,19px);font-weight:550;line-height:1.5;letter-spacing:var(--tc-type-tracking,-.03em)}
+@media(max-width:800px){#app .tc-native-news .tn-card h3{font-size:17px}}
+@media(max-width:400px){#app .tc-native-news .tn-card h3{font-size:16px}}
+
+
+
+/* Align Our Business with Why Terracle, keeping the globe as a standalone visual. */
+#app .tc-about .tc-about-inner{max-width:var(--tc-layout-max)!important;padding-inline:var(--tc-layout-gutter)!important;margin-inline:auto!important}
+#app .tc-about :is(.tc-about-business,.tc-about-why) h2{font-size:var(--tc-type-section)!important;font-weight:600!important;line-height:1.35!important;letter-spacing:var(--tc-type-tracking)!important;margin:0 0 36px!important}
+#app .tc-about .tc-about-business h2{grid-column:1/-1;grid-row:1;margin-bottom:0!important}
+#app .tc-about .tc-about-business h2::after{display:none!important;content:none!important}
+#app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3vw,48px) clamp(38px,5vw,88px);align-items:center}
+#app .tc-about .tc-about-business__editorial{grid-column:1;grid-row:2;min-width:0;align-self:center}
+#app .tc-about .tc-about-business__statement{font-size:clamp(22px,2vw,32px)!important;font-weight:550!important;line-height:1.5!important;max-width:none;margin:0 0 28px!important;letter-spacing:var(--tc-type-tracking)!important}
+#app .tc-about .tc-about-two-col{display:block!important;max-width:100%;margin:0!important}
+#app .tc-about .tc-about-business__visual{grid-column:2;grid-row:2;align-self:center;justify-self:center;width:min(100%,580px);aspect-ratio:1/1;border:0!important;border-radius:50%;background:transparent;overflow:hidden;margin:0;mask-image:radial-gradient(circle closest-side,#000 91%,transparent 100%);-webkit-mask-image:radial-gradient(circle closest-side,#000 91%,transparent 100%)}
+#app .tc-about .tc-about-business__visual img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;display:block}
+#app .tc-about .tc-about-feature__title{font-size:clamp(22px,2vw,32px)!important;font-weight:550!important;line-height:1.5!important}
+#app .tc-about .tc-about-feature__body p,#app .tc-about .tc-about-two-col p{font-size:var(--tc-type-body)!important;line-height:1.85!important}
+@media(max-width:800px){
+ #app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+ #app .tc-about .tc-about-business__editorial,#app .tc-about .tc-about-business__visual{grid-column:1;grid-row:auto}
+ #app .tc-about .tc-about-business__visual{width:min(88%,380px);aspect-ratio:1/1}
+ #app .tc-about .tc-about-business__statement,#app .tc-about .tc-about-feature__title{font-size:clamp(21px,5.3vw,26px)!important}
+}
+
+
+
+/* Meeting: consistent heading hierarchy, compact contact panel and schedule. */
+#app .terracle-booking-section{padding-block:clamp(48px,5vw,80px) 90px!important}
+#app .terracle-booking-intro{grid-template-columns:minmax(180px,.32fr) minmax(0,.68fr);align-items:center;gap:24px clamp(30px,5vw,70px);padding:0 0 36px;margin:0 0 38px;border-bottom:1px solid var(--tc-ui-border)}
+#app :is(.terracle-intro-title,.terracle-time-head){display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#app :is(.terracle-intro-title,.terracle-time-head)>p{font-size:11px;letter-spacing:.12em;margin:0;color:#8fd0d4}
+#app :is(.terracle-intro-title,.terracle-time-head) h2{font-size:clamp(22px,1.9vw,28px);font-weight:550;line-height:1.4;margin:0;letter-spacing:var(--tc-type-tracking)}
+#app .terracle-intro-content{min-width:0}
+#app .terracle-intro-content p{margin:0 0 12px;color:#c0c8c8}
+#app .terracle-email-box{display:flex;align-items:center;gap:14px;max-width:100%}
+#app .terracle-mail-link{font-size:18px;font-weight:550;text-decoration:none;border-bottom:0}
+#app .terracle-copy-button{border:1px solid rgba(143,208,212,.38);color:#8fd0d4;padding:10px 16px;min-height:44px;background:transparent;line-height:1.4}
+#app .terracle-copy-button:is(:hover,.is-copied){background:#8fd0d4;color:#041214}
+#app .terracle-time-head{margin-bottom:20px}
+#app .terracle-time-area{margin:0 0 36px}
+#app .terracle-booking-section .terracle-time-list{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--tc-ui-border);background:#0a0e10}
+#app .terracle-booking-section .terracle-time-item{padding:22px clamp(18px,2.4vw,32px);border-bottom:0;border-right:1px solid var(--tc-ui-border);min-width:0}
+#app .terracle-booking-section .terracle-time-item:last-child{border-right:0}
+#app .terracle-time-item span{font-size:13px;color:#8fd0d4;margin:0 0 8px}
+#app .terracle-booking-section .terracle-time-item strong{font-size:clamp(16px,1.35vw,20px);font-weight:550;line-height:1.55;font-variant-numeric:tabular-nums}
+#app .terracle-booking-section .terracle-calendar-area{margin-top:0;background:#090c0e;color:#f4f7f7;border:1px solid var(--tc-ui-border);padding:clamp(18px,2.5vw,32px)}
+#app .terracle-calendar-label{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:0 0 16px}
+#app .terracle-calendar-label h2{font-size:clamp(21px,1.8vw,26px);font-weight:550;letter-spacing:var(--tc-type-tracking);margin:0 0 8px}
+#app .terracle-calendar-label p,#app .terracle-calendar-tools p{color:#b9c5c6;font-size:14px;line-height:1.65}
+#app .terracle-calendar-label>span{color:#8fd0d4;font-size:12px;white-space:nowrap}
+#app .terracle-calendar-external{background:#8fd0d4;color:#041214;border:1px solid #8fd0d4;padding:10px 18px;font-size:14px;font-weight:550}
+#app .terracle-calendar-external:hover{background:#b8eaee}
+#app .terracle-calendar-tools{margin:0 0 22px}
+#app .terracle-calendar-frame{border:0;background:#fff}
+#app .terracle-booking-note{margin-top:28px}
+@media(max-width:800px){
+ #app .terracle-booking-intro{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:28px;margin-bottom:28px}
+ #app .terracle-time-area{margin-bottom:28px}
+ #app .terracle-booking-section .terracle-time-list{grid-template-columns:minmax(0,1fr)}
+ #app .terracle-booking-section .terracle-time-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-right:0;border-bottom:1px solid var(--tc-ui-border)}
+ #app .terracle-booking-section .terracle-time-item:last-child{border-bottom:0}
+ #app .terracle-time-item span{margin:0}
+ #app .terracle-calendar-label{align-items:flex-start;flex-wrap:wrap}
+ #app .terracle-calendar-external{width:100%}
+ #app .terracle-booking-section .terracle-calendar-area{padding:14px}
+}
+
+
+
+/* Match the restrained investment editorial hierarchy; only Vision and Business. */
+#app .tc-about :is(.tc-about-business,.tc-about-vision){padding-block:clamp(76px,7vw,120px)!important}
+#app .tc-about .tc-about-vision{background:#080c0d!important}
+#app .tc-about .tc-about-vision::before{display:none!important}
+#app .tc-about .tc-about-vision>.tc-about-inner::after{opacity:.035!important}
+#app .tc-about .tc-about-vision__copy{display:block!important;width:min(100%,760px)!important;margin-inline:auto!important}
+#app .tc-about :is(.tc-about-business,.tc-about-vision) h2{font-size:clamp(26px,2.2vw,34px)!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.035em!important;margin:0 0 28px!important;text-transform:none!important}
+#app .tc-about .tc-about-vision h2::before,#app .tc-about .tc-about-business h2::before{display:block;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.12em;color:#8fd0d4;margin-bottom:18px}
+#app .tc-about .tc-about-vision h2::before{content:"VISION"}
+#app .tc-about .tc-about-business h2::before{content:"BUSINESS"}
+#app .tc-about .tc-about-vision h3,#app .tc-about .tc-about-business__statement{font-size:clamp(20px,1.65vw,25px)!important;font-weight:550!important;line-height:1.55!important;letter-spacing:-.03em!important;margin:0 0 26px!important;max-width:100%!important;word-break:keep-all;overflow-wrap:anywhere}
+#app .tc-about .tc-about-vision__prose{width:100%;max-width:100%!important;padding:0!important}
+#app .tc-about .tc-about-vision__prose p,#app .tc-about .tc-about-business .tc-about-two-col p{font-size:16px!important;line-height:1.85!important;font-weight:400!important;color:#c0c8c8!important;max-width:none!important;margin:0 0 20px!important;word-break:keep-all;overflow-wrap:anywhere}
+#app .tc-about .tc-about-vision__prose p:last-child,#app .tc-about .tc-about-business .tc-about-two-col p:last-child{margin-bottom:0!important}
+#app .tc-about .tc-about-business>.tc-about-inner{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)!important;gap:0 clamp(32px,5vw,76px)!important;align-items:start!important}
+#app .tc-about .tc-about-business h2{grid-column:1;grid-row:1}
+#app .tc-about .tc-about-business__editorial{grid-column:1;grid-row:2;align-self:start;max-width:760px}
+#app .tc-about .tc-about-business__visual{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:center;width:100%!important;max-width:420px!important;min-width:0!important;position:relative!important;inset:auto!important;transform:none!important}
+#app .tc-about .tc-about-business .tc-about-two-col>div{width:100%!important;max-width:none!important}
+@media(max-width:800px){
+#app .tc-about :is(.tc-about-business,.tc-about-vision){padding-block:64px!important}
+#app .tc-about .tc-about-business>.tc-about-inner{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#app .tc-about .tc-about-business__visual{grid-column:1;grid-row:3;width:min(80%,320px)!important;margin:32px auto 0!important}
+#app .tc-about .tc-about-vision__prose p,#app .tc-about .tc-about-business .tc-about-two-col p{font-size:15px!important}
+}
+
+
+
+#app .tc-about .tc-about-feature>.tc-about-feature__copy{order:0!important;grid-column:1!important;grid-row:1!important}
+#app .tc-about .tc-about-feature>.tc-about-feature__visual{order:1!important;grid-column:2!important;grid-row:1!important}
+@media(max-width:800px){
+#app .tc-about .tc-about-feature{display:flex!important;flex-direction:column!important}
+#app .tc-about .tc-about-feature>.tc-about-feature__copy,#app .tc-about .tc-about-feature>.tc-about-feature__visual{grid-column:auto!important;grid-row:auto!important}
+}
+
+
+
+#app .tc-about .tc-about-inner{box-sizing:border-box;width:100%!important;max-width:var(--tc-layout-max)!important;padding-inline:var(--tc-layout-gutter)!important;margin-inline:auto!important;text-align:left!important}
+#app .tc-about .tc-about-vision__copy{width:100%!important;max-width:760px!important;margin-inline:0 auto!important;text-align:left!important}
+#app .tc-about .tc-about-ceo{padding-block:clamp(76px,7vw,120px)!important}
+#app .tc-about .tc-about-ceo>.tc-about-inner{display:block!important;text-align:left!important}
+#app .tc-about .tc-about-ceo h2{font-size:clamp(26px,2.2vw,34px)!important;line-height:1.3!important;font-weight:600!important;letter-spacing:-.035em!important;margin:0 0 28px!important;text-transform:none!important}
+#app .tc-about .tc-about-ceo h2::before{content:"MESSAGE";display:block;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.12em;color:#8fd0d4;margin-bottom:18px}
+#app .tc-about .tc-about-ceo h2::after{display:none!important}
+#app .tc-about .tc-about-ceo__intro{font-size:clamp(20px,1.65vw,25px)!important;font-weight:550!important;line-height:1.55!important;letter-spacing:-.03em!important;margin:0 0 26px!important;width:100%!important;max-width:760px!important;word-break:keep-all;overflow-wrap:anywhere;text-align:left!important}
+#app .tc-about .tc-about-ceo__grid{display:block!important;width:100%!important;max-width:760px!important;margin:0!important;padding:0!important;border:0!important;text-align:left!important}
+#app .tc-about .tc-about-ceo__grid p,#app .tc-about .tc-about-ceo__grid>div:first-child p:first-child,#app .tc-about .tc-about-ceo__grid>div:last-child p:last-child{font-size:16px!important;line-height:1.85!important;font-weight:400!important;color:#c0c8c8!important;max-width:none!important;margin:0 0 20px!important;word-break:keep-all;overflow-wrap:anywhere}
+#app .tc-about .tc-about-ceo__grid>div:last-child p:last-child{margin-bottom:0!important}
+#app .tc-about .tc-about-ceo__mark{opacity:.045!important}
+@media(max-width:800px){#app .tc-about .tc-about-ceo{padding-block:64px!important}#app .tc-about .tc-about-ceo__grid p,#app .tc-about .tc-about-ceo__grid>div:first-child p:first-child,#app .tc-about .tc-about-ceo__grid>div:last-child p:last-child{font-size:15px!important}}
+
+
+
+#app .tc-about .tc-about-vision h3{word-break:keep-all!important}
+@media(max-width:600px){#app .tc-about .tc-vision-break{display:none}#app .tc-about .tc-vision-break::after{content:" "}}
+
+
+
+html[lang="ko"] #app :is(h1,h2,h3,.tc-about-business__statement,.tc-about-ceo__intro){word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance}
+html[lang="ko"] #app .tc-about :is(.tc-about-business__statement,.tc-about-ceo__intro,.tc-about-vision h3){text-wrap:wrap}
+
+
+
+@keyframes tc-page-arrive{from{opacity:.55}to{opacity:1}}
+@keyframes tc-title-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+#app .tc-unified-hero :is(.tc-unified-kicker,p:not(.tc-unified-kicker)){animation:tc-title-arrive .65s cubic-bezier(.22,1,.36,1) both}
+#app .tc-unified-hero .tc-unified-kicker{animation-delay:.04s}
+#app .tc-unified-hero p:not(.tc-unified-kicker){animation-delay:.22s}
+@supports (view-transition-name:root){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation-duration:.18s;animation-timing-function:ease-in}
+::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease-out}
+#main-nav{view-transition-name:tc-persistent-nav}
+::view-transition-old(tc-persistent-nav),::view-transition-new(tc-persistent-nav){animation:none;mix-blend-mode:normal}
+}
+@supports not (view-transition-name:root){#app{animation:tc-page-arrive .32s ease-out both}}
+@media(prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+#app,#app .tc-unified-hero :is(.tc-unified-kicker,h1,p),#app .tc-product-hero h1{animation:none!important;opacity:1;translate:none}
+::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+
+
+#tc-msds-notice-dialog{box-sizing:border-box;width:min(420px,calc(100% - 40px));max-width:none;padding:32px;background:#101718;color:#f4f7f7;border:1px solid #415456;border-radius:0;margin:auto;font-family:inherit}
+#tc-msds-notice-dialog::backdrop{background:rgba(0,0,0,.68)}
+#tc-msds-notice-dialog h2{font-size:22px;font-weight:600;margin:0 0 16px}
+#tc-msds-notice-dialog p{font-size:15px;line-height:1.7;color:#c0c8c8;margin:0 0 26px;word-break:keep-all}
+#tc-msds-notice-dialog form{display:flex;justify-content:flex-end;margin:0}
+#tc-msds-notice-dialog button{background:#8fd0d4;color:#071113;border:0;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer}
+
+
+
+#app .tc-about .tc-about-business{position:relative;isolation:isolate;background:#03080c!important;overflow:hidden}
+#app .tc-about .tc-about-business::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#03080c 0%,rgba(3,8,12,.94) 20%,rgba(3,8,12,.3) 65%,#03080c 100%),url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074845-rectangle-3955-3318aa59.webp') center bottom / cover no-repeat;pointer-events:none}
+#app .tc-about .tc-about-business>.tc-about-inner{display:block!important;position:relative}
+#app .tc-about .tc-about-business__editorial{max-width:760px!important}
+#app .tc-about .tc-about-business__visual{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:auto!important;position:relative!important;inset:auto!important;margin:clamp(36px,5vw,80px) 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important}
+#app .tc-about .tc-about-business__visual img{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;border-radius:0!important;transform:none!important}
+#app .tc-about .tc-about-feature__visual--facility{padding:0!important;aspect-ratio:4/3!important;background:transparent!important;overflow:hidden}
+#app .tc-about .tc-about-feature__visual--facility img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important}
+#app .tc-about .tc-about-vision{position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(3,8,12,.96) 0%,rgba(3,8,12,.85) 38%,rgba(3,8,12,.34) 100%),url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-074845-image-30-656b71cf.webp') center / cover no-repeat!important}
+#app .tc-about .tc-about-vision__prose p{color:#d4dddd!important}
+#app .tc-about .tc-about-ceo{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 92% 72%,rgba(18,80,78,.18),transparent 52%),#050909!important}
+#app .tc-about .tc-about-ceo__mark--art{width:clamp(180px,24vw,380px)!important;height:auto!important;position:absolute!important;right:var(--tc-layout-gutter)!important;bottom:12%!important;opacity:1!important;filter:none!important;z-index:-1!important;pointer-events:none}
+@media(max-width:1000px){#app .tc-about .tc-about-ceo__mark--art{position:relative!important;display:block!important;right:auto!important;bottom:auto!important;margin:30px 0 0 auto!important;width:min(45%,220px)!important;z-index:auto!important}#app .tc-about .tc-about-vision{background-position:65% center!important}}
+
+
+
+#app .tc-about .tc-about-business .tc-about-two-col>div:first-child{margin:0 0 26px!important}
+#app .tc-about .tc-about-business .tc-about-two-col>div:last-child{margin:0!important}
+#app .tc-about .tc-about-business .tc-about-two-col>div:last-child p{margin:0!important}
+#app .tc-about .tc-about-business .tc-about-two-col>div:last-child p+p{margin-top:3px!important}
+
+
+
+#app .tc-about .tc-about-why .tc-about-spark{display:none!important}
+#app .tc-about .tc-why-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:30px 0 36px;border:0;width:min(100%,640px)}
+#app .tc-about .tc-why-tab{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 18px;border:1px solid #344345;border-radius:0;background:#080b0d;color:#c1cbcb;font:inherit;font-size:14px;font-weight:550;line-height:1.5;cursor:pointer;transition:background .25s,color .25s,border-color .25s;white-space:normal;min-width:0}
+#app .tc-about .tc-why-tab[aria-selected="true"]{background:#8fd0d4;color:#081314;border-color:#8fd0d4;font-weight:600}
+#app .tc-about .tc-why-tab[aria-selected="false"]:hover{background:#142123;color:#e0f6f6;border-color:#8fd0d4}
+#app .tc-about .tc-why-tab:focus-visible{outline:2px solid #8fd0d4;outline-offset:3px}
+#app .tc-about .tc-why-tab-arrow{display:none!important}
+#app .tc-about .tc-about-feature-list{display:block!important}
+#app .tc-about .tc-about-feature[hidden]{display:none!important}
+#app .tc-about .tc-about-feature:not([hidden]){padding:0!important;border:0!important;align-items:start!important;animation:tcWhyIn .36s ease-out both}
+#app .tc-about .tc-about-feature__copy{padding-top:8px}
+#app .tc-about .tc-about-feature__visual--symbol{aspect-ratio:4/3!important}
+@keyframes tcWhyIn{from{opacity:.35;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){#app .tc-about .tc-why-tabs{margin:20px 0 26px;gap:8px;width:100%}#app .tc-about .tc-why-tab{padding:10px;min-height:48px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#app .tc-about .tc-about-feature:not([hidden]),#app .tc-about .tc-why-tab{animation:none!important;transition:none!important}}
+
+
+
+#app .tc-service-page .tc-service-test-process-bottom{margin-top:clamp(24px,4vw,52px)!important;padding:0!important;border:0!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process{padding:clamp(22px,3vw,40px)!important;border:1px solid #283638!important;background:#0a1011!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__head{display:flex!important;justify-content:space-between;gap:12px;align-items:center;font-size:12px;letter-spacing:.08em;padding-bottom:22px;color:#8fd0d4;border:0}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps{gap:0!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps>div{position:relative;border-top:1px solid #557a7c!important;padding:22px 20px 14px 0!important;min-width:0}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps>div:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:#8fd0d4;border-radius:50%}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps>div>span{font-size:12px!important;color:#8fd0d4;display:block;margin-bottom:13px}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps strong{font-size:clamp(16px,1.3vw,20px)!important;font-weight:550!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps p{font-size:14px!important;color:#b9c8c8!important;line-height:1.7}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__cta{display:flex!important;width:max-content;margin:24px 0 0 auto!important;background:#8fd0d4!important;color:#071315!important;padding:0 26px!important}
+@media(max-width:900px){#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps{gap:22px 18px!important}}
+@media(max-width:600px){#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps{grid-template-columns:1fr!important;gap:0!important}#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps>div{padding:16px 0!important}#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__cta{width:100%}}
+
+
+
+#app .tc-service-page .tc-service-hero.tc-unified-hero{background:#03080d url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-080222-rectangle-0d2f4fc4.webp') center center / cover no-repeat!important}
+#app .tc-service-page .tc-service-hero.tc-unified-hero::before{inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.32))!important;opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+#app .tc-service-page .tc-service-hero.tc-unified-hero::after{display:none!important;animation:none!important}
+
+
+
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero){--tc-hero-art:url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-080703-image-59-2f3c36c3.webp');background:#03080d var(--tc-hero-art) center 52% / cover no-repeat!important}
+#app :is(.tc-technology-hero,.tc-product-detail .tc-product-hero,.tc-contact-intro.tc-unified-hero){--tc-hero-art:url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-080702-8aa20747-2931-407d-b3c7-5c6c5f87e2f2-aef73675.webp')}
+#app .tc-service-page .tc-service-hero.tc-unified-hero{background:#03080d var(--tc-hero-art) center 52% / cover no-repeat!important}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)::before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(0,0,0,.36))!important;opacity:1!important;transform:none!important;animation:none!important;transition:none!important;pointer-events:none}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)::after{display:none!important;animation:none!important}
+@media(max-width:767px){#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero){background-position:60% center!important}}
+
+
+
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero){position:relative;isolation:isolate;overflow:hidden}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)>.tc-hero-meteors{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)>:not(.tc-hero-meteors){position:relative;z-index:2}
+.tc-hero-meteors i{position:absolute;display:block;top:var(--y);left:var(--x);width:var(--w,65px);height:1px;transform-origin:right center;background:linear-gradient(90deg,transparent,rgba(156,218,231,.18) 35%,rgba(224,250,255,.78));opacity:0;animation:tc-meteor-pass var(--period,13s) linear var(--delay,0s) infinite;filter:drop-shadow(0 0 2px rgba(160,224,239,.35))}
+.tc-hero-meteors i::after{content:"";position:absolute;right:0;top:-.5px;width:2px;height:2px;border-radius:50%;background:#dcfaff}
+@keyframes tc-meteor-pass{0%,3%{opacity:0;transform:translate(0,0) rotate(31deg)}5%{opacity:.72}10%{opacity:.5}14%,100%{opacity:0;transform:translate(145px,87px) rotate(31deg)}}
+.tc-hero-meteors:not(.is-visible) i{animation-play-state:paused}
+@media(max-width:767px){.tc-hero-meteors i:nth-child(n+3){display:none}.tc-hero-meteors i{width:45px;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.tc-hero-meteors{display:none!important}.tc-hero-meteors i{animation:none!important}}
+
+
+
+/* Editorial rhythm: keep related sentences together; retain source copy and language mappings. */
+#app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-feature__body,.tc-about-business .tc-about-two-col) p{overflow-wrap:break-word!important;text-wrap:pretty;text-align:left!important}
+html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-feature__body,.tc-about-business .tc-about-two-col) p{word-break:keep-all!important}
+#app .tc-about .tc-about-ceo__grid>div{display:block!important}
+#app .tc-about .tc-about-ceo__grid>div:first-child p:first-child{margin-bottom:24px!important}
+#app .tc-about .tc-about-ceo__grid>div:first-child p:nth-child(2){margin-bottom:4px!important}
+#app .tc-about .tc-about-ceo__grid>div:first-child p:last-child{margin-bottom:24px!important}
+#app .tc-about .tc-about-ceo__grid>div:last-child p:nth-child(1){margin-bottom:24px!important}
+#app .tc-about .tc-about-ceo__grid>div:last-child p:nth-child(2){margin-bottom:24px!important}
+#app .tc-about .tc-about-ceo__grid>div:last-child p:nth-child(3){margin-bottom:24px!important}
+#app .tc-about .tc-about-ceo__grid>div:last-child p:last-child{margin:0!important}
+#app .tc-about .tc-about-vision__prose p:nth-last-child(2){margin-bottom:24px!important}
+#app .tc-about .tc-about-vision__prose p:last-child{margin-bottom:0!important;color:#f0f5f5!important}
+#app .tc-about .tc-about-feature__body p{margin-bottom:20px!important}
+#app .tc-about .tc-about-feature__body p:last-child{margin-bottom:0!important}
+#app .tc-about .tc-about-ceo__grid .tc-about-sentence{display:block}
+#app .tc-about .tc-about-ceo__grid .tc-about-request-line{display:block;padding-left:1em;text-indent:-1em}
+@media(max-width:600px){#app .tc-about .tc-about-ceo__grid .tc-about-sentence{display:inline}#app .tc-about .tc-about-ceo__grid .tc-about-sentence+.tc-about-sentence::before{content:" "} }
+
+
+
+/* Avoid oversized cover crop of the cross-light artwork on ultrawide screens. */
+#app :is(.tc-technology-hero.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-contact-intro.tc-unified-hero){background-size:auto 145%!important;background-position:right center!important;background-color:#000!important}
+.tc-hero-meteors .tc-hero-twinkle{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#e3f8ff;box-shadow:0 0 4px rgba(175,224,241,.48);opacity:.16;animation:tc-soft-twinkle var(--period) ease-in-out var(--delay) infinite}
+@keyframes tc-soft-twinkle{0%,100%{opacity:.12;transform:scale(.85)}45%{opacity:.64;transform:scale(1.15)}65%{opacity:.28;transform:scale(1)}}
+.tc-hero-meteors:not(.is-visible) .tc-hero-twinkle{animation-play-state:paused}
+@media(max-width:767px){.tc-hero-meteors i:nth-child(n+3):nth-child(-n+6){display:block}.tc-hero-meteors .tc-hero-twinkle:nth-child(n+49){display:none}#app :is(.tc-technology-hero.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-contact-intro.tc-unified-hero){background-size:auto 110%!important;background-position:right center!important}}
+@media(prefers-reduced-motion:reduce){.tc-hero-meteors .tc-hero-twinkle{animation:none!important}}
+#app .tc-about .tc-about-ceo__intro{overflow-wrap:break-word!important;word-break:keep-all!important}
+@media(min-width:801px){#app .tc-about .tc-about-ceo__intro .tc-vision-break{display:initial!important}#app .tc-about .tc-about-ceo__intro{max-width:900px!important}}
+
+
+
+#app .tc-about .tc-why-fixed-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,70px);align-items:start}
+#app .tc-about .tc-why-editorial-left{min-width:0}
+#app .tc-about .tc-why-editorial-left .tc-why-tabs{width:100%;margin:0 0 28px}
+#app .tc-about .tc-why-editorial-left .tc-about-feature:not([hidden]){display:block!important}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__copy{padding-top:0}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body{width:100%;max-width:none!important}
+#app .tc-about .tc-why-fixed-visual{width:100%!important;max-width:none!important;margin:0!important;aspect-ratio:4/3!important;align-self:start;overflow:hidden}
+#app .tc-about .tc-why-fixed-visual img{width:100%!important;height:100%!important;object-fit:cover!important}
+#app .tc-about .tc-why-sentence{display:block}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body p{margin:0 0 20px!important;line-height:1.85!important;word-break:keep-all;overflow-wrap:break-word}
+#app .tc-about .tc-why-editorial-left .tc-about-feature__body p:last-child{margin-bottom:0!important}
+@media(max-width:800px){#app .tc-about .tc-why-fixed-layout{grid-template-columns:minmax(0,1fr);gap:28px}#app .tc-about .tc-why-fixed-visual{aspect-ratio:4/3!important}}
+
+
+
+html:is([lang="en"],[lang="zh-CN"]) #app .tc-about :is(.tc-about-business__statement,.tc-about-vision h3,.tc-about-ceo__intro){word-break:normal!important;overflow-wrap:break-word!important;text-wrap:balance}
+html[lang="zh-CN"] #app .tc-about .tc-about-vision h2::before{content:"愿景"}
+html[lang="zh-CN"] #app .tc-about .tc-about-business h2::before{content:"业务"}
+html[lang="zh-CN"] #app .tc-about .tc-about-ceo h2::before{content:"致辞"}
+
+
+
+/* Shared editorial foundation. Preserve full-bleed media, scientific diagrams and functional controls. */
+:root{--tc-type-page:clamp(32px,3vw,44px);--tc-type-section:clamp(26px,2.5vw,36px);--tc-type-subhead:clamp(21px,1.8vw,26px);--tc-type-body:17px;--tc-type-label:14px;--tc-copy:#d2d9da;--tc-ui-accent:#9edbe5;--tc-space-section:clamp(90px,7vw,126px);--tc-layout-gutter:clamp(26px,4.4vw,80px)}
+#app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3,p){overflow-wrap:break-word}
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3,p){word-break:keep-all!important}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero) h1{font-size:var(--tc-type-page)!important;line-height:1.22!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-title,.td-title),#app .tc-about :is(.tc-about-business,.tc-about-why,.tc-about-vision,.tc-about-ceo) h2,#app .tc-service-page .tc-service-section h2,#app .tc-product-detail .tc-product-information h2,#app .tc-black-page .tc-black-heading h2,#app .terracle-home-news__header h2{font-size:var(--tc-type-section)!important;line-height:1.32!important;font-weight:600!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-body,.td-body),#app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid) p,#app .tc-service-page :is(.tc-service-copy p,.tc-service-cert__content>p),#app .tc-black-page .tc-black-copy>p{font-size:var(--tc-type-body)!important;line-height:1.78!important;color:var(--tc-copy)!important;letter-spacing:var(--tc-type-tracking)!important}
+#app :is(.tu-main,.tc-tech-page) :is(.tu-kicker,.td-kicker),#app .terracle-home-news__kicker{font-size:var(--tc-type-label)!important;line-height:1.5!important;letter-spacing:.07em!important;color:var(--tc-ui-accent)!important;font-weight:600!important}
+#app .terracle-home-news__content p{font-size:15px;line-height:1.7;color:var(--tc-copy)}
+#app .terracle-home-news__meta{font-size:12px;color:#b8bfc0}
+#app .terracle-hero-v3 .terracle-title .accent{background:none;-webkit-text-fill-color:#9edbe5;color:#9edbe5;animation:none}
+#app .terracle-hero-v3 .terracle-title .line:hover,#app .terracle-hero-v3 .terracle-sub:hover{transform:none;text-shadow:none}
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)::before{background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.22) 55%,#000 100%)!important}
+#app .tc-about .tc-about-business{background-color:#000!important}
+#app .tc-about .tc-about-business::before{mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 85%,transparent)}
+#app .tc-hero-meteors i{display:none!important}
+#app .tc-hero-meteors .tc-hero-twinkle{animation:none!important;opacity:.12;box-shadow:none}
+@media(min-width:801px){#app .tu-main .tu-section,#app .terracle-home-news{padding-block:var(--tc-space-section)}}
+@media(max-width:800px){:root{--tc-type-page:clamp(28px,7vw,32px);--tc-type-section:clamp(25px,6vw,28px);--tc-type-subhead:21px;--tc-type-body:16px;--tc-type-label:13px;--tc-layout-gutter:clamp(18px,5vw,28px);--tc-space-section:clamp(64px,9vw,80px)}#app .tu-main .tu-section,#app .terracle-home-news{padding-block:var(--tc-space-section)}}
+
+
+
+/* Natural Korean editorial wrapping: avoid forced lines and orphaned words. */
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3,p){word-break:keep-all!important;overflow-wrap:break-word!important}
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) :is(h1,h2,h3){text-wrap:balance!important}
+html[lang="ko"] #app :is(.tu-main,.tc-tech-page,.tc-about,.tc-product-detail,.tc-black-page,.tc-service-page,.tc-native-news,.tc-contact-page) p{text-wrap:pretty!important}
+html[lang="ko"] #app #terracleUnifiedMain .tu-waste .tu-title{max-width:none;line-height:1.34!important;word-break:keep-all!important;text-wrap:balance!important}
+#app #teracleDepolySection .td-kicker{font-size:clamp(17px,1.5vw,21px)!important;letter-spacing:-.02em!important}
+#app #teracleDepolySection .td-detail-head{display:none}
+#app #teracleDepolySection .td-card-visual img{width:100%;max-width:430px;max-height:280px}
+#app #teracleDepolySection .td-card-side .td-card-visual img{max-height:120px}
+#app :is(.tu-main,.tc-tech-page) .tu-terrax .tu-kicker{display:block}
+#app .tu-terrax :is(.tu-features,.tu-feature-grid) strong{font-size:19px!important;line-height:1.4}
+#app .tu-terrax :is(.tu-features,.tu-feature-grid) p{font-size:16px!important;line-height:1.6;color:#d2d9da!important}
+#app .tu-terrax .tc-home-research-note{font-size:14px!important;line-height:1.65}
+@media(max-width:800px){#app #teracleDepolySection .td-title br{display:none}#app #teracleDepolySection .td-card-visual img{max-height:180px}#app #teracleDepolySection .td-card-side .td-card-visual img{max-height:90px}}
+
+
+
+html[lang="ko"] #app #terracleUnifiedMain .tu-waste .tu-title{text-wrap:wrap!important}
+html[lang="ko"] #app #terracleUnifiedMain .tu-waste .tu-body{max-width:100%!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:pretty!important;line-height:1.8!important}
+html[lang="ko"] #app #teracleDepolySection .td-title{word-break:keep-all!important;text-wrap:balance!important}
+html[lang="ko"] #app #teracleDepolySection .td-body{word-break:keep-all!important;text-wrap:pretty!important;line-height:1.8!important}
+#app #teracleDepolySection .td-detail-panel{display:none!important}
+#app #teracleDepolySection .td-card-visual{overflow:hidden;min-width:0}
+#app #teracleDepolySection .td-card .td-card-visual img{width:100%!important;max-width:100%!important;max-height:none!important;height:100%!important;object-fit:contain;transform:scale(1.55)!important;transform-origin:center}
+#app #teracleDepolySection .td-card-side .td-card-visual img{max-width:100%!important;max-height:none!important;transform:scale(1.65)!important}
+#app #teracleDepolySection .td-card:is(:hover,:focus-visible,.is-active) .td-card-visual img{transform:scale(1.62)!important}
+#app #teracleDepolySection .td-card-side:is(:hover,:focus-visible,.is-active) .td-card-visual img{transform:scale(1.72)!important}
+@media(max-width:800px){html[lang="ko"] #app #teracleDepolySection .td-title br{display:inline}html[lang="ko"] #app #teracleDepolySection .td-body br{display:inline}#app #teracleDepolySection .td-card .td-card-visual img{transform:scale(1.25)!important}#app #teracleDepolySection .td-card-side .td-card-visual img{transform:scale(1.35)!important}}
+@media(prefers-reduced-motion:reduce){#app #teracleDepolySection .td-card-visual img{transition:none!important}}
+
+
+html[lang="ko"] #app #teracleDepolySection :is(.td-title,.td-body) br{display:inline!important}html[lang="ko"] #app #teracleDepolySection .td-title{text-wrap:wrap!important}html[lang="ko"] #app #teracleDepolySection .td-body{text-wrap:wrap!important;line-height:1.8!important}
+
+
+html[lang="ko"] #app .tu-terrax .tu-body br{display:inline!important}
+html[lang="ko"] #app .tu-terrax .tu-body{word-break:keep-all!important;text-wrap:wrap!important;line-height:1.8!important}
+#app .tu-terrax .tu-features>div{grid-template-columns:35px minmax(0,1fr);align-items:center;gap:16px}
+#app .tu-terrax .tu-features span{grid-row:auto}
+#app .tu-terrax :is(.tu-features,.tu-feature-grid) strong{font-size:clamp(16px,1.3vw,19px)!important;font-weight:600!important;word-break:keep-all}
+#app #terracleUnifiedMain .tu-terrax .tc-home-research-note,#app .tu-terrax .tc-home-research-note{font-size:14px!important;color:#999999!important;font-weight:400!important;line-height:1.6!important;word-break:keep-all}
+@media(max-width:800px){#app #terracleUnifiedMain .tu-terrax .tc-home-research-note,#app .tu-terrax .tc-home-research-note{font-size:13px!important}}
+
+
+html[lang="ko"] #app #applications .tu-body br{display:inline!important}html[lang="ko"] #app #applications .tu-body{word-break:keep-all!important;text-wrap:wrap!important;line-height:1.8!important}
+
+
+#app #ecosystem .tc-eco-head,#app .terracle-home-news__header{grid-template-columns:minmax(0,1fr)}
+html[lang="ko"] #app #ecosystem .tc-eco-panel-caption p,html[lang="ko"] #app .terracle-home-news__content p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.75!important}
+html[lang="ko"] #app #ecosystem :is(.tc-eco-panel-caption p,.tu-title) br,html[lang="ko"] #app .terracle-home-news__content p br{display:inline!important}
+#app .terracle-home-news__content h3{word-break:keep-all;overflow-wrap:break-word}
+
+
+
+#app .tc-about .tc-about-hero .tc-unified-kicker{font-size:clamp(16px,1.25vw,19px)!important;letter-spacing:.09em!important;margin-bottom:15px!important;color:#9edbe5!important}
+#app .tc-about .tc-about-hero{border-bottom:0!important;background-color:#03080c!important}
+#app .tc-about .tc-about-hero::before{background:linear-gradient(180deg,rgba(3,8,12,.08) 0%,rgba(3,8,12,.08) 60%,#03080c 100%)!important}
+#app .tc-about .tc-about-business{background-color:#03080c!important;border-top:0!important}
+#app .tc-about .tc-about-business::before{mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 85%,transparent)}
+html[lang="ko"] #app .tc-about .tc-about-business__statement{word-break:keep-all!important;text-wrap:wrap!important;line-height:1.55!important}
+html[lang="ko"] #app .tc-about .tc-about-business__statement br{display:inline!important}
+html[lang="ko"] #app .tc-about .tc-about-business .tc-about-two-col p{word-break:keep-all!important;overflow-wrap:break-word!important;line-height:1.8!important}
+
+
+
+html[lang="ko"] #app .tc-about .tc-about-feature__body p br{display:inline!important}
+html[lang="ko"] #app .tc-about .tc-about-feature__body p{text-wrap:wrap!important;word-break:keep-all!important;overflow-wrap:break-word!important;line-height:1.8!important}
+
+
+
+#app .tc-about :is(.tc-about-vision,.tc-about-ceo) h2::before{content:none!important;display:none!important}
+#app .tc-about :is(.tc-about-vision,.tc-about-ceo) h2{font-size:var(--tc-type-section)!important}
+html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) p{word-break:keep-all!important;text-wrap:wrap!important;overflow-wrap:break-word!important}
+html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) br{display:inline!important}
+#app .tc-about .tc-about-vision__prose p{margin-bottom:24px!important}
+#app .tc-about .tc-about-vision__prose p:last-child{margin-bottom:0!important}
+#app .tc-about .tc-about-ceo__grid .tc-about-ceo__intro{font-size:var(--tc-type-body)!important;font-weight:400!important;line-height:1.8!important;margin-bottom:24px!important}
+
+
+
+#app .tc-tech-page .tc-technology-hero{border-bottom:0!important;background-color:#000!important}
+#app .tc-tech-page .tc-technology-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.08) 55%,#000 100%)!important}
+#app .tc-tech-page #teracleDepolySection{background-color:#000!important;border-top:0!important}
+#app .tc-tech-page #teracleDepolySection .td-copy-right{padding-top:0!important;align-self:center}
+#app .tc-tech-page #teracleDepolySection .td-detail-panel{display:none!important}
+html[lang="ko"] #app .tc-tech-page #teracleDepolySection :is(.td-title,.td-body) br{display:inline!important}
+html[lang="ko"] #app .tc-tech-page #teracleDepolySection :is(.td-title,.td-body){word-break:keep-all!important;text-wrap:wrap!important}
+
+
+
+#app .tc-tech-page .tu-terrax .tu-features{display:block;margin-top:35px;border-top:1px solid #333}
+#app .tc-tech-page .tu-terrax .tu-features>div{display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid #262626;background:none}
+#app .tc-tech-page .tu-terrax .tu-tech-visual{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+#app .tc-tech-page .tu-terrax .tc-home-research-note{font-size:14px!important;color:#999999!important;font-weight:400!important;line-height:1.6!important}
+@media(max-width:800px){#app .tc-tech-page .tu-terrax .tc-home-research-note{font-size:13px!important}}
+
+
+
+html[lang="ko"] #app :is(.tc-black-copy,.tc-service-test .tc-service-copy) p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important}
+html[lang="ko"] #app :is(.tc-black-copy,.tc-service-test .tc-service-copy) p br{display:inline!important}
+#app .tc-service-page .tc-service-hero{border-bottom:0!important}
+#app .tc-service-page .tc-service-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.08) 55%,#050909 100%)!important}
+
+
+
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__head{display:flex!important;font-size:14px!important;line-height:1.5;color:#9edbe5!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__head span+span{color:#b8cacc!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps>div>span{font-size:15px!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps strong{font-size:clamp(18px,1.5vw,23px)!important;line-height:1.4!important}
+#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps p{font-size:17px!important;color:#d2d9da!important;line-height:1.7!important}
+#app .tc-service-page .tc-service-section h2{font-size:var(--tc-type-section)!important}
+#app .tc-service-page :is(.tc-service-test,.tc-service-events,.tc-service-cert) h2::before{display:block!important;color:#9edbe5;font-size:var(--tc-type-label);font-weight:600;letter-spacing:.07em;line-height:1.5;margin-bottom:14px}
+#app .tc-service-page .tc-service-test h2::before{content:"TEST & ANALYSIS"}
+#app .tc-service-page .tc-service-events h2::before{content:"KNOWLEDGE SHARING"}
+#app .tc-service-page .tc-service-cert h2::before{content:"QUALITY & VERIFICATION"}
+html[lang="ko"] #app .tc-service-page :is(.tc-service-copy,.tc-service-cert__content) p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important}
+html[lang="ko"] #app .tc-service-page :is(.tc-service-copy,.tc-service-cert__content) p br{display:inline!important}
+@media(max-width:800px){#app .tc-service-page .tc-service-test-process-bottom .tc-service-process__steps p{font-size:16px!important}}
+
+
+
+#app .tc-native-news .tn-hero__copy{z-index:3!important}
+#app .tc-native-news .tn-hero__copy>p{margin:12px 0 0;font-size:16px;color:#d2d9da}
+#app .tc-native-news .tn-list__intro{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #333;padding-bottom:24px;margin-bottom:32px}
+#app .tc-native-news .tn-kicker{font-size:14px;color:#9edbe5;font-weight:600;letter-spacing:.08em}
+#app .tc-native-news .tn-list__intro p{font-size:15px;color:#d2d9da;margin:0}
+#app .tc-native-news .tn-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+#app .tc-native-news .tn-card{display:flex;flex-direction:column;min-width:0}
+#app .tc-native-news .tn-card h3{font-size:18px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+#app .tc-native-news .tn-card__meta{font-size:12px}
+#app .tc-native-news .tn-card__summary{font-size:15px;line-height:1.75;color:#c1cccc;word-break:keep-all;overflow-wrap:break-word;margin:12px 0 20px}
+#app .tc-native-news .tn-card__read{color:#9edbe5;font-size:14px;font-weight:600;margin-top:auto}
+#app .tc-contact-page .tc-contact-social{display:flex;gap:20px;flex-wrap:wrap}
+#app .tc-contact-page .tc-contact-social a{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:#fff}
+#app .tc-contact-page .tc-contact-help{font-size:16px;color:#d2d9da;margin:0 0 18px}
+@media(min-width:801px){#app .tc-contact-page .tc-contact-info-col{padding-top:var(--tc-contact-align,0px)}}
+@media(max-width:1200px){#app .tc-native-news .tn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#app .tc-native-news .tn-grid{grid-template-columns:minmax(0,1fr)}#app .tc-native-news .tn-list__intro{align-items:flex-start;flex-direction:column}}
+
+
+
+html[lang="ko"] #app #terracleUnifiedMain :is(.tu-waste .tu-body,.tu-terrax .tu-body,.tu-mono-panel .tu-body,.tc-eco-panel-caption p){word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important}
+html[lang="ko"] #app #terracleUnifiedMain :is(.tu-waste .tu-body,.tu-terrax .tu-body,.tu-mono-panel .tu-body,.tc-eco-panel-caption p) br{display:inline!important}
+#app #terracleUnifiedMain .tu-mono-panel .tu-body{min-width:0}
+
+
+
+html[lang="ko"] #app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid) p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important}
+html[lang="ko"] #app .tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid) p br{display:inline!important}
+html[lang="ko"] #app .tc-about .tc-about-ceo__grid .tc-about-sentence{display:block!important}
+html[lang="ko"] #app .tc-about .tc-about-ceo__grid .tc-about-sentence+.tc-about-sentence::before{content:none!important}
+
+
+
+html[lang="ko"] #app .tc-tech-page .td-mobile-details p{word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:wrap!important;line-height:1.8!important;font-size:16px!important}
+html[lang="ko"] #app .tc-tech-page .td-mobile-details p br{display:inline!important}
+#app .tc-tech-page .tu-terrax .tu-features>div>*{min-width:0}
+#app .tc-tech-page .tu-terrax .tu-features strong{overflow-wrap:break-word}
+
+
+
+/* Product data: preserve values and natural word boundaries. */
+#app .tc-product-detail .tc-product-spec :is(th,td){font-size:16px!important;line-height:1.65!important;overflow-wrap:break-word;word-break:normal;vertical-align:top}
+#app .tc-product-detail .tc-product-spec tr:nth-child(2) td,#app .tc-product-detail .tc-product-spec td{font-variant-numeric:tabular-nums}
+#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(2) td,#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(3) td{white-space:nowrap}
+#app .tc-product-detail .tc-product-spec th{width:37%;font-weight:600}
+#app .tc-product-detail .tc-product-review{font-size:16px!important;line-height:1.75!important;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:800px){#app .tc-product-detail .tc-product-spec :is(th,td){font-size:14px!important;line-height:1.6!important}#app .tc-product-detail .tc-product-spec th{width:40%}#app .tc-product-detail .tc-product-review{font-size:15px!important}}
+
+
+
+/* Preserve the approved introductory copy, artwork and analytical measurements. */
+#app .tc-black-page .tc-black-spec :is(th,td){font-size:16px!important;line-height:1.65!important;vertical-align:top;word-break:normal;overflow-wrap:break-word}
+#app .tc-black-page .tc-black-spec td:nth-child(2){font-variant-numeric:tabular-nums}
+#app .tc-black-page .tc-black-spec td:last-child{white-space:nowrap}
+#app .tc-black-page .tc-black-research__heading h2{word-break:normal!important;overflow-wrap:break-word!important;text-wrap:balance!important}
+#app .tc-black-page .tc-black-lineup figcaption span{line-height:1.6;word-break:normal;overflow-wrap:break-word}
+#app .tc-black-page .tc-black-charts figcaption span{line-height:1.5;word-break:normal}
+@media(max-width:800px){#app .tc-black-page .tc-black-spec :is(th,td){font-size:14px!important;line-height:1.6!important}}
+
+
+
+/* Preserve approved service sections and their explicit line breaks. */
+#app .tc-service-page .tc-service-process__steps>div{min-width:0}
+#app .tc-service-page .tc-service-process__steps strong{word-break:normal;overflow-wrap:break-word}
+html[lang="ko"] #app .tc-service-page .tc-service-process__steps p{word-break:keep-all;overflow-wrap:break-word}
+#app .tc-service-page .tc-service-events__gallery figcaption{line-height:1.5;word-break:normal;overflow-wrap:break-word}
+#app .tc-service-page .tc-service-cta__inner :is(h2,p){word-break:normal;overflow-wrap:break-word}
+@media(max-width:480px){#app .tc-service-page .tc-service-process__head{flex-wrap:wrap;gap:8px 16px}}
+
+
+
+/* Keep the approved four-column news layout and original article data. */
+html[lang="ko"] #app .tc-native-news :is(.tn-card h3,.tn-card__summary,.tn-article h1,.tn-article__lead p,.tn-article__body p,.tn-article__nav strong){word-break:keep-all!important;overflow-wrap:break-word!important}
+html[lang="ko"] #app .tc-native-news :is(.tn-card__summary,.tn-article__lead p,.tn-article__body p){text-wrap:wrap!important}
+html[lang="ko"] #app .tc-native-news :is(.tn-card__summary,.tn-article__lead p,.tn-article__body p) br{display:inline!important}
+#app .tc-native-news .tn-article__body p{line-height:1.85}
+#app .tc-native-news .tn-card__meta{flex-wrap:wrap;gap:6px 12px}
+#app .tc-native-news .tn-card__meta time{white-space:nowrap}
+#app .tc-native-news .tn-article__nav strong{overflow-wrap:break-word}
+
+
+
+/* Preserve form, approved layout and address values; improve reading rhythm. */
+html[lang="ko"] #app .tc-contact-page :is(.tc-contact-privacy p,.tc-contact-addresses p,.tc-contact-feedback,.tc-contact-agree span){word-break:keep-all;overflow-wrap:break-word;text-wrap:wrap;line-height:1.75}
+html[lang="ko"] #app .tc-contact-page :is(.tc-contact-privacy,.tc-contact-addresses) br{display:inline!important}
+#app .tc-contact-page .tc-contact-privacy p{font-size:14px;line-height:1.75}
+#app .tc-contact-page .tc-contact-details :is(a,strong,p){overflow-wrap:break-word}
+#app .tc-contact-page .tc-contact-social svg{flex-shrink:0}
+@media(min-width:801px) and (max-width:900px){#app .tc-contact-page .tc-contact-info-col{padding-top:0}}
+@media(max-width:800px){#app .tc-contact-page .tc-contact-info-col{padding-top:0!important}}
+
+
+
+/* Meeting: retain approved content, artwork and booking integration. */
+html[lang="ko"] #app .terracle-booking-section :is(h2,p,strong){word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+#app .terracle-booking-section :is(.terracle-time-item,.terracle-calendar-tools,.terracle-booking-note,.terracle-email-box){min-width:0}
+#app .terracle-booking-section .terracle-time-item strong{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:normal}
+#app .terracle-booking-section .terracle-mail-link{overflow-wrap:anywhere}
+#app .terracle-booking-section .terracle-calendar-external{white-space:normal;text-align:center;line-height:1.5}
+#app .terracle-booking-section .terracle-calendar-tools p{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:600px){#app .terracle-booking-section .terracle-email-box{flex-wrap:wrap}#app .terracle-booking-section .terracle-calendar-external{max-width:100%}}
+
+
+
+/* Match Contact hero framing on both Product pages, retaining the product navigation and copy. */
+#app .tc-product-detail .tc-product-hero{box-sizing:border-box;width:100%;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:430px!important;height:auto!important;max-height:none!important;padding:90px var(--tc-page-padding,6.2vw) 95px!important;margin:0!important;background-size:auto 145%!important;background-position:right center!important;background-repeat:no-repeat!important;background-color:#000!important}
+#app .tc-product-detail .tc-product-hero__content{width:100%;text-align:center}
+@media(max-width:767px){#app .tc-product-detail .tc-product-hero{min-height:330px!important;padding:70px 20px 74px!important;background-size:auto 110%!important;background-position:right center!important}}
+
+
+
+/* Use the existing About us artwork and its exact framing on the requested Service and News banners. */
+#app .tc-service-page .tc-service-hero.tc-unified-hero,
+#app .tc-native-news .tn-hero.tc-unified-hero{
+ background:#03080c url('https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261207-080703-image-59-2f3c36c3.webp') center 52% / cover no-repeat!important;
+ border:0!important;position:relative;overflow:hidden;isolation:isolate;
+}
+#app .tc-service-page .tc-service-hero.tc-unified-hero::before,
+#app .tc-native-news .tn-hero.tc-unified-hero::before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ background:linear-gradient(180deg,rgba(3,8,12,.08) 0%,rgba(3,8,12,.08) 60%,#03080c 100%)!important;
+ opacity:1!important;transform:none!important;animation:none!important;pointer-events:none;
+}
+#app .tc-service-page .tc-service-hero.tc-unified-hero::after,
+#app .tc-native-news .tn-hero.tc-unified-hero::after{content:none!important;display:none!important;animation:none!important}
+#app .tc-service-page,#app .tc-native-news,#app .tc-service-page .tc-service-test,#app .tc-native-news .tn-list{background-color:#03080c!important}
+@media(max-width:767px){#app .tc-service-page .tc-service-hero.tc-unified-hero,#app .tc-native-news .tn-hero.tc-unified-hero{background-position:60% center!important}}
+
+
+
+#app .tc-service-page .tc-service-hero.tc-unified-hero,#app .tc-native-news .tn-hero.tc-unified-hero{height:auto!important;max-height:none!important;min-height:var(--tc-reference-hero-height,430px)!important}
+@media(max-width:767px){#app .tc-service-page .tc-service-hero.tc-unified-hero,#app .tc-native-news .tn-hero.tc-unified-hero{min-height:330px!important}}
+
+
+
+/* Blend the existing dark header into each subpage hero without moving navigation or changing artwork. */
+body:not(:has(.terracle-hero-video-section)) .header{border-bottom-color:transparent!important;box-shadow:none!important;background:#000!important}
+#app .tc-about .tc-about-hero.tc-unified-hero::before,
+#app .tc-service-page .tc-service-hero.tc-unified-hero::before,
+#app .tc-native-news .tn-hero.tc-unified-hero::before{
+background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(3,8,12,.08) 24%,rgba(3,8,12,.08) 60%,#03080c 100%)!important;
+}
+#app :is(.tc-technology-hero.tc-unified-hero,.tc-contact-intro.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-meeting-unified-hero)::before{
+background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%,rgba(0,0,0,.20) 60%,#000 100%)!important;
+}
+
+
+
+/* Keep approved artwork and content; dissolve decorative field at hero boundaries. */
+#app :is(.tc-unified-hero,.tc-product-detail .tc-product-hero)>.tc-hero-meteors{mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 65%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 65%,transparent 100%)}
+#app .tc-hero-meteors .tc-hero-twinkle{animation:tc-gentle-starlight var(--period,10s) ease-in-out var(--delay,0s) infinite!important;opacity:.16;box-shadow:0 0 3px rgba(175,224,241,.24)}
+#app .tc-hero-meteors:not(.is-visible) .tc-hero-twinkle{animation-play-state:paused!important}
+@keyframes tc-gentle-starlight{0%,100%{opacity:.12;transform:translate(0,0)}50%{opacity:.42;transform:translate(2px,-3px)}}
+#app .tc-about .tc-about-hero.tc-unified-hero::before,#app .tc-service-page .tc-service-hero.tc-unified-hero::before,#app .tc-native-news .tn-hero.tc-unified-hero::before,#app :is(.tc-technology-hero.tc-unified-hero,.tc-contact-intro.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-meeting-unified-hero)::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 8%,rgba(0,0,0,.28) 24%,rgba(0,0,0,.12) 45%,rgba(0,0,0,.28) 67%,rgba(0,0,0,.78) 90%,#000 100%)!important}
+/* Match the actual following section surface, not pure black, on the three navy pages. */
+#app .tc-about .tc-about-hero.tc-unified-hero::before,#app .tc-service-page .tc-service-hero.tc-unified-hero::before,#app .tc-native-news .tn-hero.tc-unified-hero::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 8%,rgba(0,0,0,.28) 24%,rgba(0,0,0,.12) 45%,rgba(3,8,12,.28) 67%,rgba(3,8,12,.78) 90%,#03080c 100%)!important}
+#app .tc-meeting-unified-hero::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 8%,rgba(0,0,0,.28) 24%,rgba(0,0,0,.12) 45%,rgba(3,3,3,.28) 67%,rgba(3,3,3,.78) 90%,#030303 100%)!important}
+@media(prefers-reduced-motion:reduce){#app .tc-hero-meteors .tc-hero-twinkle{animation:none!important}}
+
+
+
+/* Secondary captions only: preserve editorial copy, chart labels and PPT layout. */
+#app .tc-native-news figcaption,#app .tc-service-page .tc-service-events__gallery figcaption,#app .tc-black-page .tc-black-charts figcaption span{font-size:13px;line-height:1.65;color:#999;font-weight:400;overflow-wrap:break-word}
+#app .terracle-booking-section .terracle-booking-note :is(p,li){font-size:14px;line-height:1.7;color:#aaa}
+@media(max-width:800px){#app .tc-native-news figcaption,#app .tc-service-page .tc-service-events__gallery figcaption,#app .tc-black-page .tc-black-charts figcaption span{font-size:13px}}
+
+
+
+/* Preserve supplied media and data; prevent narrow layout overflow. */
+#app .tc-product-detail .tc-product-structure img{display:block;object-fit:contain;margin-inline:auto}
+#app .tc-black-page .tc-black-charts figure{display:flex;flex-direction:column;align-items:stretch}
+#app .tc-black-page .tc-black-charts figure figcaption{margin-top:auto}
+#app .tc-black-page .tc-black-spec-scroll{scrollbar-width:thin;scrollbar-color:#46585b #111; -webkit-overflow-scrolling:touch}
+#app .tc-product-detail .tc-product-spec td,#app .tc-black-page .tc-black-spec td:nth-child(2){font-variant-numeric:tabular-nums}
+@media(max-width:480px){#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(2) td,#app .tc-product-detail :is(#cr-tpa,#cr-eg) .tc-product-spec tr:nth-child(3) td{white-space:normal;overflow-wrap:anywhere}}
+
+
+
+/* Harmonize existing editorial rules without changing approved section layouts. */
+#app .tc-native-news :is(.tn-list__intro,.tn-card__meta){border-bottom-color:var(--tc-ui-border)}
+#app .tc-native-news :is(.tn-article__source,.tn-article__nav a),#app .tc-product-detail .tc-product-item,#app .tc-black-page .tc-black-research{border-top-color:var(--tc-ui-border)}
+#app .tc-black-page .tc-black-spec :is(th,td){border-bottom-color:var(--tc-ui-border)}
+#app .tc-tech-page .tu-terrax .tu-features{border-top-color:var(--tc-ui-border)}
+#app .tc-tech-page .tu-terrax .tu-features>div{border-bottom-color:var(--tc-ui-border)}
+#app .terracle-booking-section :is(.terracle-booking-meta,.terracle-booking-note){border-top-color:var(--tc-ui-border)}
+@media(max-width:480px){:root{--tc-layout-gutter:18px}#app .tc-product-detail .tc-product-hero{padding-inline:var(--tc-layout-gutter)!important}}
+
+
+
+/* Keep the approved desktop layout; accommodate short and narrow viewports. */
+@media(max-width:800px){
+ .header #main-nav.is-open{max-height:calc(100vh - var(--header,66px));max-height:calc(100dvh - var(--header,66px));overflow-y:auto;overscroll-behavior-y:contain}
+ #app :is(.tc-contact-form-col,.tc-contact-details,.terracle-calendar-area,.terracle-calendar-label){min-width:0;max-width:100%;box-sizing:border-box}
+ #app .tc-contact-details :is(a,p),#app .tn-article__source a{overflow-wrap:anywhere}
+ #app .terracle-calendar-label>span{min-width:0;white-space:normal;overflow-wrap:break-word}
+ #app .tc-contact-form :is(input,select,textarea){box-sizing:border-box;min-width:0}
+}
+@media(max-width:480px){
+ #app .tc-product-tabs a{white-space:normal;text-align:center;overflow-wrap:break-word}
+ #app .terracle-booking-section .terracle-calendar-area{padding:8px}
+}

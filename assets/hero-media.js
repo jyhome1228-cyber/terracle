@@ -29,7 +29,7 @@
 
   function allowed() {
     return inView && !document.hidden && !reducedMotion.matches
-      && !navigator.connection?.saveData && !document.querySelector('dialog[open]');
+      && !navigator.connection?.saveData && !document.querySelector('dialog[open],#terracleIntro:not([hidden]):not(.is-done)');
   }
 
   // Vimeo's official player protocol. Accept only messages from this iframe.
@@ -91,6 +91,7 @@
     subtree: true, attributes: true, attributeFilter: ['open']
   });
   document.addEventListener('close', sync, true);
+  document.addEventListener('terracle:intro-complete', sync);
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', function () {
     if (ready) send('pause');
