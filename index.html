@@ -4379,13 +4379,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 #app .tc-meeting-unified-hero::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 8%,rgba(0,0,0,.28) 24%,rgba(0,0,0,.12) 45%,rgba(3,3,3,.28) 67%,rgba(3,3,3,.78) 90%,#030303 100%)!important}
 @media(prefers-reduced-motion:reduce){#app .tc-hero-meteors .tc-hero-twinkle{animation:none!important}}
 </style>
-<style id="terracle-maintenance-notice-20261212">
-#tc-maintenance-dialog{box-sizing:border-box;width:min(420px,calc(100% - 40px));max-height:calc(100% - 40px);margin:auto;padding:36px 30px 28px;border:1px solid #35474a;border-radius:4px;background:#090e10;color:#f5f7f7;font-family:inherit;text-align:center;box-shadow:0 20px 80px rgba(0,0,0,.45)}
-#tc-maintenance-dialog::backdrop{background:rgba(0,0,0,.72)}
-#tc-maintenance-dialog h2{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.4;margin:0 0 26px;word-break:keep-all}
-#tc-maintenance-dialog button{display:block;width:100%;min-height:46px;background:#9edbe5;color:#071315;border:0;font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
-#tc-maintenance-dialog button:focus-visible{outline:2px solid #fff;outline-offset:4px}
-</style>
+
 <style id="terracle-caption-hierarchy-20261212">
 /* Secondary captions only: preserve editorial copy, chart labels and PPT layout. */
 #app .tc-native-news figcaption,#app .tc-service-page .tc-service-events__gallery figcaption,#app .tc-black-page .tc-black-charts figcaption span{font-size:13px;line-height:1.65;color:#999;font-weight:400;overflow-wrap:break-word}
@@ -4433,10 +4427,12 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 <link rel="stylesheet" href="./assets/hero-media.css?v=1">
 <link rel="stylesheet" href="./assets/localized-typography.css?v=1">
 <link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
+<style id="terracle-entry-motion-20261214">.terracle-intro[hidden]{display:none!important}.terracle-intro{background:#030607;pointer-events:none;transition:opacity .28s ease,visibility .28s}.terracle-intro__symbol{width:clamp(76px,10vw,112px);animation:tc-entry-mark .48s cubic-bezier(.22,1,.36,1) both;filter:none}.terracle-intro__mark{background:#fff}@keyframes tc-entry-mark{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.terracle-intro{display:none!important}}</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
-<div id="terracleIntro" class="terracle-intro" aria-label="Terracle 시작 화면" role="status"><span class="terracle-intro__symbol terracle-intro__mark" role="img" aria-label="Terracle"></span></div>
+<div id="terracleIntro" class="terracle-intro" aria-hidden="true" hidden><span class="terracle-intro__symbol terracle-intro__mark"></span></div>
+<script id="terracle-intro-first-entry">(function(){const el=document.getElementById("terracleIntro");if(!el)return;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.visibilityState==="hidden"||sessionStorage.getItem("terracle-intro-v2")==="1")return;sessionStorage.setItem("terracle-intro-v2","1");}catch(e){return}el.hidden=false;const finish=()=>{el.classList.add("is-done");setTimeout(()=>el.remove(),300)};setTimeout(finish,600);document.addEventListener("visibilitychange",()=>{if(document.hidden)finish()},{once:true});})();</script>
 <header class="header">
   <div class="header__inner">
     <a class="brand" href="./" aria-label="Terracle 홈"><svg class="brand__full-logo" viewBox="0 0 762.69 186.6" role="img" aria-label="Terracle"><g fill="currentColor"><path d="M334.02 75.68c-23.11 0-38.68 15.54-38.68 37.42s15.57 37.42 38.68 37.42c18.32 0 34.5-9.7 36.73-25.55h-17.03c-1.91 6.35-10.02 11.82-19.18 11.82-12.57 0-20.82-7.19-22.09-20.28h60.11v-3.41c0-21.88-15.43-37.42-38.54-37.42m-20.82 29.06c2.57-10.25 10.29-15.8 21.34-15.8s18.77 5.56 21.34 15.8h-42.69Z"/><path d="M746.76 116.51h15.93v-3.41c0-21.88-15.43-37.42-38.54-37.42s-38.68 15.54-38.68 37.42 15.57 37.42 38.68 37.42c18.32 0 34.5-9.7 36.73-25.55h-17.03c-1.91 6.35-10.02 11.82-19.18 11.82-12.57 0-20.81-7.19-22.09-20.28h44.18ZM724.67 88.93c11.05 0 18.78 5.56 21.34 15.8h-42.69c2.57-10.25 10.29-15.8 21.34-15.8"/><rect x="657.07" y="49.94" width="17.28" height="97.49"/><polygon points="307 65.24 307 49.93 223.38 49.93 223.38 65.24 256.55 65.24 256.55 147.42 273.83 147.42 273.83 65.24 307 65.24"/><path d="M632.59 123.85c-3.82 6.74-11.1 11.36-19.47 11.36-12.33 0-22.33-9.9-22.33-22.11s10-22.11 22.33-22.11c8.2 0 15.57 4.44 19.45 10.97l13.73-6.57c-6.38-11.74-18.89-19.71-33.29-19.71-20.87 0-37.79 16.75-37.79 37.42s16.92 37.42 37.79 37.42c14.53 0 27.14-8.13 33.46-20.04l-13.87-6.64Z"/><path d="M546.94 89.52c-5.93-9.03-13.17-12.58-24.71-12.58-18.98 0-34.36 13.86-34.36 36.79s15.38 36.79 34.36 36.79c10.28 0 18.99-4.38 24.71-11.32v9.72h16.93V74.58h-16.93v14.94ZM525.35 137.22c-12.09 0-21.93-10.31-21.93-22.97s9.84-22.97 21.93-22.97 21.93 10.31 21.93 22.97-9.84 22.97-21.93 22.97"/><path d="M402.26 90.7h-.38c-.04-5.72-.31-13.66-.57-15.8h-15.92c.15 6.73.15 13.55.15 20.28v52.24h16.35V108.5c.29-19.86 23.42-16.08 27.43-15.48V74.8h-8.21c-9.46 0-16.28 5.97-18.84 15.89"/><path d="M458.35 90.7h-.38c-.04-5.72-.31-13.66-.57-15.8h-15.92c.15 6.73.15 13.55.15 20.28v52.24h16.35V108.5c.29-19.86 23.42-16.08 27.43-15.48V74.8h-8.21c-9.46 0-16.28 5.97-18.84 15.89"/><path d="M110.34 80.22c-9.05-10.07-6.29-24.94-10.83-59.29-4.54 34.34-1.78 49.21-10.83 59.29-8.84 9.84-30.32 8.65-61.27 12.81 30.95 4.16 52.43 2.98 61.27 12.81 9.05 10.07 6.29 24.94 10.83 59.29 4.53-34.35 1.78-49.21 10.83-59.29 8.84-9.84 30.32-8.65 61.27-12.81-30.95-4.16-52.43-2.98-61.27-12.81"/><path d="M184.59 93.28c0 2.65 2.15 4.81 4.81 4.81s4.81-2.15 4.81-4.81-2.15-4.81-4.81-4.81-4.81 2.15-4.81 4.81"/><path d="M102.34 178.02h-.2s-.22 0-.22 0c-46.9 0-85.06-38.37-85.06-85.53S55.02 6.96 101.92 6.96h.22s.2 0 .2 0c38.88 0 72.33 26.24 82.38 62.75 1.01-.2 2.04-.33 3.09-.4C176.88 29.04 139.24 0 95.52 0 42.85 0 0 41.86 0 93.3s42.85 93.3 95.52 93.3c43.74 0 81.39-29.06 92.31-69.35-1.21-.08-2.39-.24-3.54-.49-10.58 35.65-43.85 61.26-81.94 61.26"/></g></svg></a>
@@ -5438,13 +5434,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
   const header=document.querySelector('.header');
   function syncHeader(){if(header)header.classList.toggle('is-scrolled',window.scrollY>35)}
   syncHeader();window.addEventListener('scroll',syncHeader,{passive:true});
-  const intro=document.getElementById('terracleIntro');if(!intro)return;
-  let visited=false;
-  try{visited=sessionStorage.getItem('terracle-intro-seen')==='1';sessionStorage.setItem('terracle-intro-seen','1')}catch(e){}
-  function finish(){intro.classList.add('is-done');window.setTimeout(()=>intro.remove(),320)}
-  if(visited||new URLSearchParams(location.search).has('page')||location.hash||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches){intro.remove();return}
-  document.body.style.overflow='hidden';
-  window.setTimeout(()=>{document.body.style.overflow='';finish()},720);
+
 })();</script>
 <script>
 (function(){
@@ -5528,21 +5518,8 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 
 <script id="terracle-hero-meteors-init" src="./assets/ambient-motion.js?v=1"></script>
 <script id="terracle-contact-align-p25">(function(){const root=document.querySelector('.tc-contact-page');if(!root)return;const left=root.querySelector('.tc-contact-form-col'),field=root.querySelector('#tc-contact-name');if(!left||!field)return;function align(){root.style.setProperty('--tc-contact-align',Math.max(0,field.getBoundingClientRect().top-left.getBoundingClientRect().top)+'px')}align();window.addEventListener('resize',align);if('ResizeObserver'in window)new ResizeObserver(align).observe(left);document.fonts?.ready.then(align)})();</script>
-<dialog id="tc-maintenance-dialog" aria-labelledby="tc-maintenance-title" data-no-translate><h2 id="tc-maintenance-title">사이트 수정 중입니다.</h2><form method="dialog"><button type="submit" autofocus>확인</button></form></dialog>
-<script id="tc-maintenance-init">
-(function(){
- const ENABLED=true;if(!ENABLED)return;
- const dialog=document.getElementById('tc-maintenance-dialog');if(!dialog||typeof dialog.showModal!=='function')return;
- const key='terracle-maintenance-notice-20261212';
- try{if(sessionStorage.getItem(key)==='1')return}catch(e){}
- const lang=(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();
- const copy=lang.startsWith('en')?['Website updates in progress.','OK']:lang.startsWith('zh')?['网站正在更新中。','确定']:['사이트 수정 중입니다.','확인'];
- dialog.querySelector('h2').textContent=copy[0];dialog.querySelector('button').textContent=copy[1];
- dialog.addEventListener('close',()=>{try{sessionStorage.setItem(key,'1')}catch(e){}});
- dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()});
- dialog.showModal();
-})();
-</script>
+
+
 <script id="terracle-text-reveal" src="./assets/text-reveal.js?v=3"></script>
 <script id="terracle-service-process-motion" src="./assets/service-process-motion.js?v=2"></script>
 <script id="terracle-molecule-motion" src="./assets/molecule-motion.js?v=2"></script>
