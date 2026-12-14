@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /inquiries/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+      match /audit/{entry} { allow read: if isAdmin(); allow write: if false; }
+    }
+    match /visitLogs/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /dailyStats/{date} { allow read: if isAdmin(); allow write: if false; }
+    match /reports/{date} { allow read: if isAdmin(); allow write: if false; }
+    // Internal rate limit, daily session markers, email delivery queue:
+    // accessible only through trusted Admin SDK code or the Firebase console.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,6 +1,54 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Terracle Admin</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080b0c;color:#f2f5f5;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}header{height:76px;border-bottom:1px solid #293335;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px)}header a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600}header img{width:36px;height:36px}small{color:#8fd0d4;letter-spacing:.1em;font-size:11px}main{min-height:calc(100dvh - 76px);display:grid;place-items:center;padding:32px 20px}.panel{width:min(100%,420px)}h1{font-size:30px;font-weight:600;margin:16px 0 10px}p{font-size:14px;line-height:1.7;color:#aebbbc;margin:0 0 28px}form{display:grid;gap:12px}label{font-size:13px;color:#dce4e4}input{width:100%;height:48px;background:#101718;border:1px solid #39484a;color:#f4f7f7;border-radius:0;padding:0 13px;font:inherit;margin-bottom:10px}input:focus{outline:1px solid #8fd0d4;outline-offset:1px}button{min-height:48px;background:#8fd0d4;color:#081213;border:0;border-radius:0;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.status{font-size:13px;line-height:1.7;color:#b7c6c6;margin-top:20px}.status.error{color:#ffb6ae}.back{display:inline-block;color:#b7c6c6;text-decoration:none;font-size:13px;margin-top:32px}footer{margin-top:30px;border-top:1px solid #293335;padding-top:18px;color:#829395;font-size:12px;line-height:1.6}[hidden]{display:none!important}
-</style></head><body><header><a href="../"><img src="../symbol.svg" alt="">Terracle</a><small>ADMINISTRATION</small></header><main><section class="panel" aria-labelledby="admin-title"><small>ADMIN ACCESS</small><h1 id="admin-title">관리자 로그인</h1><p>테라클 홈페이지 관리 전용 페이지입니다.</p><form id="login"><label for="admin-email">관리자 이메일 (아이디)</label><input id="admin-email" type="email" autocomplete="username" required placeholder="admin@example.com"><label for="admin-password">비밀번호</label><input id="admin-password" type="password" autocomplete="current-password" required><button type="submit">로그인</button></form><div id="status" role="status" aria-live="polite" class="status" hidden></div><a class="back" href="../">홈페이지 돌아가기</a></section></main><script>
-document.getElementById('login').addEventListener('submit',function(e){e.preventDefault();document.getElementById('admin-password').value='';document.getElementById('status').hidden=false;document.getElementById('status').textContent='관리자 로그인 기능은 현재 준비 중입니다.';});
-</script></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Terracle | 관리자</title>
+<link rel="icon" href="../symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./admin.css?v=1">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../" aria-label="Terracle 홈페이지"><img src="../symbol.svg" alt="">Terracle <span>Admin</span></a><div id="account" hidden><span id="accountEmail"></span><button id="soundToggle" class="secondary" aria-pressed="false">알림음 끔</button><button id="logout" class="secondary">로그아웃</button></div></header>
+<main>
+<section id="loginPanel" class="login-panel">
+  <p class="eyebrow">ADMINISTRATION</p><h1>관리자 로그인</h1><p>테라클 홈페이지 운영 및 문의 관리 전용입니다.</p>
+  <form id="loginForm">
+    <label>관리자 이메일<input name="email" type="email" autocomplete="username" required></label>
+    <label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" id="loginButton" disabled>로그인</button>
+  </form>
+  <p id="loginMessage" role="status">인증 서비스 연결 중…</p>
+  <a class="back" href="../">홈페이지 돌아가기</a>
+</section>
+<section id="dashboard" class="dashboard" hidden>
+  <aside><nav aria-label="관리 메뉴">
+    <button class="nav-btn active" data-tab="overview">대시보드</button>
+    <button class="nav-btn" data-tab="inquiries">문의 관리</button>
+    <button class="nav-btn" data-tab="visits">방문자 분석</button>
+    <button class="nav-btn" data-tab="reports">일간 보고서</button>
+  </nav><div class="aside-note">Terracle 홈페이지 운영<br>집계 기준: 한국시간(KST)</div></aside>
+  <div class="workspace">
+    <div class="page-head"><div><p class="eyebrow">WEBSITE OPERATIONS</p><h1 id="pageTitle">대시보드</h1></div><div class="controls"><label>기준일<input type="date" id="date"></label><button id="today" class="secondary">오늘</button><button id="refresh" class="secondary">새로고침</button></div></div>
+    <div id="adminMessage" class="notice" role="status" hidden></div><div id="featureNotice" class="notice"></div>
+    <section id="overview" class="tab-panel">
+      <div class="cards"><article><p>방문 세션</p><strong id="statSessions">—</strong><small>동의한 방문의 일별 세션</small></article><article><p>페이지 조회</p><strong id="statViews">—</strong><small>동의한 페이지 조회</small></article><article><p>신규 문의</p><strong id="statInquiries">—</strong><small>선택일 접수 기준</small></article><article><p>미처리 문의</p><strong id="statPending">—</strong><small>전체 기간 기준</small></article></div>
+      <div class="panel"><div class="panel-head"><h2>최근 7일 방문 추이</h2><span>선택일 포함 · KST</span></div><div id="chart" class="chart">연결 확인 중…</div></div>
+      <div class="panel"><div class="panel-head"><h2>최근 문의</h2><button class="link" data-tab="inquiries">전체 보기</button></div><div id="recent"></div></div>
+    </section>
+    <section id="inquiries" class="tab-panel" hidden>
+      <div class="panel"><div class="panel-head"><h2>문의 목록</h2><div class="controls"><select id="inquiryScope" aria-label="조회 범위"><option value="day">선택일</option><option value="pending">전체 기간 미처리</option></select><select id="statusFilter" aria-label="상태 필터"><option value="all">전체 상태</option><option value="new">신규</option><option value="read">확인</option><option value="in_progress">처리 중</option><option value="done">완료</option></select><input id="search" type="search" placeholder="이름, 이메일, 내용 검색" aria-label="문의 검색"><button id="inquiryCsv" class="secondary">표시 목록 CSV</button></div></div>
+      <div id="inquiryList"></div><p class="muted" id="inquiryLimit"></p></div>
+    </section>
+    <section id="visits" class="tab-panel" hidden>
+      <div class="panel"><div class="panel-head"><h2>방문 통계</h2><select id="period" aria-label="통계 기간"><option value="1">일간</option><option value="7">최근 7일</option><option value="30">최근 30일</option></select></div><p class="muted">세션 수는 동의한 일별 브라우저 세션의 합계이며, 실제 순방문자 수와 다를 수 있습니다.</p><div class="cards mini"><article><p>세션 합계</p><strong id="periodSessions">—</strong></article><article><p>페이지 조회</p><strong id="periodViews">—</strong></article><article><p>미팅 링크 클릭</p><strong id="periodMeeting">—</strong></article></div><div class="breakdowns" id="breakdowns"></div></div>
+      <div class="panel"><div class="panel-head"><h2>선택일 방문 로그</h2><button id="visitCsv" class="secondary">표시 목록 CSV</button></div><div id="visitList"></div><button class="secondary" id="moreVisits" hidden>더 보기</button><p class="muted">개인 식별 목적의 IP 원문·전체 URL·전체 사용자 에이전트는 수집하지 않습니다.</p></div>
+    </section>
+    <section id="reports" class="tab-panel" hidden><div class="panel"><div class="panel-head"><h2>일간 운영 보고서</h2><button id="reportCsv" class="secondary">보고서 CSV</button></div><p class="muted">매일 오전 9시 전날 통계를 집계하도록 서버 코드가 구성되어 있습니다. 이메일 발송은 별도 설정 완료 후 활성화됩니다.</p><div id="report"></div></div></section>
+  </div>
+</section>
+</main>
+<dialog id="inquiryDialog"><form id="detailForm"><div class="panel-head"><h2>문의 상세</h2><button type="button" id="closeDetail" class="secondary">닫기</button></div><div id="detailContent"></div><label>처리 상태<select id="detailStatus"><option value="new">신규</option><option value="read">확인</option><option value="in_progress">처리 중</option><option value="done">완료</option></select></label><label>내부 메모<textarea id="detailNote" rows="4" maxlength="3000"></textarea></label><button id="saveDetail" type="submit">변경 저장</button><p id="detailMessage" role="status"></p><h3>처리 이력</h3><div id="audit"></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">import('./admin.js?v=1').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
+<noscript>관리자 페이지를 이용하려면 JavaScript를 활성화해 주세요.</noscript>
+</body></html>
