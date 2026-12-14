@@ -165,6 +165,7 @@
     });
     element.replaceChildren(fragment);
     element.classList.add('tc-locale-copy');
+    element.classList.remove('tc-locale-natural');
   }
 
   function translateBlocks(root) {
@@ -172,11 +173,23 @@
       if (!element.isConnected || isProtected(element) || !isPlainBlock(element)) return;
       const source = blockSource(element);
       const previous = translatedBlocks.get(element);
-      if (previous && source === previous.output) return;
+      if (previous && source === previous.output) {
+        // Optional typography may arrive after the translation is visible.
+        // Reuse the original dictionary key, not the already translated copy.
+        if (!previous.editorial) {
+          const original = dictionary.get(previous.source);
+          const lateParts = typeof original === 'string' ? editorialParts(previous.source, original) : null;
+          if (lateParts) {
+            renderEditorialCopy(element, lateParts);
+            previous.editorial = true;
+          }
+        }
+        return;
+      }
       const translated = dictionary.get(source);
       if (typeof translated !== 'string' || source === translated) return;
-      translatedBlocks.set(element, { source: source, output: normalize(translated) });
       const parts = editorialParts(source, translated);
+      translatedBlocks.set(element, { source: source, output: normalize(translated), editorial: Boolean(parts) });
       if (parts) {
         renderEditorialCopy(element, parts);
       } else {
@@ -290,20 +303,14 @@
   }
 
   observe();
-  const localeRequest = fetch('./i18n/' + language + '.json', { cache: 'no-store' })
+  // Translation readiness must never wait for the optional editorial file.
+  fetch('./i18n/' + language + '.json', { cache: 'no-store' })
     .then(function (response) {
       if (!response.ok) throw new Error('Locale file unavailable: ' + response.status);
       return response.json();
-    });
-  const breaksRequest = fetch('./i18n/linebreaks-' + language + '.json', { cache: 'no-store' })
-    .then(function (response) { return response.ok ? response.json() : {}; })
-    .catch(function () { return {}; });
-  Promise.all([localeRequest, breaksRequest])
+    })
     .then(function (data) {
-      editorialBreaks = new Map(Object.entries(data[1]).map(function (entry) {
-        return [normalize(entry[0]), entry[1]];
-      }));
-      dictionary = new Map(Object.entries(data[0]).filter(function (entry) {
+      dictionary = new Map(Object.entries(data).filter(function (entry) {
         return typeof entry[1] === 'string';
       }).map(function (entry) {
         return [normalize(entry[0]), entry[1]];
@@ -316,5 +323,15 @@
       localeState = 'failed';
       apply();
     });
+  fetch('./i18n/linebreaks-' + language + '.json', { cache: 'no-store' })
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (data) {
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+      editorialBreaks = new Map(Object.entries(data).map(function (entry) {
+        return [normalize(entry[0]), entry[1]];
+      }));
+      if (localeState === 'ready') apply();
+    })
+    .catch(function () { /* Plain translated sentences remain usable. */ });
   apply();
 })();
