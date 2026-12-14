@@ -91,6 +91,24 @@
 <link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
 <style id="terracle-entry-motion-20261214">.terracle-intro[hidden]{display:none!important}.terracle-intro{background:#030607;pointer-events:none;transition:opacity .28s ease,visibility .28s}.terracle-intro__symbol{width:clamp(76px,10vw,112px);animation:tc-entry-mark .48s cubic-bezier(.22,1,.36,1) both;filter:none}.terracle-intro__mark{background:#fff}@keyframes tc-entry-mark{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.terracle-intro{display:none!important}}</style>
 <link rel="stylesheet" href="./site-release.css?v=20261214-release1">
+<style id="terracle-header-type-20261215">
+/* Increase the top-level navigation and language selector by exactly one point. */
+.header .lang-trigger,.header .lang-menu a{font-size:calc(14px + 1pt)}
+@media(min-width:1101px){
+ .header #main-nav>a,.header #main-nav>div>a{font-size:calc(clamp(14px,.96vw,16px) + 1pt)}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .header #main-nav>a,.header #main-nav>div>a{font-size:calc(12px + 1pt)}
+}
+@media(min-width:801px) and (max-width:1200px){
+ html[lang="en"] .header #main-nav>a,html[lang="en"] .header #main-nav>div>a{font-size:calc(clamp(12px,1.2vw,14px) + 1pt)}
+ html[lang="zh-CN"] .header #main-nav>a,html[lang="zh-CN"] .header #main-nav>div>a{font-size:calc(clamp(13px,1.3vw,15px) + 1pt)}
+}
+@media(max-width:800px){
+ .header #main-nav>a,.header #main-nav>div>a{font-size:calc(18px + 1pt)}
+ .header .lang-trigger{font-size:calc(13px + 1pt)}
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
