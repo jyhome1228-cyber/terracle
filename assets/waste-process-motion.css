@@ -1,0 +1,64 @@
+/* The supplied artwork stays intact; SVG windows isolate each material. */
+#app #recyclable .tu-waste-visual {
+  min-width: 0;
+}
+
+#app #recyclable .tc-waste-stage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1264 / 1416;
+  margin-inline: auto;
+  overflow: hidden;
+  /* The source's black surround blends into the existing section surface. */
+  mix-blend-mode: screen;
+}
+
+#app #recyclable .tc-waste-stage > .tc-waste-poster {
+  position: absolute;
+  display: block;
+  left: -30.3797468354%;
+  top: -19.7740112994%;
+  width: 162.0253164557% !important;
+  height: 130.790960452% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0;
+  object-fit: fill;
+  opacity: 1;
+  pointer-events: none;
+}
+
+#app #recyclable .tc-waste-layers {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#app #recyclable .tc-waste-piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+}
+
+#app #recyclable [data-waste-enhanced="true"] .tc-waste-poster {
+  opacity: 0;
+}
+
+#app #recyclable [data-waste-enhanced="true"] .tc-waste-layers {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app #recyclable [data-waste-process] .tc-waste-poster {
+    opacity: 1;
+  }
+  #app #recyclable [data-waste-process] .tc-waste-layers {
+    opacity: 0;
+  }
+}
