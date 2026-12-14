@@ -2396,8 +2396,10 @@
     var root = document.querySelector("#terracleRecruitFinal");
     if (!root) return;
 
-    var reduceMotion = window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var motionPreference = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+    var reduceMotion = motionPreference && motionPreference.matches;
 
     var revealItems = root.querySelectorAll(".trf-reveal");
     var jobList = root.querySelector("#terracleRecruitJobList");
@@ -2659,7 +2661,7 @@
       var caret = document.createElement("span");
       caret.className = "trf-type-caret";
 
-      if (reduceMotion) {
+      if (reduceMotion || (motionPreference && motionPreference.matches)) {
         textSpans.forEach(function (span) {
           span.textContent = span.getAttribute("data-text") || "";
         });
@@ -2671,6 +2673,31 @@
       var charIndex = 0;
       var speed = 42;
       var delayBetweenLines = 220;
+      var typingTimer;
+
+      function completeTyping() {
+        clearTimeout(typingTimer);
+        textSpans.forEach(function (span) {
+          span.textContent = span.getAttribute("data-text") || "";
+        });
+        caret.remove();
+        box.classList.add("is-done");
+        if (motionPreference && motionPreference.removeEventListener) {
+          motionPreference.removeEventListener("change", onMotionChange);
+        } else if (motionPreference && motionPreference.removeListener) {
+          motionPreference.removeListener(onMotionChange);
+        }
+      }
+
+      function onMotionChange(event) {
+        if (event.matches) completeTyping();
+      }
+
+      if (motionPreference && motionPreference.addEventListener) {
+        motionPreference.addEventListener("change", onMotionChange);
+      } else if (motionPreference && motionPreference.addListener) {
+        motionPreference.addListener(onMotionChange);
+      }
 
       function moveCaretTo(span) {
         if (!span) return;
@@ -2679,9 +2706,7 @@
 
       function typeNext() {
         if (lineIndex >= textSpans.length) {
-          setTimeout(function () {
-            box.classList.add("is-done");
-          }, 900);
+          typingTimer = setTimeout(completeTyping, 900);
           return;
         }
 
@@ -2693,15 +2718,15 @@
         if (charIndex <= text.length) {
           span.textContent = text.slice(0, charIndex);
           charIndex += 1;
-          setTimeout(typeNext, speed);
+          typingTimer = setTimeout(typeNext, speed);
         } else {
           lineIndex += 1;
           charIndex = 0;
-          setTimeout(typeNext, delayBetweenLines);
+          typingTimer = setTimeout(typeNext, delayBetweenLines);
         }
       }
 
-      setTimeout(typeNext, 380);
+      typingTimer = setTimeout(typeNext, 380);
     }
 
     function initTrailSections() {
@@ -2805,7 +2830,7 @@
       return;
     }
 
-    var observer = new IntersectionObserver(function (entries) {
+    function revealEntries(entries, activeObserver) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-in");
@@ -2814,17 +2839,27 @@
             runTypewriter();
           }
 
-          observer.unobserve(entry.target);
+          activeObserver.unobserve(entry.target);
         }
       });
-    }, {
+    }
+
+    var observer = new IntersectionObserver(revealEntries, {
       threshold: 0.12,
       rootMargin: "0px 0px -10% 0px"
     });
 
+    // The empty typing box sits near the bottom of a small phone's first view.
+    // Start when it enters the viewport instead of waiting for the body-copy inset.
+    var heroObserver = new IntersectionObserver(revealEntries, {
+      threshold: 0.01,
+      rootMargin: "0px"
+    });
+
     revealItems.forEach(function (el, index) {
       el.style.transitionDelay = Math.min(index * 0.025, 0.18) + "s";
-      observer.observe(el);
+      if (el.querySelector(".trf-typewriter")) heroObserver.observe(el);
+      else observer.observe(el);
     });
 
     initTrailSections();

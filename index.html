@@ -3781,8 +3781,8 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(prefers-reduced-motion:reduce){#app .tc-product-detail .tc-product-hero::before,#app .tc-product-detail .tc-product-hero::after,#app .tc-service-page .tc-service-cta::before,#app .tc-service-page .tc-service-cta::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
 <style id="terracle-service-video-autoplay">
-#app .tc-service-page .tc-service-test-video{border:0;background:#050505}
-#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:32px;text-decoration:none}
+#app .tc-service-page .tc-service-test-video{border:0;background:#050505;min-height:200px}
+#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:44px;text-decoration:none}
 #app .tc-service-page .tc-service-video-fallback:hover,#app .tc-service-page .tc-service-video-fallback:focus-visible{opacity:1;text-decoration:underline}
 </style>
 <style id="terracle-about-editorial-20261207">
@@ -5066,7 +5066,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
         const iframe=document.createElement('iframe');
         const videoBase='https://www.youtube-nocookie.com/embed/arCUoYVPSUM';
         const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'0',disablekb:'1',fs:'0',loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
+        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'1',disablekb:'0',fs:'1',enablejsapi:'1',origin:location.origin,loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
         iframe.src=videoBase+'?'+videoParams.toString();
         iframe.title='Terracle Recycling Test 영상';
         iframe.setAttribute('loading','lazy');
@@ -5547,5 +5547,6 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 <script id="terracle-molecule-motion" src="./assets/molecule-motion.js?v=2"></script>
 <script id="terracle-circular-flow-motion" src="./assets/circular-flow-motion.js?v=2"></script>
 <script id="terracle-hero-media" src="./assets/hero-media.js?v=1"></script>
+<script id="terracle-service-video" src="./assets/service-video.js?v=1"></script>
 </body>
 </html>
