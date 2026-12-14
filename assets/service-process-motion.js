@@ -1,19 +1,21 @@
 (function () {
   'use strict';
 
-  const panels = Array.from(document.querySelectorAll('.tc-service-test-process-bottom .tc-service-process'));
-  if (!panels.length || !('IntersectionObserver' in window)) return;
+  const app = document.getElementById('app');
+  if (!app || window.__tcServiceProcessMotion || !('IntersectionObserver' in window)) return;
+  window.__tcServiceProcessMotion = true;
+  const selector = '.tc-service-test-process-bottom .tc-service-process';
+  const panels = new Set();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches) return;
   const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
   const inView = new Set();
   const timers = new Map();
-  let disabled = false;
+  let scheduled = 0;
 
   function blocked() {
     const state = document.documentElement.getAttribute('data-tc-i18n-state');
     const translating = ['en', 'zh'].includes(locale) && !['ready', 'failed'].includes(state);
-    return disabled || reducedMotion.matches || translating
+    return reducedMotion.matches || translating
       || document.visibilityState === 'hidden'
       || Boolean(document.querySelector('dialog[open]'));
   }
@@ -23,47 +25,76 @@
     timers.delete(panel);
     panel.classList.remove('tc-process-playing');
     panel.setAttribute('data-tc-process-motion', 'done');
+    observer.unobserve(panel);
+    inView.delete(panel);
   }
 
   function play(panel) {
     if (blocked() || !panel.isConnected || panel.hasAttribute('data-tc-process-motion')) return;
     panel.setAttribute('data-tc-process-motion', 'playing');
     panel.classList.add('tc-process-playing');
-    observer.unobserve(panel);
-    inView.delete(panel);
     timers.set(panel, window.setTimeout(function () { finish(panel); }, 1600));
   }
 
-  function resume() { inView.forEach(play); }
+  function settleActive() {
+    timers.forEach(function (_, panel) { finish(panel); });
+  }
+
+  function resume() {
+    if (blocked()) settleActive();
+    else inView.forEach(play);
+  }
 
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .2) {
         inView.add(entry.target);
         play(entry.target);
       } else {
         inView.delete(entry.target);
+        if (!entry.isIntersecting && timers.has(entry.target)) finish(entry.target);
       }
     });
-  }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: [0, .2], rootMargin: '0px 0px -8% 0px' });
 
-  panels.forEach(function (panel) { observer.observe(panel); });
-  const localeObserver = new MutationObserver(resume);
-  localeObserver.observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-tc-i18n-state']
-  });
-  document.addEventListener('terracle:localized', resume);
-  document.addEventListener('close', resume, true);
-  document.addEventListener('visibilitychange', resume);
-
-  function stop(event) {
-    if (!event.matches) return;
-    disabled = true;
-    observer.disconnect();
-    localeObserver.disconnect();
-    panels.forEach(finish);
-    inView.clear();
+  function scan() {
+    panels.forEach(function (panel) {
+      if (!panel.isConnected) { finish(panel); panels.delete(panel); }
+    });
+    app.querySelectorAll(selector).forEach(function (panel) {
+      if (panels.has(panel)) return;
+      panels.add(panel);
+      // Localization can replace a panel while retaining its temporary classes.
+      if (panel.hasAttribute('data-tc-process-motion')) finish(panel);
+      else observer.observe(panel);
+    });
+    resume();
   }
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', stop);
-  else if (reducedMotion.addListener) reducedMotion.addListener(stop);
+
+  function scheduleScan() {
+    if (scheduled) return;
+    scheduled = window.requestAnimationFrame(function () { scheduled = 0; scan(); });
+  }
+  const changes = new MutationObserver(scheduleScan);
+  changes.observe(document.documentElement, {
+    childList: true, subtree: true,
+    attributes: true, attributeFilter: ['open', 'data-tc-i18n-state']
+  });
+  document.addEventListener('terracle:localized', scheduleScan);
+  document.addEventListener('close', scheduleScan, true);
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pagehide', function () {
+    window.cancelAnimationFrame(scheduled);
+    scheduled = 0;
+    settleActive();
+  });
+  window.addEventListener('pageshow', scheduleScan);
+
+  function preferenceChanged() {
+    if (reducedMotion.matches) settleActive();
+    scheduleScan();
+  }
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', preferenceChanged);
+  else if (reducedMotion.addListener) reducedMotion.addListener(preferenceChanged);
+  scan();
 })();

@@ -1,0 +1,31 @@
+/* The supplied factory-video poster remains visible until playback is confirmed. */
+#app .terracle-hero-video-bg .tc-hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+#app .terracle-hero-video-bg iframe {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+#app .terracle-hero-video-section.has-playing-video iframe {
+  opacity: 1;
+}
+/* Pause decorative motion without hiding the original artwork or copy. */
+#app .tc-ambient-paused::before,
+#app .tc-ambient-paused::after,
+#app .tc-ambient-paused .terracle-symbol,
+#app .tc-ambient-paused .terracle-title .accent,
+#app .tc-ambient-paused .tc-hero-meteors :is(i, .tc-hero-twinkle) {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .terracle-hero-video-bg iframe {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+}

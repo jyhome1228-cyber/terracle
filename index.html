@@ -3781,8 +3781,8 @@ html[lang="zh-CN"] #tc-compact-footer :is(.tc-cf__map-list a,.tc-cf__location,.t
 @media(prefers-reduced-motion:reduce){#app .tc-product-detail .tc-product-hero::before,#app .tc-product-detail .tc-product-hero::after,#app .tc-service-page .tc-service-cta::before,#app .tc-service-page .tc-service-cta::after{animation:none!important;transform:none!important;transition:none!important;will-change:auto}}
 </style>
 <style id="terracle-service-video-autoplay">
-#app .tc-service-page .tc-service-test-video{border:0;background:#050505}
-#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:32px;text-decoration:none}
+#app .tc-service-page .tc-service-test-video{border:0;background:#050505;min-height:200px}
+#app .tc-service-page .tc-service-video-fallback{font-size:12px;opacity:.7;margin-top:4px;min-height:44px;text-decoration:none}
 #app .tc-service-page .tc-service-video-fallback:hover,#app .tc-service-page .tc-service-video-fallback:focus-visible{opacity:1;text-decoration:underline}
 </style>
 <style id="terracle-about-editorial-20261207">
@@ -4430,6 +4430,9 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 <link rel="stylesheet" href="./assets/molecule-motion.css?v=1">
 <link rel="stylesheet" href="./assets/circular-flow-motion.css?v=1">
 <link rel="stylesheet" href="./assets/text-reveal.css?v=2">
+<link rel="stylesheet" href="./assets/hero-media.css?v=1">
+<link rel="stylesheet" href="./assets/localized-typography.css?v=1">
+<link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -4461,13 +4464,13 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 </header>
 <main id="app" tabindex="-1">
   <section class="terracle-hero-video-section" aria-label="Terracle factory hero video">
- <div class="terracle-hero-video-bg"><iframe id="terracleHeroVideo" src="https://player.vimeo.com/video/1204027920?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&autopause=0&dnt=1" title="Terracle Hero Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="terracle-hero-video-shield" aria-hidden="true"></div></div>
+ <div class="terracle-hero-video-bg"><iframe id="terracleHeroVideo" data-src="https://player.vimeo.com/video/1204027920?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&autopause=0&dnt=1" title="Terracle Hero Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="terracle-hero-video-shield" aria-hidden="true"></div></div>
 </section>
 <section class="terracle-hero-v3" id="terracleHeroV3"><div class="terracle-inner">
 <div class="terracle-visual"><div class="terracle-symbol-wrap"><img class="terracle-symbol" src="https://cdn.imweb.me/upload/S2023030963558ef55ba8e/02e718d5c1a07.png" alt="Terracle Symbol"></div></div>
 <div class="terracle-copy"><h1 class="terracle-title"><span class="line">Magic is just <span class="accent">technology</span></span><span class="line">We haven’t understood <span class="accent">yet.</span></span></h1><p class="terracle-sub">The magic begins now.</p></div>
 </div></section>
-  <div class="tu-main" id="terracleUnifiedMain"><section class="tu-section tu-waste tu-reveal" id="recyclable"><div class="tu-inner tu-split"><div class="tu-copy"><p class="tu-kicker">RECYCLABLE WASTE</p><h2 class="tu-title">테라클에서는<br>재활용이 가능한 폐기물</h2><p class="tu-body">테라클은 기존 물리적 재활용이 어려운 복합, 유색, 오염도가 높은 폐플라스틱과 <br>PET 기반의 의류와 섬유, 복합소재 등 PET 기반의 폐기물을 <br>전처리 없이 분쇄만 한 상태로 해중합 공정을 진행합니다.</p><div class="tu-tags"><span>복합 PET</span><span>의류·섬유</span><span>필름</span><span>오염 플라스틱</span></div><a class="tu-btn" href="?page=contact">Contact Us</a><div class="tu-shred-copy"><strong>NO SORTING.</strong><strong>NO WASHING.</strong><strong>NO DRYING.</strong><em>JUST SHRED.</em></div></div><div class="tu-waste-visual"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261113-072445-10-11a0002a.webp" alt="복합 플라스틱, 섬유, 필름 및 폐기물"></div></div></section><section id="teracleDepolySection" class="tu-section tu-depoly tu-reveal"><div class="td-wrap"><div class="td-copy"><div><p class="td-kicker">해중합이란?</p><h2 class="td-title">빵을 깨끗한 밀가루와 물로 되돌리는 것처럼, <br>원재료로 되돌리는 기술</h2></div><p class="td-body">플라스틱은 종류별로 원료와 제조 방법이 모두 다릅니다. <br>따라서 재활용 방법도 종류에 따라 모두 다른 방법이 필요하며, <br>테라클은 PET 기반의 폐기물을 취급합니다.</p></div><div class="td-detail-panel" role="status" aria-live="polite" aria-atomic="true"><div class="td-detail-head"><span id="tdDetailStep">01</span><small>MOLECULE INFORMATION</small></div><h3 id="tdDetailTitle">Polymer (PET)</h3><p id="tdDetailDesc">사용이 끝난 PET 플라스틱이 고분자 구조로 존재하는 단계입니다. 해중합 반응 전의 출발 구조로, 긴 사슬 형태의 분자 결합을 가지고 있습니다.</p></div><div class="td-flow-layout"><div class="td-stage"><button class="td-card td-card-large td-item is-active" data-step="01" data-title="Polymer (PET)" data-desc="사용이 끝난 PET 플라스틱이 고분자 구조로 존재하는 단계입니다. 해중합 반응 전의 출발 구조로, 긴 사슬 형태의 분자 결합을 가지고 있습니다." type="button" aria-pressed="true"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="447.47937" height="166.48074" viewBox="-12.00000 216.75963 447.47937 166.48074" fill="none" role="img" aria-labelledby="tc-depoly-d-polymer-title" data-molecule="polymer" style="--tc-molecule-delay: 0ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
+  <div class="tu-main" id="terracleUnifiedMain"><section class="tu-section tu-waste" id="recyclable"><div class="tu-inner tu-split"><div class="tu-copy"><p class="tu-kicker">RECYCLABLE WASTE</p><h2 class="tu-title">테라클에서는<br>재활용이 가능한 폐기물</h2><p class="tu-body">테라클은 기존 물리적 재활용이 어려운 복합, 유색, 오염도가 높은 폐플라스틱과 <br>PET 기반의 의류와 섬유, 복합소재 등 PET 기반의 폐기물을 <br>전처리 없이 분쇄만 한 상태로 해중합 공정을 진행합니다.</p><div class="tu-tags"><span>복합 PET</span><span>의류·섬유</span><span>필름</span><span>오염 플라스틱</span></div><a class="tu-btn" href="?page=contact">Contact Us</a><div class="tu-shred-copy"><strong>NO SORTING.</strong><strong>NO WASHING.</strong><strong>NO DRYING.</strong><em>JUST SHRED.</em></div></div><div class="tu-waste-visual" data-waste-process><div class="tc-waste-stage"><img class="tc-waste-poster" src="./assets/waste-process-source.webp" width="2048" height="1852" loading="lazy" decoding="async" alt="복합 플라스틱, 섬유, 필름 및 폐기물"><svg class="tc-waste-layers" xmlns="http://www.w3.org/2000/svg" viewBox="384 280 1264 1416" aria-hidden="true" focusable="false"><defs><image id="tc-waste-source" data-waste-src="./assets/waste-process-source.webp" width="2048" height="1852"/><clipPath id="tc-waste-clip-material-0" clipPathUnits="userSpaceOnUse"><rect x="400" y="280" width="314" height="284"/></clipPath><clipPath id="tc-waste-clip-material-1" clipPathUnits="userSpaceOnUse"><rect x="714" y="280" width="310" height="284"/></clipPath><clipPath id="tc-waste-clip-material-2" clipPathUnits="userSpaceOnUse"><rect x="1024" y="280" width="326" height="284"/></clipPath><clipPath id="tc-waste-clip-material-3" clipPathUnits="userSpaceOnUse"><rect x="1350" y="280" width="298" height="284"/></clipPath><clipPath id="tc-waste-clip-material-4" clipPathUnits="userSpaceOnUse"><rect x="400" y="582" width="310" height="272"/></clipPath><clipPath id="tc-waste-clip-material-5" clipPathUnits="userSpaceOnUse"><rect x="710" y="582" width="314" height="272"/></clipPath><clipPath id="tc-waste-clip-material-6" clipPathUnits="userSpaceOnUse"><rect x="1024" y="582" width="326" height="272"/></clipPath><clipPath id="tc-waste-clip-material-7" clipPathUnits="userSpaceOnUse"><rect x="1350" y="582" width="298" height="272"/></clipPath><clipPath id="tc-waste-clip-material-8" clipPathUnits="userSpaceOnUse"><rect x="560" y="866" width="300" height="328"/></clipPath><clipPath id="tc-waste-clip-material-9" clipPathUnits="userSpaceOnUse"><rect x="860" y="866" width="332" height="328"/></clipPath><clipPath id="tc-waste-clip-material-10" clipPathUnits="userSpaceOnUse"><rect x="1192" y="866" width="318" height="328"/></clipPath><clipPath id="tc-waste-clip-flow-0" clipPathUnits="userSpaceOnUse"><rect x="780" y="1240" width="480" height="130"/></clipPath><clipPath id="tc-waste-clip-output-0" clipPathUnits="userSpaceOnUse"><rect x="384" y="1380" width="416" height="316"/></clipPath><clipPath id="tc-waste-clip-output-1" clipPathUnits="userSpaceOnUse"><rect x="800" y="1380" width="413" height="316"/></clipPath><clipPath id="tc-waste-clip-output-2" clipPathUnits="userSpaceOnUse"><rect x="1213" y="1380" width="435" height="316"/></clipPath></defs><g class="tc-waste-piece" data-stage="material" data-order="0"><g clip-path="url(#tc-waste-clip-material-0)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="1"><g clip-path="url(#tc-waste-clip-material-1)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="2"><g clip-path="url(#tc-waste-clip-material-2)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="3"><g clip-path="url(#tc-waste-clip-material-3)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="4"><g clip-path="url(#tc-waste-clip-material-4)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="5"><g clip-path="url(#tc-waste-clip-material-5)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="6"><g clip-path="url(#tc-waste-clip-material-6)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="7"><g clip-path="url(#tc-waste-clip-material-7)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="8"><g clip-path="url(#tc-waste-clip-material-8)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="9"><g clip-path="url(#tc-waste-clip-material-9)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="material" data-order="10"><g clip-path="url(#tc-waste-clip-material-10)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="flow" data-order="0"><g clip-path="url(#tc-waste-clip-flow-0)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="output" data-order="0"><g clip-path="url(#tc-waste-clip-output-0)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="output" data-order="1"><g clip-path="url(#tc-waste-clip-output-1)"><use href="#tc-waste-source"/></g></g><g class="tc-waste-piece" data-stage="output" data-order="2"><g clip-path="url(#tc-waste-clip-output-2)"><use href="#tc-waste-source"/></g></g></svg></div></div></div></section><section id="teracleDepolySection" class="tu-section tu-depoly tu-reveal"><div class="td-wrap"><div class="td-copy"><div><p class="td-kicker">해중합이란?</p><h2 class="td-title">빵을 깨끗한 밀가루와 물로 되돌리는 것처럼, <br>원재료로 되돌리는 기술</h2></div><p class="td-body">플라스틱은 종류별로 원료와 제조 방법이 모두 다릅니다. <br>따라서 재활용 방법도 종류에 따라 모두 다른 방법이 필요하며, <br>테라클은 PET 기반의 폐기물을 취급합니다.</p></div><div class="td-flow-layout"><div class="td-stage"><button class="td-card td-card-large td-item is-active" data-step="01" data-title="Polymer (PET)" type="button" aria-pressed="true"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="447.47937" height="166.48074" viewBox="-12.00000 216.75963 447.47937 166.48074" fill="none" role="img" aria-labelledby="tc-depoly-d-polymer-title" data-molecule="polymer" style="--tc-molecule-delay: 0ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
   <title id="tc-depoly-d-polymer-title">Polymer (PET)</title>
   <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
   <g id="tc-depoly-d-polymer-geometry">
@@ -4508,7 +4511,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
     <circle cx="284.958" cy="311.873" r="9.39437" fill="black" stroke="#8FD0D4" id="tc-depoly-d-polymer-atom-28" class="tc-molecule-atom" style="--tc-part-delay: 270ms" />
     <circle cx="146.437" cy="279.222" r="9.39437" fill="black" stroke="#8FD0D4" id="tc-depoly-d-polymer-atom-29" class="tc-molecule-atom" style="--tc-part-delay: 280ms" />
   </g>
-</svg></div><div class="td-card-label"><strong>Polymer (PET)</strong></div></button></div><div class="td-connector" aria-hidden="true"><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""></div><div class="td-stage"><button class="td-card td-card-large td-item" data-step="02" data-title="Oligomer (PET, TPA, EG)" data-desc="해중합 반응이 진행되며 고분자 사슬이 더 짧은 중간체로 분해되는 단계입니다. 이후 모노머 단위 회수를 위한 전환 구간으로 이해할 수 있습니다." type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="347.00000" height="168.00000" viewBox="541.47900 216.00000 347.00000 168.00000" fill="none" role="img" aria-labelledby="tc-depoly-d-oligomer-title" data-molecule="oligomer" style="--tc-molecule-delay: 650ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
+</svg></div><div class="td-card-label"><strong>Polymer (PET)</strong></div></button></div><div class="td-connector" aria-hidden="true"><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""></div><div class="td-stage"><button class="td-card td-card-large td-item" data-step="02" data-title="Oligomer (PET, TPA, EG)" type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="347.00000" height="168.00000" viewBox="541.47900 216.00000 347.00000 168.00000" fill="none" role="img" aria-labelledby="tc-depoly-d-oligomer-title" data-molecule="oligomer" style="--tc-molecule-delay: 650ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
   <title id="tc-depoly-d-oligomer-title">Oligomer (PET, TPA, EG)</title>
   <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
   <g id="tc-depoly-d-oligomer-geometry">
@@ -4543,7 +4546,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
     <circle cx="841.479" cy="312" r="9.5" fill="black" stroke="#8FD0D4" id="tc-depoly-d-oligomer-atom-22" class="tc-molecule-atom" style="--tc-part-delay: 267ms" />
     <circle cx="701.479" cy="279" r="9.5" fill="black" stroke="#8FD0D4" id="tc-depoly-d-oligomer-atom-23" class="tc-molecule-atom" style="--tc-part-delay: 280ms" />
   </g>
-</svg></div><div class="td-card-label"><strong>Oligomer (PET, TPA, EG)</strong></div></button></div><div class="td-connector td-connector-branch" aria-hidden="true"><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""></div><div class="td-stage td-stage-right"><button class="td-card td-card-side td-item" data-step="03" data-title="TPA (Terephthalic Acid)" data-desc="TPA는 PET를 구성하는 핵심 원료 중 하나입니다. 해중합을 통해 회수된 TPA는 다시 원재료로 활용될 수 있어 순환 자원화에 중요한 역할을 합니다." type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="416.70740" height="220.64470" viewBox="1173.47630 25.00000 416.70740 220.64470" fill="none" role="img" aria-labelledby="tc-depoly-d-tpa-title" data-molecule="tpa" style="--tc-molecule-delay: 1300ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
+</svg></div><div class="td-card-label"><strong>Oligomer (PET, TPA, EG)</strong></div></button></div><div class="td-connector td-connector-branch" aria-hidden="true"><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""><img src="https://cdn.imweb.me/upload/S20251117d55057592d551/b4e749bc8fb0d.png" alt=""></div><div class="td-stage td-stage-right"><button class="td-card td-card-side td-item" data-step="03" data-title="TPA (Terephthalic Acid)" type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="416.70740" height="220.64470" viewBox="1173.47630 25.00000 416.70740 220.64470" fill="none" role="img" aria-labelledby="tc-depoly-d-tpa-title" data-molecule="tpa" style="--tc-molecule-delay: 1300ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
   <title id="tc-depoly-d-tpa-title">TPA (Terephthalic Acid)</title>
   <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
   <g id="tc-depoly-d-tpa-geometry">
@@ -4581,7 +4584,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
       <rect width="430" height="270" fill="white" transform="translate(1148.48)" />
     </clipPath>
   </defs>
-</svg></div><div class="td-card-label"><strong>TPA</strong><small>Terephthalic Acid</small></div></button><button class="td-card td-card-side td-item" data-step="04" data-title="MEG (Mono Ethylene Glycol)" data-desc="MEG는 PET의 또 다른 주요 구성 성분입니다. 해중합 후 회수된 MEG는 재중합에 다시 투입될 수 있는 기초 원료로 사용됩니다." type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="227.36180" height="140.00080" viewBox="1245.54910 383.00010 227.36180 140.00080" fill="none" role="img" aria-labelledby="tc-depoly-d-meg-title" data-molecule="meg" style="--tc-molecule-delay: 1300ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
+</svg></div><div class="td-card-label"><strong>TPA</strong><small>Terephthalic Acid</small></div></button><button class="td-card td-card-side td-item" data-step="04" data-title="MEG (Mono Ethylene Glycol)" type="button" aria-pressed="false"><span class="td-card-dot" aria-hidden="true"></span><div class="td-card-visual"><svg xmlns="http://www.w3.org/2000/svg" width="227.36180" height="140.00080" viewBox="1245.54910 383.00010 227.36180 140.00080" fill="none" role="img" aria-labelledby="tc-depoly-d-meg-title" data-molecule="meg" style="--tc-molecule-delay: 1300ms" class="tc-molecule-vector" aria-hidden="true" focusable="false" data-no-translate="">
   <title id="tc-depoly-d-meg-title">MEG (Mono Ethylene Glycol)</title>
   <desc>Vector artwork supplied by Terracle. Original atom positions, bonds, colors, and paint order preserved.</desc>
   <g id="tc-depoly-d-meg-geometry">
@@ -4839,7 +4842,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
       const articleIndex=news.findIndex(item=>Number(item.id)===id);
       if(!Number.isInteger(id)||articleIndex<0){
         document.title='News | Terracle';
-        main.innerHTML='<div class="tc-native-news tc-news-index"><section class="tc-unified-hero tn-hero"><div class="tn-hero__copy"><h1>News</h1><p>Discover Terracle through various media channels.</p></div></section><section class="tn-list"><div class="tn-inner"><div class="tn-list__intro"><span class="tn-kicker">NEWS</span><p>'+htmlEscape(newsLocale==='ko'?'테라클의 언론 보도 소식을 최신순으로 확인해 주세요.':newsLocale==='zh'?'按时间顺序查看 Terracle 的媒体报道。':'Explore Terracle’s latest media coverage.')+'</p></div><div class="tn-grid">'+news.map(item=>'<a class="tn-card" href="'+detailUrl(item.id)+'"><div class="tn-card__image"><img loading="lazy" src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"></div><div class="tn-card__meta"><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h3>'+htmlEscape(item.title)+'</h3><p class="tn-card__summary">'+((Array.isArray(item.summary)?item.summary:[item.summary]).filter(Boolean).slice(0,2).map(editorialText).join('<br> '))+'</p><span class="tn-card__read">'+(newsLocale==='zh'?'阅读全文':'Read More')+' →</span></a>').join('')+'</div></div></section></div>';
+        main.innerHTML='<div class="tc-native-news tc-news-index"><section class="tc-unified-hero tn-hero"><div class="tn-hero__copy"><h1>News</h1><p>Discover Terracle through various media channels.</p></div></section><section class="tn-list"><div class="tn-inner"><div class="tn-list__intro"><span class="tn-kicker">NEWS</span></div><div class="tn-grid">'+news.map(item=>'<a class="tn-card" href="'+detailUrl(item.id)+'"><div class="tn-card__image"><img loading="lazy" src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"></div><div class="tn-card__meta"><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h3>'+htmlEscape(item.title)+'</h3><p class="tn-card__summary">'+((Array.isArray(item.summary)?item.summary:[item.summary]).filter(Boolean).slice(0,2).map(editorialText).join('<br> '))+'</p><span class="tn-card__read">'+(newsLocale==='zh'?'阅读全文':'Read More')+' →</span></a>').join('')+'</div></div></section></div>';
       }else{
         const item=news[articleIndex];
         document.title=item.title+(new URLSearchParams(location.search).get('lang')==='zh'?' | Terracle 新闻':' | Terracle News');
@@ -5064,7 +5067,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
         const iframe=document.createElement('iframe');
         const videoBase='https://www.youtube-nocookie.com/embed/arCUoYVPSUM';
         const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'0',disablekb:'1',fs:'0',loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
+        const videoParams=new URLSearchParams({rel:'0',autoplay:reduced?'0':'1',mute:'1',playsinline:'1',controls:'1',disablekb:'0',fs:'1',enablejsapi:'1',origin:location.origin,loop:'1',playlist:'arCUoYVPSUM',iv_load_policy:'3'});
         iframe.src=videoBase+'?'+videoParams.toString();
         iframe.title='Terracle Recycling Test 영상';
         iframe.setAttribute('loading','lazy');
@@ -5276,22 +5279,8 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
         if(body)right.append(body);
         copy.replaceChildren(left,right);
       }
-      const diagram=depoly.querySelector('.td-mobile');
-      if(diagram){
-        const details=document.createElement('div');
-        details.className='td-mobile-details';
-        depoly.querySelectorAll('.td-item').forEach((card,index)=>{
-          const item=document.createElement('details');
-          const heading=document.createElement('summary');
-          const number=document.createElement('span');
-          number.className='td-mobile-step';number.textContent=card.dataset.step||String(index+1);
-          const label=document.createElement('span');label.textContent=card.dataset.title||'';
-          heading.append(number,label);
-          const description=document.createElement('p');const descriptionText=card.dataset.desc||'';if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){descriptionText.split(/(?<=\.)\s+/u).forEach((sentence,i)=>{if(i)description.append(document.createElement('br'));description.append(document.createTextNode((i?' ':'')+sentence));});}else{description.textContent=descriptionText;}
-          item.append(heading,description);details.append(item);
-        });
-        diagram.append(details);
-      }
+      // Keep the mobile diagram consistent with the approved desktop copy.
+      // The removed molecular information must not reappear as mobile details.
       root.append(depoly);
     }
     if(terra){
@@ -5442,7 +5431,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
   bindValueChain();
 })();</script>
 <script>(function(){const root=document.getElementById('terracleLanguage');if(!root)return;const button=root.querySelector('#terracleLanguageButton');const menu=root.querySelector('#terracleLanguageMenu');function setOpen(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open))}button.addEventListener('click',function(){setOpen(menu.hidden)});document.addEventListener('click',function(e){if(!root.contains(e.target))setOpen(false)});root.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);button.focus()}else if(e.key==='ArrowDown'&&document.activeElement===button){e.preventDefault();setOpen(true);menu.querySelector('a')?.focus()}})})();</script>
-<script>(function(){const root=document.getElementById('teracleDepolySection');if(!root)return;const cards=[...root.querySelectorAll('.td-item')];const step=root.querySelector('#tdDetailStep'),title=root.querySelector('#tdDetailTitle'),desc=root.querySelector('#tdDetailDesc');function activate(card){cards.forEach(x=>{const selected=x===card;x.classList.toggle('is-active',selected);x.setAttribute('aria-pressed',String(selected))});if(step)step.textContent=card.dataset.step||'';if(title)title.textContent=card.dataset.title||'';if(desc)desc.textContent=card.dataset.desc||''}cards.forEach(card=>{card.addEventListener('mouseenter',()=>activate(card));card.addEventListener('focus',()=>activate(card));card.addEventListener('click',()=>activate(card))});if(cards[0])activate(cards[0])})();</script>
+<script>(function(){const root=document.getElementById('teracleDepolySection');if(!root)return;const cards=[...root.querySelectorAll('.td-item')];function activate(card){cards.forEach(x=>{const selected=x===card;x.classList.toggle('is-active',selected);x.setAttribute('aria-pressed',String(selected))})}cards.forEach(card=>{card.addEventListener('mouseenter',()=>activate(card));card.addEventListener('focus',()=>activate(card));card.addEventListener('click',()=>activate(card))});if(cards[0])activate(cards[0])})();</script>
 <script>(function(){const root=document.getElementById('terracleUnifiedMain');if(!root||!window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;const sections=[...root.querySelectorAll('.tu-reveal')];if(!('IntersectionObserver'in window))return;root.classList.add('tu-motion-ready');const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});sections.forEach(section=>{if(section.getBoundingClientRect().top<window.innerHeight*.8)section.classList.add('is-visible');else observer.observe(section)})})();</script>
 <script>(function(){const root=document.getElementById('applications');if(!root)return;const buttons=[...root.querySelectorAll('.tu-hotspot')];buttons.forEach(b=>b.addEventListener('click',()=>{const on=b.classList.contains('is-open');buttons.forEach(x=>{x.classList.remove('is-open');x.setAttribute('aria-pressed','false')});if(!on){b.classList.add('is-open');b.setAttribute('aria-pressed','true')}}));document.addEventListener('click',e=>{if(!root.contains(e.target))buttons.forEach(x=>{x.classList.remove('is-open');x.setAttribute('aria-pressed','false')})})})();</script>
 <script>(function(){
@@ -5476,7 +5465,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
   },{passive:true});
 })();
 </script>
-<script id="terracle-i18n-runtime" src="./assets/i18n-runtime.js?v=20261213-feedback-2"></script>
+<script id="terracle-i18n-runtime" src="./assets/i18n-runtime.js?v=20261214-editorial-2"></script>
 <script id="terracle-local-language-menu">
 (function(){
   const menu=document.querySelector('#terracleLanguageMenu');
@@ -5537,25 +5526,7 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
 </script>
 <script>(function(){const a=document.getElementById('tcSkipLink');if(a){const lang=document.documentElement.lang;a.textContent=lang==='en'?'Skip to content':lang==='zh-CN'?'跳转到正文':'본문 바로가기'}})();</script>
 
-<script id="terracle-hero-meteors-init">
-(function(){
- const app=document.getElementById('app');if(!app)return;
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-visible',e.isIntersecting)),{threshold:0.05}):null;
- const stars=[['8%','13%','64px','13s','1.2s'],['72%','8%','85px','17s','4.5s'],['19%','3%','42px','19s','9s'],['83%','29%','50px','23s','12s'],['3%','25%','48px','21s','6s'],['65%','2%','56px','18s','2.8s'],['24%','20%','38px','26s','15s'],['88%','9%','68px','24s','7.5s'],['12%','39%','46px','20s','11s'],['76%','38%','52px','25s','17s'],['30%','5%','40px','28s','19s'],['92%','18%','36px','29s','23s']];
- const twinkles=Array.from({length:72},(_,i)=>({x:((i*37.13)%97+1)+'%',y:((i*19.71)%72+3)+'%',size:(i%7===0?2.4:i%3===0?1.6:1)+'px',period:(8+i%9*1.1)+'s',delay:(-i*.73)+'s'}));
- function attach(){
- if(motion.matches)return;
- app.querySelectorAll('.tc-unified-hero,.tc-product-detail .tc-product-hero,.tc-technology-hero,.tc-service-hero,.tn-hero,.tc-contact-intro').forEach(hero=>{
- if(hero.querySelector(':scope > .tc-hero-meteors'))return;
- const layer=document.createElement('div');layer.className='tc-hero-meteors';layer.setAttribute('aria-hidden','true');
- stars.forEach(([x,y,w,period,delay])=>{const star=document.createElement('i');for(const [key,value] of Object.entries({x,y,w,period,delay}))star.style.setProperty('--'+key,value);layer.append(star)});
- twinkles.forEach(values=>{const star=document.createElement('span');star.className='tc-hero-twinkle';for(const [key,value] of Object.entries(values))star.style.setProperty('--'+key,value);layer.append(star)});
- hero.append(layer);if(observer)observer.observe(layer);else layer.classList.add('is-visible');
- });}
- attach();new MutationObserver(attach).observe(app,{childList:true,subtree:true});motion.addEventListener?.('change',attach);
-})();
-</script>
+<script id="terracle-hero-meteors-init" src="./assets/ambient-motion.js?v=1"></script>
 <script id="terracle-contact-align-p25">(function(){const root=document.querySelector('.tc-contact-page');if(!root)return;const left=root.querySelector('.tc-contact-form-col'),field=root.querySelector('#tc-contact-name');if(!left||!field)return;function align(){root.style.setProperty('--tc-contact-align',Math.max(0,field.getBoundingClientRect().top-left.getBoundingClientRect().top)+'px')}align();window.addEventListener('resize',align);if('ResizeObserver'in window)new ResizeObserver(align).observe(left);document.fonts?.ready.then(align)})();</script>
 <dialog id="tc-maintenance-dialog" aria-labelledby="tc-maintenance-title" data-no-translate><h2 id="tc-maintenance-title">사이트 수정 중입니다.</h2><form method="dialog"><button type="submit" autofocus>확인</button></form></dialog>
 <script id="tc-maintenance-init">
@@ -5572,9 +5543,12 @@ background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 7%,rgba(0,0,0,.10) 24%
  dialog.showModal();
 })();
 </script>
-<script id="terracle-text-reveal" src="./assets/text-reveal.js?v=2"></script>
-<script id="terracle-service-process-motion" src="./assets/service-process-motion.js?v=1"></script>
-<script id="terracle-molecule-motion" src="./assets/molecule-motion.js?v=1"></script>
-<script id="terracle-circular-flow-motion" src="./assets/circular-flow-motion.js?v=1"></script>
+<script id="terracle-text-reveal" src="./assets/text-reveal.js?v=3"></script>
+<script id="terracle-service-process-motion" src="./assets/service-process-motion.js?v=2"></script>
+<script id="terracle-molecule-motion" src="./assets/molecule-motion.js?v=2"></script>
+<script id="terracle-circular-flow-motion" src="./assets/circular-flow-motion.js?v=2"></script>
+<script id="terracle-hero-media" src="./assets/hero-media.js?v=1"></script>
+<script id="terracle-service-video" src="./assets/service-video.js?v=1"></script>
+<script id="terracle-waste-process-motion" src="./assets/waste-process-motion.js?v=1"></script>
 </body>
 </html>
