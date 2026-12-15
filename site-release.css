@@ -11,3 +11,19 @@
 #app .tc-eco-visual[aria-busy="true"]{cursor:progress}
 #app :is(.tn-card__image,.terracle-home-news__image).tc-image-unavailable{background:#10191a url("./symbol.svg") center/42px auto no-repeat}
 #app :is(.tn-card__image,.terracle-home-news__image).tc-image-unavailable img{opacity:0}
+
+/* 2026-12-15: Korean About mobile editorial wrapping; desktop untouched. */
+@media (max-width:767px){
+ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) p{
+  font-size:15px!important;line-height:1.75!important;letter-spacing:-.02em!important;
+  word-break:keep-all!important;overflow-wrap:break-word!important;white-space:normal!important;
+  text-wrap:pretty!important;max-width:none!important;margin:0 0 24px!important;
+ }
+ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) p:last-child{margin-bottom:0!important}
+ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) p br{display:none!important}
+ html[lang="ko"] #app .tc-about :is(.tc-about-vision__prose,.tc-about-ceo__grid) p br::after{content:none!important}
+ html[lang="ko"] #app .tc-about .tc-about-ceo__grid :is(.tc-about-sentence,.tc-about-request-line){display:inline!important;white-space:normal!important}
+ html[lang="ko"] #app .tc-about .tc-about-ceo__grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ html[lang="ko"] #app .tc-about .tc-about-ceo__grid>div{min-width:0}
+ html[lang="ko"] #app .tc-about :is(.tc-about-vision,.tc-about-ceo) h2{margin-bottom:28px!important}
+}
