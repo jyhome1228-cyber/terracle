@@ -29,7 +29,7 @@
   </nav><div class="aside-note">Terracle 홈페이지 운영<br>집계 기준: 한국시간(KST)</div></aside>
   <div class="workspace">
     <div class="page-head"><div><p class="eyebrow">WEBSITE OPERATIONS</p><h1 id="pageTitle">대시보드</h1></div><div class="controls"><label>기준일<input type="date" id="date"></label><button id="today" class="secondary">오늘</button><button id="refresh" class="secondary">새로고침</button></div></div>
-    <div id="adminMessage" class="notice" role="status" hidden></div><div id="featureNotice" class="notice"></div>
+    <div id="adminMessage" class="notice" role="status" hidden></div><div id="featureNotice" class="notice"></div><p id="aggregationLimit" class="muted" style="margin-bottom:12px"></p>
     <section id="overview" class="tab-panel">
       <div class="cards"><article><p>방문 세션</p><strong id="statSessions">—</strong><small>동의한 방문의 일별 세션</small></article><article><p>페이지 조회</p><strong id="statViews">—</strong><small>동의한 페이지 조회</small></article><article><p>신규 문의</p><strong id="statInquiries">—</strong><small>선택일 접수 기준</small></article><article><p>미처리 문의</p><strong id="statPending">—</strong><small>전체 기간 기준</small></article></div>
       <div class="panel"><div class="panel-head"><h2>최근 7일 방문 추이</h2><span>선택일 포함 · KST</span></div><div id="chart" class="chart">연결 확인 중…</div></div>
@@ -43,12 +43,12 @@
       <div class="panel"><div class="panel-head"><h2>방문 통계</h2><select id="period" aria-label="통계 기간"><option value="1">일간</option><option value="7">최근 7일</option><option value="30">최근 30일</option></select></div><p class="muted">세션 수는 동의한 일별 브라우저 세션의 합계이며, 실제 순방문자 수와 다를 수 있습니다.</p><div class="cards mini"><article><p>세션 합계</p><strong id="periodSessions">—</strong></article><article><p>페이지 조회</p><strong id="periodViews">—</strong></article><article><p>미팅 링크 클릭</p><strong id="periodMeeting">—</strong></article></div><div class="breakdowns" id="breakdowns"></div></div>
       <div class="panel"><div class="panel-head"><h2>선택일 방문 로그</h2><button id="visitCsv" class="secondary">표시 목록 CSV</button></div><div id="visitList"></div><button class="secondary" id="moreVisits" hidden>더 보기</button><p class="muted">개인 식별 목적의 IP 원문·전체 URL·전체 사용자 에이전트는 수집하지 않습니다.</p></div>
     </section>
-    <section id="reports" class="tab-panel" hidden><div class="panel"><div class="panel-head"><h2>일간 운영 보고서</h2><button id="reportCsv" class="secondary">보고서 CSV</button></div><p class="muted">매일 오전 9시 전날 통계를 집계하도록 서버 코드가 구성되어 있습니다. 이메일 발송은 별도 설정 완료 후 활성화됩니다.</p><div id="report"></div></div></section>
+    <section id="reports" class="tab-panel" hidden><div class="panel"><div class="panel-head"><h2>일간 운영 보고서</h2><button id="reportCsv" class="secondary">보고서 CSV</button></div><p class="muted">선택일 방문·문의 데이터를 실시간 집계합니다. 예약 이메일 발송은 별도 설정이 필요합니다.</p><div id="report"></div></div></section>
   </div>
 </section>
 </main>
 <dialog id="inquiryDialog"><form id="detailForm"><div class="panel-head"><h2>문의 상세</h2><button type="button" id="closeDetail" class="secondary">닫기</button></div><div id="detailContent"></div><label>처리 상태<select id="detailStatus"><option value="new">신규</option><option value="read">확인</option><option value="in_progress">처리 중</option><option value="done">완료</option></select></label><label>내부 메모<textarea id="detailNote" rows="4" maxlength="3000"></textarea></label><button id="saveDetail" type="submit">변경 저장</button><p id="detailMessage" role="status"></p><h3>처리 이력</h3><div id="audit"></div></form></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module">import('./admin.js?v=1').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
+<script type="module">import('./admin.js?v=2').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
 <noscript>관리자 페이지를 이용하려면 JavaScript를 활성화해 주세요.</noscript>
 </body></html>

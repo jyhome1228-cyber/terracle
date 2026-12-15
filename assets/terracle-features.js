@@ -1,5 +1,1 @@
-export const features=Object.freeze({
-  inquiries:false,
-  analytics:false,
-  appCheckSiteKey:''
-});
+export const features=Object.freeze({inquiries:true,analytics:true});

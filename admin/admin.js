@@ -1,6 +1,6 @@
-import {auth,db,features,invoke} from '../assets/terracle-firebase.js?v=1';
+import {auth,db,features} from '../assets/terracle-firebase.js?v=2';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
-import {collection,doc,query,where,orderBy,limit,startAfter,documentId,Timestamp,onSnapshot,getDocs,getCountFromServer} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
+import {collection,doc,query,where,orderBy,limit,startAfter,documentId,Timestamp,onSnapshot,getDocs,getCountFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>Number.isFinite(Number(v))?Number(v).toLocaleString('ko-KR'):'—';
@@ -39,7 +39,7 @@ function showLogin(text){
 }
 function showDashboard(user){
   state.authorized=true;$('loginPanel').hidden=true;$('account').hidden=false;$('dashboard').hidden=false;$('accountEmail').textContent=user.email||'관리자';
-  $('featureNotice').textContent='온라인 문의 '+(features.inquiries&&features.appCheckSiteKey?'활성화 설정':'미활성화 (기존 이메일 방식 유지)')+' · 방문 통계 '+(features.analytics&&features.appCheckSiteKey?'활성화 설정':'미활성화')+' · 실제 수집/이메일 발송은 배포 및 연결 상태에 따릅니다.';
+  $('featureNotice').textContent='온라인 문의 '+(features.inquiries?'활성화 설정':'미활성화 (기존 이메일 방식 유지)')+' · 방문 통계 '+(features.analytics?'활성화 설정':'미활성화')+' · Firestore 규칙 게시 후 수집됩니다. 이메일 자동발송은 별도 설정입니다.';
   $('date').max=dayKey();$('date').value=state.day;refreshAll();
 }
 $('loginForm').addEventListener('submit',async e=>{
@@ -67,12 +67,12 @@ function watch(q,fn,label){
   return onSnapshot(q,s=>{if(epoch!==state.epoch||!state.authorized)return;ok(label);fn(s)},e=>{if(epoch===state.epoch&&state.authorized)error(label,e)})
 }
 async function pendingCount(epoch){
-  try{const snap=await getCountFromServer(query(collection(db,'inquiries'),where('status','in',['new','read','in_progress'])));if(epoch===state.epoch&&state.authorized){$('statPending').textContent=num(snap.data().count);ok('미처리 문의 수')}}
+  try{const snap=await getCountFromServer(query(collection(db,'inquiries'),where('status','in',['new','read','in_progress'])));if(epoch===state.epoch&&state.authorized){$('statPending').textContent=num(snap.data().count);state.pending=snap.data().count;buildReport();ok('미처리 문의 수')}}
   catch(e){if(epoch===state.epoch){$('statPending').textContent='—';error('미처리 문의 수',e)}}
 }
 function statRender(){
   const s=state.stats;if(!s)return;
-  $('statSessions').textContent=num(s.sessions||0);$('statViews').textContent=num(s.pageViews||0);$('statInquiries').textContent=num(s.inquiries||0);
+  $('statSessions').textContent=num(s.sessions||0);$('statViews').textContent=num(s.pageViews||0);$('statInquiries').textContent=state.dayInquiryCount==null?'—':num(state.dayInquiryCount);
 }
 function toast(text){
   $('toast').textContent=text;$('toast').hidden=false;clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>$('toast').hidden=true,5500);
@@ -83,7 +83,7 @@ function watchInquiries(){
   const q=scope==='pending'?query(collection(db,'inquiries'),where('status','in',['new','read','in_progress']),limit(300)):query(collection(db,'inquiries'),where('createdAt','>=',from),where('createdAt','<',to),orderBy('createdAt','desc'),limit(300));
   state.inquiryUnsub=watch(q,snap=>{
     state.inquiries=items(snap).sort(sortNewest);renderInquiries();
-    void pendingCount(epoch);
+    void pendingCount(epoch);void countDay(epoch);
   },'문의 목록');
 }
 function watchVisits(){
@@ -116,17 +116,40 @@ function watchNewInquiries(){
   state.unsub.push(watch(query(collection(db,'inquiries'),where('createdAt','>=',from),where('createdAt','<',to),orderBy('createdAt','desc'),limit(30)),s=>{
     if(s.metadata.fromCache)return;
     let count=0;for(const d of s.docs){if(!first&&!seen.has(d.id)&&d.data().status==='new')count++;seen.add(d.id)}
-    if(count){toast('신규 홈페이지 문의 '+count+'건이 접수되었습니다.');chime();void pendingCount(state.epoch)}
+    if(count){toast('신규 홈페이지 문의 '+count+'건이 접수되었습니다.');chime();void pendingCount(state.epoch);void countDay(state.epoch)}
     first=false;
   },'신규 문의 알림'));
 }
 setInterval(()=>{if(state.authorized&&notificationDay!==dayKey())refreshAll()},60000);
+function buildReport(){
+  if(!state.stats||state.dayInquiryCount==null||state.pending==null)return;
+  state.stats.inquiries=state.dayInquiryCount;statRender();
+  state.report={...state.stats,day:state.day,pending:state.pending};renderReport();
+}
+function aggregateVisits(snap){
+  const days={},sessions={};
+  for(const d of snap.docs){
+    const v=d.data(),ms=v.createdAt?.toMillis?.();if(!Number.isFinite(ms))continue;
+    const day=dayKey(ms),s=days[day]||(days[day]={sessions:0,pageViews:0,meetingClicks:0,byPage:{},byLanguage:{},byDevice:{},bySource:{}});
+    if(v.event==='meeting_click'){s.meetingClicks++;continue}if(v.event!=='page_view')continue;
+    s.pageViews++;const set=sessions[day]||(sessions[day]=new Set());set.add(v.session);s.sessions=set.size;
+    for(const [key,val] of [['byPage',v.page],['byLanguage',v.lang],['byDevice',v.device],['bySource',v.source]]){if(typeof val==='string'&&!['__proto__','constructor','prototype'].includes(val))s[key][val]=(s[key][val]||0)+1}
+  }
+  state.rangeStats=days;state.stats={...(days[state.day]||{}),inquiries:state.dayInquiryCount??0};statRender();renderChart();renderPeriod();buildReport();
+  $('aggregationLimit').textContent=snap.size>=5000?'최근 30일 최대 5,000건을 집계했습니다. 표시 수치는 일부 데이터일 수 있습니다.':'최근 30일 방문 로그를 실시간 집계합니다.';
+}
+async function countDay(epoch){
+  const [from,to]=range(state.day);
+  try{const s=await getCountFromServer(query(collection(db,'inquiries'),where('createdAt','>=',from),where('createdAt','<',to)));if(epoch===state.epoch&&state.authorized){state.dayInquiryCount=s.data().count;buildReport();ok('일일 문의 수')}}
+  catch(e){if(epoch===state.epoch)error('일일 문의 수',e)}
+}
 function refreshAll(){
   if(!state.authorized)return;
   stopData();resetView();const epoch=state.epoch;
-  state.unsub.push(watch(doc(db,'dailyStats',state.day),s=>{state.stats=s.data()||{};statRender()},'일일 통계'));
-  state.unsub.push(watch(query(collection(db,'dailyStats'),where(documentId(),'>=',addDay(state.day,-29)),where(documentId(),'<=',state.day)),s=>{state.rangeStats=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));renderChart();renderPeriod()},'기간 통계'));
-  state.unsub.push(watch(doc(db,'reports',state.day),s=>{state.report=s.data()||false;renderReport()},'일간 보고서'));
+  state.dayInquiryCount=null;state.pending=null;
+  const [from]=range(addDay(state.day,-29)),[,to]=range(state.day);
+  state.unsub.push(watch(query(collection(db,'visitLogs'),where('createdAt','>=',from),where('createdAt','<',to),orderBy('createdAt','desc'),limit(5000)),aggregateVisits,'기간 통계'));
+  void countDay(epoch);
   watchInquiries();watchVisits();watchNewInquiries();void pendingCount(epoch);
 }
 function switchTab(tab){
@@ -158,7 +181,7 @@ function breakdown(title,map,labels){const entries=Object.entries(map||{}).sort(
 function renderPeriod(){if(!state.rangeStats)return;const length=Number($('period').value),start=addDay(state.day,1-length),s=mergeStats(Object.entries(state.rangeStats).filter(([d])=>d>=start&&d<=state.day).map(([,v])=>v));$('periodSessions').textContent=num(s.sessions);$('periodViews').textContent=num(s.pageViews);$('periodMeeting').textContent=num(s.meetingClicks);$('breakdowns').innerHTML=breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)}
 function visits(){return [...new Map([...(state.visits||[]),...state.extraVisits].map(i=>[i.id,i])).values()]}
 function renderVisits(){if(!state.visits)return;$('visitList').innerHTML=table(['접속 시간','페이지','이벤트','언어','기기','유입 분류','일별 세션'],visits().map(i=>[safe(stamp(i.createdAt)),safe(pageName[i.page]||i.page),safe(eventName[i.event]||i.event),safe(langName[i.lang]||i.lang),safe(deviceName[i.device]||i.device),safe(sourceName[i.source]||i.source),safe(i.session||'—')]))}
-function renderReport(){if(state.report===null)return;const s=state.report;if(!s){$('report').innerHTML='<p class="empty">선택일에 생성된 보고서가 없습니다.</p>';return}$('report').innerHTML=table(['일자','방문 세션','페이지 조회','신규 문의','보고 시점 미처리','미팅 클릭'],[[safe(s.day),num(s.sessions),num(s.pageViews),num(s.inquiries),num(s.pending),num(s.meetingClicks)]])+'<div class="breakdowns">'+breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)+'</div>'}
+function renderReport(){if(state.report===null)return;const s=state.report;if(!s){$('report').innerHTML='<p class="empty">선택일에 생성된 보고서가 없습니다.</p>';return}$('report').innerHTML=table(['일자','방문 세션','페이지 조회','신규 문의','현재 미처리','미팅 클릭'],[[safe(s.day),num(s.sessions),num(s.pageViews),num(s.inquiries),num(s.pending),num(s.meetingClicks)]])+'<div class="breakdowns">'+breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)+'</div>'}
 function openDetail(id){
   const i=state.inquiries?.find(x=>x.id===id);if(!i)return;
   state.detailUnsub?.();state.detailId=id;
@@ -170,7 +193,8 @@ function openDetail(id){
 }
 $('closeDetail').addEventListener('click',()=>$('inquiryDialog').close());
 $('inquiryDialog').addEventListener('close',()=>{state.detailUnsub?.();state.detailUnsub=null;state.detailId=null;$('detailContent').replaceChildren();$('detailNote').value='';$('audit').replaceChildren()});
-$('detailForm').addEventListener('submit',async e=>{e.preventDefault();if(!state.authorized||!state.detailId)return;$('saveDetail').disabled=true;$('detailMessage').textContent='저장 중…';const id=state.detailId,epoch=state.epoch;try{const response=await invoke('updateInquiry',{id,status:$('detailStatus').value,note:$('detailNote').value});if(response.data?.ok!==true)throw Error();if(epoch===state.epoch&&state.detailId===id){$('detailMessage').textContent='저장되었습니다.';toast('문의 처리 정보를 저장했습니다.')}}catch{if(epoch===state.epoch&&state.detailId===id)$('detailMessage').textContent='저장하지 못했습니다. 서버 배포 및 관리자 권한을 확인해 주세요.'}finally{$('saveDetail').disabled=false}});
+$('detailForm').addEventListener('submit',async e=>{e.preventDefault();if(!state.authorized||!state.detailId)return;$('saveDetail').disabled=true;$('detailMessage').textContent='저장 중…';const id=state.detailId,epoch=state.epoch;try{const status=$('detailStatus').value,note=$('detailNote').value,uid=auth.currentUser.uid,ref=doc(db,'inquiries',id),audit=doc(collection(ref,'audit'));
+    await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(!snap.exists())throw Error('Missing inquiry');const old=snap.data();if(old.status===status&&old.note===note)return;tx.update(ref,{status,note,updatedAt:serverTimestamp(),updatedBy:uid});tx.set(audit,{previousStatus:old.status,status,noteChanged:old.note!==note,actor:uid,createdAt:serverTimestamp()})});if(epoch===state.epoch&&state.detailId===id){$('detailMessage').textContent='저장되었습니다.';toast('문의 처리 정보를 저장했습니다.')}}catch{if(epoch===state.epoch&&state.detailId===id)$('detailMessage').textContent='저장하지 못했습니다. Firestore 규칙 및 관리자 권한을 확인해 주세요.'}finally{$('saveDetail').disabled=false}});
 function csv(name,rows){if(!state.authorized||!rows.length)return;const esc=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const text='\uFEFF'+rows.map(row=>row.map(esc).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name+'-'+state.day+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('inquiryCsv').addEventListener('click',()=>{if(!state.inquiries)return;csv('terracle-inquiries',[['접수 시간','이름','연락처','이메일','유형','언어','상태','문의 내용','내부 메모'],...selectedInquiries().map(i=>[stamp(i.createdAt),i.name,i.phone,i.email,typeName[i.type]||i.type,i.lang,statusName[i.status]||i.status,i.message,i.note])])});
 $('visitCsv').addEventListener('click',()=>{if(!state.visits)return;csv('terracle-visit-logs',[['시간','페이지','이벤트','언어','기기','유입','일별 세션'],...visits().map(i=>[stamp(i.createdAt),i.page,i.event,i.lang,i.device,i.source,i.session])])});

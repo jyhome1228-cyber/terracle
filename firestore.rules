@@ -1,26 +1,70 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
     function isAdmin() {
-      return signedIn() &&
+      return request.auth != null &&
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
     }
+    function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function uuid(v) { return v is string && v.matches('[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'); }
+    function status(v) { return v in ['new','read','in_progress','done']; }
+    function language(v) { return v in ['ko','en','zh']; }
     match /admins/{uid} {
-      allow get: if signedIn() && request.auth.uid == uid;
+      allow get: if request.auth != null && request.auth.uid == uid;
       allow list, create, update, delete: if false;
     }
     match /inquiries/{id} {
+      allow create: if uuid(id) &&
+        request.resource.data.keys().hasAll(['name','phone','email','type','message','lang','consent','privacyVersion','status','note','createdAt']) &&
+        request.resource.data.keys().hasOnly(['name','phone','email','type','message','lang','consent','privacyVersion','status','note','createdAt']) &&
+        text(request.resource.data.name,1,100) &&
+        text(request.resource.data.phone,3,40) &&
+        text(request.resource.data.email,3,254) &&
+        request.resource.data.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+') &&
+        text(request.resource.data.message,1,5000) &&
+        request.resource.data.type in ['product','technology','partnership','investment','other'] &&
+        language(request.resource.data.lang) &&
+        request.resource.data.consent == true &&
+        request.resource.data.privacyVersion == '2026-12-15-v1' &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.note == '' &&
+        request.resource.data.createdAt == request.time;
       allow read: if isAdmin();
-      allow write: if false;
-      match /audit/{entry} { allow read: if isAdmin(); allow write: if false; }
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','note','updatedAt','updatedBy']) &&
+        status(request.resource.data.status) &&
+        text(request.resource.data.note,0,3000) &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+      match /audit/{entry} {
+        allow read: if isAdmin();
+        allow create: if isAdmin() &&
+          request.resource.data.keys().hasAll(['previousStatus','status','noteChanged','actor','createdAt']) &&
+          request.resource.data.keys().hasOnly(['previousStatus','status','noteChanged','actor','createdAt']) &&
+          status(request.resource.data.previousStatus) && status(request.resource.data.status) &&
+          request.resource.data.noteChanged is bool &&
+          request.resource.data.actor == request.auth.uid &&
+          request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
     }
-    match /visitLogs/{id} { allow read: if isAdmin(); allow write: if false; }
-    match /dailyStats/{date} { allow read: if isAdmin(); allow write: if false; }
-    match /reports/{date} { allow read: if isAdmin(); allow write: if false; }
-    // Internal rate limit, daily session markers, email delivery queue:
-    // accessible only through trusted Admin SDK code or the Firebase console.
+    match /visitLogs/{id} {
+      allow create: if uuid(id) &&
+        request.resource.data.keys().hasAll(['session','event','page','lang','device','source','consent','createdAt']) &&
+        request.resource.data.keys().hasOnly(['session','event','page','lang','device','source','consent','createdAt']) &&
+        uuid(request.resource.data.session) &&
+        request.resource.data.event in ['page_view','meeting_click'] &&
+        request.resource.data.page in ['home','about','technology','monomer','blacktio2','service','news','contact','meeting','recruit'] &&
+        language(request.resource.data.lang) &&
+        request.resource.data.device in ['desktop','mobile','tablet','other'] &&
+        request.resource.data.source in ['direct','search','social','referral','campaign','other'] &&
+        request.resource.data.consent == true &&
+        request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }
