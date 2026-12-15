@@ -65,6 +65,20 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow update, delete: if false;
     }
+
+    match /anonymousVisits/{id} {
+      allow create: if uuid(id) &&
+        request.resource.data.keys().hasAll(['event','page','lang','device','source','createdAt']) &&
+        request.resource.data.keys().hasOnly(['event','page','lang','device','source','createdAt']) &&
+        request.resource.data.event in ['page_view','meeting_click'] &&
+        request.resource.data.page in ['home','about','technology','monomer','blacktio2','service','news','contact','meeting','recruit'] &&
+        language(request.resource.data.lang) &&
+        request.resource.data.device in ['desktop','mobile','tablet','other'] &&
+        request.resource.data.source in ['direct','search','social','referral','campaign','other'] &&
+        request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }

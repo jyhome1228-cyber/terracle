@@ -11,7 +11,7 @@ export const firebaseConfig={
   messagingSenderId:'376000966758',
   appId:'1:376000966758:web:e29e0e754dbca0da86bda7'
 };
-import {features} from './terracle-features.js?v=3';
+import {features} from './terracle-features.js?v=4';
 export {features};
 export const app=initializeApp(firebaseConfig);
 export const auth=getAuth(app);
