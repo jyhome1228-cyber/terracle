@@ -1,8 +1,8 @@
-import {features} from './terracle-features.js?v=2';
+import {features} from './terracle-features.js?v=3';
 let store;
 if(features.inquiries||features.analytics){
   try{
-    const [{db},sdk]=await Promise.all([import('./terracle-firebase.js?v=2'),import('https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js')]);
+    const [{db},sdk]=await Promise.all([import('./terracle-firebase.js?v=3'),import('https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js')]);
     store={db,...sdk};
   }catch{/* Preserve the original email form when initialization fails. */}
 }
@@ -78,7 +78,7 @@ function banner(){
 }
 function setupAnalytics(){
   if(!store||!features.analytics||doNotTrack())return;
-  if(!choice())banner();else pageView();
+  if(choice()==='yes')pageView();
   const footer=document.querySelector('#tc-compact-footer')||document.querySelector('footer');
   if(footer&&!document.getElementById('tc-analytics-settings')){
     const b=document.createElement('button');b.id='tc-analytics-settings';b.type='button';b.textContent=content.settings;b.dataset.noTranslate='true';b.style.cssText='display:block;margin:12px auto;background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer';b.addEventListener('click',banner);footer.append(b)

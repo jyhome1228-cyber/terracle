@@ -1,4 +1,4 @@
-import {auth,db,features} from '../assets/terracle-firebase.js?v=2';
+import {auth,db,features} from '../assets/terracle-firebase.js?v=3';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js';
 import {collection,doc,query,where,orderBy,limit,startAfter,documentId,Timestamp,onSnapshot,getDocs,getCountFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js';
 const $=id=>document.getElementById(id);
@@ -25,7 +25,7 @@ function stopData(){
   for(const stop of state.unsub)stop();state.unsub=[];
   state.visitUnsub?.();state.visitUnsub=null;state.inquiryUnsub?.();state.inquiryUnsub=null;state.detailUnsub?.();state.detailUnsub=null;
   state.epoch++;state.stats=state.inquiries=state.visits=state.report=state.rangeStats=null;state.extraVisits=[];state.lastVisit=null;state.detailId=null;
-  state.errors.clear();message('');
+  state.errors.clear();connectionChecks.clear();message('');
   if($('inquiryDialog').open)$('inquiryDialog').close();
   $('detailContent').replaceChildren();$('detailNote').value='';$('audit').replaceChildren();$('toast').hidden=true;
 }
@@ -39,7 +39,7 @@ function showLogin(text){
 }
 function showDashboard(user){
   state.authorized=true;$('loginPanel').hidden=true;$('account').hidden=false;$('dashboard').hidden=false;$('accountEmail').textContent=user.email||'관리자';
-  $('featureNotice').textContent='온라인 문의 '+(features.inquiries?'활성화 설정':'미활성화 (기존 이메일 방식 유지)')+' · 방문 통계 '+(features.analytics?'활성화 설정':'미활성화')+' · Firestore 규칙 게시 후 수집됩니다. 이메일 자동발송은 별도 설정입니다.';
+  renderConnection();
   $('date').max=dayKey();$('date').value=state.day;refreshAll();
 }
 $('loginForm').addEventListener('submit',async e=>{
@@ -62,9 +62,19 @@ onAuthStateChanged(auth,user=>{
     if(!state.authorized)showDashboard(user);
   },()=>{if(version===authVersion){authNotice='관리자 권한 조회 실패. Firestore 생성 및 보안 규칙을 확인해 주세요.';showLogin(authNotice);signOut(auth).catch(()=>{})}});
 },()=>showLogin('인증 서비스에 연결할 수 없습니다.'));
+const connectionChecks=new Set();
+function renderConnection(){
+  const node=$('featureNotice');node.replaceChildren();
+  const add=(text,cls)=>{const s=document.createElement('span'),i=document.createElement('i');s.className=cls;s.append(i,document.createTextNode(text));node.append(s)};
+  add('관리자 인증 확인','ready');
+  add(connectionChecks.has('문의 목록')?'문의 조회 연결 확인':'문의 조회 확인 중',connectionChecks.has('문의 목록')?'ready':'');
+  add(connectionChecks.has('기간 통계')?'방문 로그 조회 연결 확인':'방문 로그 조회 확인 중',connectionChecks.has('기간 통계')?'ready':'');
+  add(features.inquiries?'온라인 접수 설정 켜짐 · 실제 접수 테스트 필요':'온라인 접수 꺼짐','warn');
+  add(features.analytics?'방문 통계 설정 켜짐 · 실제 수집 테스트 필요':'방문 통계 꺼짐','warn');
+}
 function watch(q,fn,label){
   const epoch=state.epoch;
-  return onSnapshot(q,s=>{if(epoch!==state.epoch||!state.authorized)return;ok(label);fn(s)},e=>{if(epoch===state.epoch&&state.authorized)error(label,e)})
+  return onSnapshot(q,s=>{if(epoch!==state.epoch||!state.authorized)return;if(!s.metadata.fromCache){connectionChecks.add(label);renderConnection()}ok(label);fn(s)},e=>{if(epoch===state.epoch&&state.authorized)error(label,e)})
 }
 async function pendingCount(epoch){
   try{const snap=await getCountFromServer(query(collection(db,'inquiries'),where('status','in',['new','read','in_progress'])));if(epoch===state.epoch&&state.authorized){$('statPending').textContent=num(snap.data().count);state.pending=snap.data().count;buildReport();ok('미처리 문의 수')}}
@@ -145,7 +155,7 @@ async function countDay(epoch){
 }
 function refreshAll(){
   if(!state.authorized)return;
-  stopData();resetView();const epoch=state.epoch;
+  stopData();resetView();renderConnection();const epoch=state.epoch;
   state.dayInquiryCount=null;state.pending=null;
   const [from]=range(addDay(state.day,-29)),[,to]=range(state.day);
   state.unsub.push(watch(query(collection(db,'visitLogs'),where('createdAt','>=',from),where('createdAt','<',to),orderBy('createdAt','desc'),limit(5000)),aggregateVisits,'기간 통계'));
