@@ -45,3 +45,6 @@ th,td{padding:14px 12px;font-size:14px}th{font-size:13px;background:#f5f6f7}tbod
 .breakdowns{gap:16px;margin-top:20px}.breakdown{border:1px solid var(--line);border-radius:5px;padding:18px}.metric{font-size:13px;margin:12px 0}
 @media(max-width:1000px){:root{--sidebar:186px}.workspace{padding:24px 20px 40px}.cards{gap:12px}}
 @media(max-width:700px){.dashboard>aside{top:60px;height:auto;padding:6px}.workspace{padding:20px 12px 40px}.cards{gap:8px}.cards article{padding:16px;min-height:100px}.cards strong{font-size:26px}.panel{padding:16px}.nav-btn svg{display:none}.chart{gap:5px;min-height:140px}.bar-track{height:100px}.page-head h1{font-size:23px}}
+
+/* Visitor analytics cards */
+#overview .cards{grid-template-columns:repeat(3,minmax(0,1fr))} #visits .cards.mini{grid-template-columns:repeat(3,minmax(0,1fr))} @media(max-width:760px){#overview .cards,#visits .cards.mini{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:380px){#overview .cards,#visits .cards.mini{grid-template-columns:1fr}} .bar-col b{font-size:11px;line-height:1.4;text-align:center}
