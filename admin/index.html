@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Terracle | 관리자</title>
 <link rel="icon" href="../symbol.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./admin.css?v=3">
+<link rel="stylesheet" href="./admin.css?v=4">
 </head>
 <body>
 <header class="topbar"><a class="brand" href="../" aria-label="Terracle 홈페이지"><img src="../symbol.svg" alt="">Terracle <span>Admin</span></a><div id="account" hidden><span id="accountEmail"></span><button id="soundToggle" class="secondary" aria-pressed="false">알림음 끔</button><button id="logout" class="secondary">로그아웃</button></div></header>
@@ -49,6 +49,6 @@
 </main>
 <dialog id="inquiryDialog"><form id="detailForm"><div class="panel-head"><h2>문의 상세</h2><button type="button" id="closeDetail" class="secondary">닫기</button></div><div id="detailContent"></div><label>처리 상태<select id="detailStatus"><option value="new">신규</option><option value="read">확인</option><option value="in_progress">처리 중</option><option value="done">완료</option></select></label><label>내부 메모<textarea id="detailNote" rows="4" maxlength="3000"></textarea></label><button id="saveDetail" type="submit">변경 저장</button><p id="detailMessage" role="status"></p><h3>처리 이력</h3><div id="audit"></div></form></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module">import('./admin.js?v=5').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
+<script type="module">import('./admin.js?v=6').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
 <noscript>관리자 페이지를 이용하려면 JavaScript를 활성화해 주세요.</noscript>
 </body></html>
