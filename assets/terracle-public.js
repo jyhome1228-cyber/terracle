@@ -68,7 +68,7 @@ function trackingIds(){
 }
 async function record(event){
   if(!store||!canTrack())return false;
-  try{const id=crypto.randomUUID(),data={event,page,lang,device:deviceCategory(),source:sourceCategory()};const ids=trackingIds();try{await write('anonymousVisits',id,{...data,...ids})}catch(e){if(e?.code==='permission-denied'&&ids.visitor){console.warn('Terracle visitor fields rejected: check published Firestore rules');await write('anonymousVisits',id,data);return false}else throw e}return true}catch(e){console.warn('Terracle statistics write failed:',e?.code||'connection-error');return false}
+  try{const id=crypto.randomUUID(),data={event,page,lang,device:deviceCategory(),source:sourceCategory()};const ids=trackingIds();try{await write('anonymousVisits',id,{...data,...ids})}catch(e){if(e?.code==='permission-denied'&&ids.visitor){console.warn('Terracle visitor fields rejected: check published Firestore rules');throw e}else throw e}return true}catch(e){console.warn('Terracle statistics write failed:',e?.code||'connection-error');return false}
 }
 function pageView(){if(canTrack()&&!sentPage){sentPage=true;void record('page_view').then(ok=>{if(!ok)sentPage=false})}}
 function banner(){
@@ -77,7 +77,7 @@ function banner(){
   box.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:570px;z-index:1200;padding:18px;background:#111719;border:1px solid #455658;color:#fff;box-shadow:0 4px 24px #0005;font:14px/1.6 Pretendard,Arial,sans-serif';
   const p=document.createElement('p');p.textContent=content.consent;p.style.margin='0 0 12px';box.append(p);
   for(const [value,text] of [['yes',content.yes],['no',content.no]]){
-    const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='background:#fff;color:#111;border:0;padding:9px 18px;cursor:pointer;margin-right:8px;font:inherit';b.addEventListener('click',()=>{memoryChoice=value;put(localStorage,consentKey,value);box.remove();if(value==='yes')pageView();else{try{sessionStorage.removeItem(sessionKey+':'+kstDay());sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(activityKey);localStorage.removeItem(visitorKey)}catch{}sessionId='';initialSource=''}});box.append(b)
+    const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='background:#fff;color:#111;border:0;padding:9px 18px;cursor:pointer;margin-right:8px;font:inherit';b.addEventListener('click',()=>{memoryChoice=value;put(localStorage,consentKey,value);box.remove();if(value==='yes'){pageView()}else{try{sessionStorage.removeItem(sessionKey+':'+kstDay());sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(activityKey);localStorage.removeItem(visitorKey)}catch{}sessionId='';initialSource=''}});box.append(b)
   }
   document.body.append(box);
 }
