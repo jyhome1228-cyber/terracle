@@ -30,7 +30,7 @@ function stopData(){
   $('detailContent').replaceChildren();$('detailNote').value='';$('audit').replaceChildren();$('toast').hidden=true;
 }
 function resetView(){
-  for(const id of ['statSessions','statViews','statInquiries','statPending','periodSessions','periodViews','periodMeeting'])$(id).textContent='—';
+  for(const id of ['statSessions','statVisits','statExternal','statViews','statInquiries','statPending','periodSessions','periodVisits','periodExternal','periodViews','periodMeeting'])$(id).textContent='—';
   for(const id of ['recent','inquiryList','visitList','report','chart','breakdowns'])$(id).textContent='조회 중…';
   $('moreVisits').hidden=true;$('inquiryLimit').textContent='';
 }
