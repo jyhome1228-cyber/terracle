@@ -69,7 +69,8 @@ service cloud.firestore {
     match /anonymousVisits/{id} {
       allow create: if uuid(id) &&
         request.resource.data.keys().hasAll(['event','page','lang','device','source','createdAt']) &&
-        request.resource.data.keys().hasOnly(['event','page','lang','device','source','createdAt']) &&
+        request.resource.data.keys().hasOnly(['event','page','lang','device','source','createdAt','visitor','session']) &&
+        (!request.resource.data.keys().hasAny(['visitor','session']) || (request.resource.data.keys().hasAll(['visitor','session']) && uuid(request.resource.data.visitor) && uuid(request.resource.data.session))) &&
         request.resource.data.event in ['page_view','meeting_click'] &&
         request.resource.data.page in ['home','about','technology','monomer','blacktio2','service','news','contact','meeting','recruit'] &&
         language(request.resource.data.lang) &&
