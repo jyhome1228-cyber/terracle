@@ -29,7 +29,7 @@
   </nav><div class="aside-note">Terracle 홈페이지 운영<br>집계 기준: 한국시간(KST)</div></aside>
   <div class="workspace">
     <div class="page-head"><div><p class="eyebrow">WEBSITE OPERATIONS</p><h1 id="pageTitle">대시보드</h1></div><div class="controls"><label>기준일<input type="date" id="date"></label><button id="today" class="secondary">오늘</button><button id="refresh" class="secondary">새로고침</button></div></div>
-    <div id="adminMessage" class="notice" role="status" hidden></div><div id="featureNotice" class="notice" role="status"></div><p id="aggregationLimit" class="muted" style="margin-bottom:12px"></p>
+    <div id="adminMessage" class="notice" role="status" hidden></div><p id="aggregationLimit" class="muted" style="margin-bottom:12px"></p>
     <section id="overview" class="tab-panel">
       <div class="cards"><article><p>일간 방문자</p><strong id="statSessions">—</strong><small>선택일 기준</small></article><article><p>주간 방문자</p><strong id="statVisits">—</strong><small>최근 7일 기준</small></article><article><p>월간 방문자</p><strong id="statExternal">—</strong><small>최근 30일 기준</small></article><article><p>페이지 조회</p><strong id="statViews">—</strong><small>선택일 기준</small></article><article><p>신규 문의</p><strong id="statInquiries">—</strong><small>선택일 접수 기준</small></article><article><p>미처리 문의</p><strong id="statPending">—</strong><small>전체 기간 기준</small></article></div>
       <div class="panel"><div class="panel-head"><h2>최근 7일 방문자 추이</h2><span>선택일 포함 · KST</span></div><div id="chart" class="chart">연결 확인 중…</div></div>
@@ -49,6 +49,6 @@
 </main>
 <dialog id="inquiryDialog"><form id="detailForm"><div class="panel-head"><h2>문의 상세</h2><button type="button" id="closeDetail" class="secondary">닫기</button></div><div id="detailContent"></div><label>처리 상태<select id="detailStatus"><option value="new">신규</option><option value="read">확인</option><option value="in_progress">처리 중</option><option value="done">완료</option></select></label><label>내부 메모<textarea id="detailNote" rows="4" maxlength="3000"></textarea></label><button id="saveDetail" type="submit">변경 저장</button><p id="detailMessage" role="status"></p><h3>처리 이력</h3><div id="audit"></div></form></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module">import('./admin.js?v=7').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
+<script type="module">import('./admin.js?v=8').catch(()=>{document.getElementById('loginMessage').textContent='관리자 화면 초기화에 실패했습니다. 인터넷 연결과 Firebase SDK 설정을 확인해 주세요.';});</script>
 <noscript>관리자 페이지를 이용하려면 JavaScript를 활성화해 주세요.</noscript>
 </body></html>
