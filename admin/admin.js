@@ -63,15 +63,7 @@ onAuthStateChanged(auth,user=>{
   },()=>{if(version===authVersion){authNotice='관리자 권한 조회 실패. Firestore 생성 및 보안 규칙을 확인해 주세요.';showLogin(authNotice);signOut(auth).catch(()=>{})}});
 },()=>showLogin('인증 서비스에 연결할 수 없습니다.'));
 const connectionChecks=new Set();
-function renderConnection(){
-  const node=$('featureNotice');node.replaceChildren();
-  const add=(text,cls)=>{const s=document.createElement('span'),i=document.createElement('i');s.className=cls;s.append(i,document.createTextNode(text));node.append(s)};
-  add('관리자 인증 확인','ready');
-  add(connectionChecks.has('문의 목록')?'문의 조회 연결 확인':'문의 조회 확인 중',connectionChecks.has('문의 목록')?'ready':'');
-  add(connectionChecks.has('기간 통계')?'방문 로그 조회 연결 확인':'방문 로그 조회 확인 중',connectionChecks.has('기간 통계')?'ready':'');
-  add(features.inquiries?(state.dayInquiryCount>0?'문의 저장 기록 확인':'온라인 접수 켜짐 · 접수 대기'):'온라인 접수 꺼짐',state.dayInquiryCount>0?'ready':'warn');
-  add(features.analytics?(state.stats?.pageViews>0?'방문 기록 확인':'방문 수집 켜짐 · 기록 대기'):'방문 통계 꺼짐',state.stats?.pageViews>0?'ready':'warn');
-}
+function renderConnection(){}
 function watch(q,fn,label){
   const epoch=state.epoch;
   return onSnapshot(q,s=>{if(epoch!==state.epoch||!state.authorized)return;if(!s.metadata.fromCache){connectionChecks.add(label);renderConnection()}ok(label);fn(s)},e=>{if(epoch===state.epoch&&state.authorized)error(label,e)})
@@ -148,7 +140,7 @@ function aggregateVisits(snap){
     for(const [key,val] of [['byPage',v.page],['byLanguage',v.lang],['byDevice',v.device],['bySource',v.source]]){if(typeof val==='string'&&!['__proto__','constructor','prototype'].includes(val))s[key][val]=(s[key][val]||0)+1}
   }
   state.rangeStats=days;state.stats={...(days[state.day]||{}),inquiries:state.dayInquiryCount??0};statRender();renderChart();renderPeriod();buildReport();
-  $('aggregationLimit').textContent=snap.size>=5000?'최근 30일 최대 5,000건을 집계했습니다. 표시 수치는 일부 데이터일 수 있습니다.':'최근 30일 방문 로그를 실시간 집계합니다.';
+  $('aggregationLimit').textContent=snap.size>=5000?'최근 30일 최대 5,000건을 집계했습니다. 표시 수치는 일부 데이터일 수 있습니다.':(snap.docs.some(d=>d.data().visitor)?'최근 30일 방문 기록을 집계합니다.':'방문자 기록이 아직 없습니다. 홈페이지에서 통계 수집에 동의한 후 새 방문 기록을 확인해 주세요.');
 }
 async function countDay(epoch){
   const [from,to]=range(state.day);
@@ -186,7 +178,7 @@ function renderInquiries(){if(!state.inquiries)return;$('recent').innerHTML=inqu
 function renderChart(){
   if(!state.rangeStats)return;
   const days=Array.from({length:7},(_,i)=>addDay(state.day,i-6)),values=days.map(d=>state.rangeStats[d]?.visitorIds?.size||0),max=Math.max(1,...values);
-  $('chart').innerHTML=days.map((d,i)=>'<div class="bar-col"><b>'+visitorCount(state.rangeStats[d])+' UV</b><div class="bar-track"><div class="bar" style="height:'+Math.round(values[i]/max*100)+'%"></div></div>'+safe(d.slice(5))+'</div>').join('');
+  $('chart').innerHTML=days.map((d,i)=>'<div class="bar-col"><b>'+visitorCount(state.rangeStats[d])+'</b><div class="bar-track"><div class="bar" style="height:'+Math.round(values[i]/max*100)+'%"></div></div>'+safe(d.slice(5))+'</div>').join('');
 }
 function mergeStats(list){const total={visitorIds:new Set(),sessionIds:new Set(),sessions:0,pageViews:0,meetingClicks:0,byPage:{},byLanguage:{},byDevice:{},bySource:{}};for(const s of list){for(const id of s.visitorIds||[])total.visitorIds.add(id);for(const id of s.sessionIds||[])total.sessionIds.add(id);for(const k of ['sessions','pageViews','meetingClicks'])total[k]+=Number(s[k])||0;for(const k of ['byPage','byLanguage','byDevice','bySource'])for(const [name,n] of Object.entries(s[k]||{}))total[k][name]=(total[k][name]||0)+(Number(n)||0)}return total}
 function breakdown(title,map,labels){const entries=Object.entries(map||{}).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>Number(x[1])||0));return '<div class="breakdown"><h3>'+safe(title)+'</h3>'+(entries.length?entries.map(([k,v])=>'<div class="metric"><span>'+safe(labels[k]||k)+'</span><div class="meter"><i style="width:'+Math.min(100,Math.max(0,(Number(v)||0)/max*100))+'%"></i></div><b>'+num(v)+'</b></div>').join(''):'<p class="muted">데이터 없음</p>')+'</div>'}
