@@ -47,7 +47,7 @@ function setupInquiry(){
     finally{busy=false;btn.disabled=false}
   },true);
 }
-const consentKey='terracle-analytics-consent-v1',sessionKey='terracle-analytics-session-v1',sourceKey='terracle-analytics-source-v1';
+const consentKey='terracle-analytics-consent-v2',sessionKey='terracle-analytics-session-v1',sourceKey='terracle-analytics-source-v1';
 const get=(store,key)=>{try{return store.getItem(key)}catch{return null}};
 const put=(store,key,value)=>{try{store.setItem(key,value)}catch{}};
 let memoryChoice=null,sessionId='',initialSource='',sentPage=false;
@@ -57,8 +57,8 @@ function sourceCategory(){
   try{const u=new URL(document.referrer),h=u.hostname.toLowerCase();if(h===location.hostname||/(^|\.)terracle\.im$/.test(h))return 'direct';if(/(^|\.)(google\.[a-z.]+|naver\.com|daum\.net|bing\.com|duckduckgo\.com|baidu\.com|yahoo\.com)$/.test(h))return 'search';if(/(^|\.)(linkedin\.com|youtube\.com|facebook\.com|instagram\.com|x\.com|twitter\.com|t\.co|kakao\.com)$/.test(h))return 'social';return 'referral'}catch{return 'direct'}
 }
 function deviceCategory(){const ua=navigator.userAgent||'';return /iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|iPhone|Android/i.test(ua)?'mobile':'desktop'}
-function choice(){return memoryChoice||get(localStorage,consentKey)}
-function canTrack(){return features.analytics&&!doNotTrack()&&choice()!=='no'}
+function choice(){return memoryChoice||get(localStorage,consentKey)||(get(localStorage,'terracle-analytics-consent-v1')==='no'?'no':null)}
+function canTrack(){return features.analytics&&!doNotTrack()&&choice()==='yes'}
 const visitorKey='terracle-analytics-visitor-v2',activityKey='terracle-analytics-activity-v2';
 function trackingIds(){
  if(choice()!=='yes')return {};
@@ -67,10 +67,10 @@ function trackingIds(){
  if(!session||now-session.last>1800000)session={id:crypto.randomUUID(),last:now};session.last=now;put(sessionStorage,activityKey,JSON.stringify(session));return {visitor:v,session:session.id};
 }
 async function record(event){
-  if(!store||!canTrack())return;
-  try{const id=crypto.randomUUID(),data={event,page,lang,device:deviceCategory(),source:sourceCategory()};const ids=trackingIds();try{await write('anonymousVisits',id,{...data,...ids})}catch(e){if(e?.code==='permission-denied'&&ids.visitor)await write('anonymousVisits',id,data);else throw e}}catch(e){console.warn('Terracle statistics write failed:',e?.code||'connection-error')}
+  if(!store||!canTrack())return false;
+  try{const id=crypto.randomUUID(),data={event,page,lang,device:deviceCategory(),source:sourceCategory()};const ids=trackingIds();try{await write('anonymousVisits',id,{...data,...ids})}catch(e){if(e?.code==='permission-denied'&&ids.visitor){console.warn('Terracle visitor fields rejected: check published Firestore rules');await write('anonymousVisits',id,data);return false}else throw e}return true}catch(e){console.warn('Terracle statistics write failed:',e?.code||'connection-error');return false}
 }
-function pageView(){if(canTrack()&&!sentPage){sentPage=true;void record('page_view')}}
+function pageView(){if(canTrack()&&!sentPage){sentPage=true;void record('page_view').then(ok=>{if(!ok)sentPage=false})}}
 function banner(){
   if(!features.analytics||doNotTrack()||document.getElementById('tc-analytics-consent'))return;
   const box=document.createElement('aside');box.id='tc-analytics-consent';box.setAttribute('role','region');box.setAttribute('aria-label',content.settings);box.dataset.noTranslate='true';
