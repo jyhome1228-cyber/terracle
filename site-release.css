@@ -101,3 +101,66 @@
     white-space:normal!important;
   }
 }
+
+/* 2026-12-17: additional mobile examples — monomer intro, CEO list and news. */
+@media (max-width:800px){
+  html[lang="ko"] body #app #terracleUnifiedMain #product .tc-mono-head .tu-body{
+    text-wrap:balance!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    line-height:1.65!important;
+    max-width:100%!important;
+  }
+
+  /* The request lines are a real enumeration. Do not carry the desktop
+     hanging indent into inline mobile prose. Retain the original punctuation. */
+  html[lang="ko"] body #app .tc-about .tc-about-ceo__grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-ceo__grid p{
+    line-height:1.68!important;
+    margin:0 0 18px!important;
+    text-wrap:pretty!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-ceo__grid p:last-child{
+    margin-bottom:0!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-ceo__grid .tc-about-request-line{
+    display:block!important;
+    padding:0!important;
+    margin:4px 0 0!important;
+    text-indent:0!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    text-wrap:pretty!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-ceo__grid p:has(>.tc-about-request-line)>.tc-about-sentence{
+    display:block!important;
+    margin-bottom:5px!important;
+  }
+
+  /* News cards are short prose, not desktop sentence-by-sentence columns. */
+  html[lang="ko"] body #app :is(.tc-native-news,.terracle-home-news)
+    :is(.tn-card__summary,.terracle-home-news__content p,.tn-article__lead p,.tn-article__body p){
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    line-height:1.65!important;
+  }
+  html[lang="ko"] body #app :is(.tc-native-news,.terracle-home-news)
+    :is(.tn-card__summary,.terracle-home-news__content p,.tn-article__lead p,.tn-article__body p) br{
+    display:none!important;
+  }
+  html[lang="ko"] body #app :is(.tc-native-news .tn-card h3,.terracle-home-news__content h3){
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    text-wrap:balance!important;
+    line-height:1.45!important;
+  }
+  html[lang="ko"] body #app .tc-native-news .tn-card__summary{
+    margin:10px 0 16px!important;
+  }
+}
