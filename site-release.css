@@ -164,3 +164,43 @@
     margin:10px 0 16px!important;
   }
 }
+
+/* 2026-12-17: sentence-aware mobile prose — natural wrapping inside a complete sentence. */
+@media(max-width:800px){
+  html[lang="ko"] body #app .tc-mobile-prose-v4 {
+    white-space:normal!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    text-align:start!important;
+  }
+  html[lang="ko"] body #app .tc-mobile-prose-v4 .tc-mobile-sentence {
+    display:block!important;
+    max-width:100%;
+    min-width:0;
+    margin:0!important;
+    padding:0!important;
+    text-indent:0!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    /* Native balancing avoids a one-word final line without fixed line lengths. */
+    text-wrap:pretty;
+    text-wrap:balance;
+  }
+  html[lang="ko"] body #app .tc-mobile-prose-v4 .tc-mobile-sentence + .tc-mobile-sentence {
+    margin-top:.2em!important;
+  }
+  html[lang="ko"] body #app .tc-mobile-prose-v4 .tc-mobile-phrase {
+    display:inline!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+  }
+  html[lang="ko"] body #app #terracleUnifiedMain .tc-home-research-note {
+    text-wrap:balance!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    white-space:normal!important;
+    line-height:1.6!important;
+  }
+}

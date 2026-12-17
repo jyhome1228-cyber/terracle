@@ -90,7 +90,7 @@
 <link rel="stylesheet" href="./assets/localized-typography.css?v=1">
 <link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
 <style id="terracle-entry-motion-20261214">.terracle-intro[hidden]{display:none!important}.terracle-intro{background:#030607;pointer-events:none;transition:opacity .28s ease,visibility .28s}.terracle-intro__symbol{width:clamp(76px,10vw,112px);animation:tc-entry-mark .48s cubic-bezier(.22,1,.36,1) both;filter:none}.terracle-intro__mark{background:#fff}@keyframes tc-entry-mark{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.terracle-intro{display:none!important}}</style>
-<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap3">
+<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap4">
 <style id="terracle-header-type-20261215">
 /* Increase the top-level navigation and language selector by exactly one point. */
 .header .lang-trigger,.header .lang-menu a{font-size:calc(14px + 1pt)}
@@ -691,15 +691,14 @@
 })();
 </script>
 <script type="module" src="./assets/terracle-public.js?v=7"></script>
-<script id="tc-mobile-prose-reflow-v3">
+<script id="tc-mobile-prose-reflow-v4">
 (function(){
   'use strict';
   const app=document.getElementById('app');
-  const locale=new URLSearchParams(location.search).get('lang')||'ko';
-  if(!app||locale!=='ko')return;
+  if(!app||(new URLSearchParams(location.search).get('lang')||'ko')!=='ko')return;
   const mobile=matchMedia('(max-width:800px)');
   const selector=[
-    '#terracleUnifiedMain :is(.tu-body,.td-body,.tc-eco-panel-caption p,.td-mobile-details p)',
+    '#terracleUnifiedMain :is(.tu-body,.td-body,.tc-eco-panel-caption p,.td-mobile-details p,.tc-home-research-note)',
     '#teracleDepolySection .td-title',
     '.tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-qa__answer) p',
     '.tc-about .tc-about-business__statement',
@@ -710,36 +709,83 @@
     '.tc-native-news :is(.tn-card__summary,.tn-article__lead p,.tn-article__body p)',
     '.terracle-home-news__content p'
   ].join(',');
-  // Replace only editorial BRs with literal spaces on phones. Remember original
-  // elements so rotating a phone or widening the window restores desktop copy.
-  const replaced=new Map();
+  const plainSpan='.tc-why-sentence,.tc-about-sentence,.trf-nowrap';
+  const phrasePattern=/[가-힣]{1,7}\s+수(?:는|도)?\s+(?:있[가-힣]*|없[가-힣]*)|폐쇄형\s+순환\s+재활용\s+시스템|고순도\s+재생\s+원료|해중합\s+기술(?:입니다|을|이|은|로)?|양산\s+플랜트\s+적용\s+여부|저온·상압\s+조건|적용\s+분야|카본\s+도핑|Drop-in\s+타입|Black\s+TiO₂(?:-X)?/giu;
+  const records=new Map();
   let pending=false;
+  function normalize(text){return text.replace(/\s+/g,' ').trim();}
+  function sentences(text){
+    const parts=[];let start=0;
+    for(const match of text.matchAll(/[.!?。](?:["'”’」])?\s+(?=[가-힣A-Za-z0-9‘“「])/gu)){
+      const end=match.index+match[0].length;
+      // Do not split numbered headings such as 1. or short initials.
+      const candidate=text.slice(start,end).trim();
+      if(/^(?:\d+|[A-Z])\.$/.test(candidate))continue;
+      if(candidate)parts.push(candidate);
+      start=end;
+    }
+    if(text.slice(start).trim())parts.push(text.slice(start).trim());
+    return parts;
+  }
+  function appendPhrases(target,text){
+    let start=0;
+    for(const match of text.matchAll(phrasePattern)){
+      if(match.index>start)target.append(document.createTextNode(text.slice(start,match.index)));
+      const phrase=document.createElement('span');phrase.className='tc-mobile-phrase';phrase.textContent=match[0];target.append(phrase);
+      start=match.index+match[0].length;
+    }
+    if(start<text.length)target.append(document.createTextNode(text.slice(start)));
+  }
+  function render(block){
+    const original=[...block.childNodes];
+    const copy=block.cloneNode(true);
+    copy.querySelectorAll('br').forEach(br=>br.replaceWith(document.createTextNode(' ')));
+    const source=normalize(copy.textContent);
+    if(!source||!/[가-힣]/.test(source))return;
+    const plain=[...copy.querySelectorAll('*')].every(el=>el.matches('span')&&el.matches(plainSpan));
+    const requestList=!!copy.querySelector('.tc-about-request-line');
+    const isHeading=block.matches('h1,h2,h3,h4,.tc-about-business__statement');
+    // Preserve meaningful lists, links and emphasis; only plain editorial text
+    // is grouped into sentences. Desktop retains its original markup.
+    if(plain&&!requestList&&!isHeading){
+      const fragment=document.createDocumentFragment();
+      sentences(source).forEach((sentence,index)=>{
+        if(index)fragment.append(document.createTextNode(' '));
+        const line=document.createElement('span');line.className='tc-mobile-sentence';
+        appendPhrases(line,sentence);fragment.append(line);
+      });
+      block.replaceChildren(fragment);
+    }else if(block.querySelector('br')){
+      block.replaceChildren(...copy.childNodes);
+    }else{return;}
+    block.classList.add('tc-mobile-prose-v4');
+    records.set(block,{original,rendered:normalize(block.textContent)});
+  }
   function apply(){
     pending=false;
     if(!mobile.matches){
-      replaced.forEach((br,space)=>{if(space.isConnected)space.replaceWith(br);});
-      replaced.clear();
-      app.removeAttribute('data-mobile-prose');
-      return;
-    }
-    replaced.forEach((br,space)=>{if(!space.isConnected)replaced.delete(space);});
-    app.querySelectorAll(selector).forEach(block=>{
-      block.querySelectorAll('br').forEach(br=>{
-        // Leave intentionally empty paragraph separators intact.
-        const prev=br.previousSibling,next=br.nextSibling;
-        if(prev?.nodeName==='BR'||next?.nodeName==='BR')return;
-        const space=document.createTextNode(' ');
-        replaced.set(space,br);
-        br.replaceWith(space);
+      records.forEach((record,block)=>{
+        if(block.isConnected&&normalize(block.textContent)===record.rendered){
+          block.replaceChildren(...record.original);
+          block.classList.remove('tc-mobile-prose-v4');
+        }
       });
+      records.clear();app.removeAttribute('data-mobile-prose');return;
+    }
+    records.forEach((record,block)=>{
+      if(!block.isConnected)records.delete(block);
+      else if(normalize(block.textContent)!==record.rendered){
+        records.delete(block);block.classList.remove('tc-mobile-prose-v4');
+      }
     });
-    app.setAttribute('data-mobile-prose','v3');
+    app.querySelectorAll(selector).forEach(block=>{if(!records.has(block))render(block);});
+    app.setAttribute('data-mobile-prose','v4');
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
   apply();
   if(mobile.addEventListener)mobile.addEventListener('change',schedule);
   else if(mobile.addListener)mobile.addListener(schedule);
-  new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
+  new MutationObserver(schedule).observe(app,{childList:true,subtree:true,characterData:true});
   window.addEventListener('pageshow',schedule);
 })();
 </script>
