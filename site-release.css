@@ -27,3 +27,77 @@
  html[lang="ko"] #app .tc-about .tc-about-ceo__grid>div{min-width:0}
  html[lang="ko"] #app .tc-about :is(.tc-about-vision,.tc-about-ceo) h2{margin-bottom:28px!important}
 }
+
+/* 2026-12-17: mobile editorial flow. Keep desktop line breaks and original copy. */
+@media (max-width:800px){
+  /* Home and Technology: reflow prose inside the actual available column. */
+  html[lang="ko"] body #app #terracleUnifiedMain
+    :is(.tu-body,.td-body,.tc-eco-panel-caption p,.td-mobile-details p){
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+    white-space:normal!important;text-wrap:pretty!important;line-height:1.65!important;
+  }
+  html[lang="ko"] body #app #terracleUnifiedMain
+    :is(.tu-body,.td-body,.tc-eco-panel-caption p,.td-mobile-details p) br{
+    display:none!important;
+  }
+  html[lang="ko"] body #app #terracleUnifiedMain #teracleDepolySection .td-title{
+    word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance!important;
+  }
+  html[lang="ko"] body #app #terracleUnifiedMain #teracleDepolySection .td-title br{
+    display:none!important;
+  }
+
+  /* About: keep real paragraph boundaries, not desktop clause-by-clause breaks. */
+  html[lang="ko"] body #app .tc-about
+    :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-qa__answer,.tc-why-editorial-left) p{
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+    white-space:normal!important;text-wrap:pretty!important;line-height:1.68!important;
+  }
+  html[lang="ko"] body #app .tc-about
+    :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-qa__answer,.tc-why-editorial-left) p br,
+  html[lang="ko"] body #app .tc-about .tc-about-business__statement br{
+    display:none!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-business__statement{
+    text-wrap:balance!important;word-break:keep-all!important;overflow-wrap:break-word!important;
+  }
+  html[lang="ko"] body #app .tc-about .tc-about-feature__body .tc-why-sentence{
+    display:inline!important;white-space:normal!important;
+  }
+
+  /* Recycled Monomer / Black TiO2 / Service / Meeting */
+  html[lang="ko"] body #app
+    :is(.tc-product-detail,.tc-black-page,.tc-service-page,.terracle-booking-section)
+    :is(.tc-black-copy>p,.tc-product-copy p,.tc-product-details p,.tc-service-copy p,.tc-service-cert__content>p,.terracle-calendar-tools p,.terracle-booking-note p,.terracle-time-item p,.terracle-calendar-label p,.terracle-booking-desc){
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+    white-space:normal!important;text-wrap:pretty!important;line-height:1.65!important;
+  }
+  html[lang="ko"] body #app
+    :is(.tc-product-detail,.tc-black-page,.tc-service-page,.terracle-booking-section)
+    :is(.tc-black-copy>p,.tc-product-copy p,.tc-product-details p,.tc-service-copy p,.tc-service-cert__content>p,.terracle-calendar-tools p,.terracle-booking-note p,.terracle-time-item p,.terracle-calendar-label p,.terracle-booking-desc) br{
+    display:none!important;
+  }
+  html[lang="ko"] body #app .terracle-booking-section
+    :is(.terracle-calendar-tools p,.terracle-booking-note p,.terracle-calendar-label p){
+    text-wrap:balance!important;
+  }
+  body #app .tc-service-page .tc-service-cta__inner :is(h2,p){
+    word-break:normal!important;overflow-wrap:break-word!important;
+    white-space:normal!important;text-wrap:balance!important;
+  }
+
+  /* Careers injects its own styles later. Keep the override more specific. */
+  html[lang="ko"] body #app #terracleRecruitFinal
+    :is(.trf-copy,.trf-panel-desc,.trf-join-body p){
+    word-break:keep-all!important;overflow-wrap:break-word!important;
+    white-space:normal!important;text-wrap:pretty!important;line-height:1.68!important;
+  }
+  html[lang="ko"] body #app #terracleRecruitFinal
+    :is(.trf-copy,.trf-panel-desc,.trf-join-body p) br{
+    display:none!important;
+  }
+  html[lang="ko"] body #app #terracleRecruitFinal
+    :is(.trf-copy,.trf-panel-desc,.trf-join-body p) .trf-nowrap{
+    white-space:normal!important;
+  }
+}
