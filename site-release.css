@@ -204,3 +204,40 @@
     line-height:1.6!important;
   }
 }
+
+/* 2026-12-17: all recruitment sections and meeting hero, mobile only. */
+@media(max-width:800px){
+  html[lang="ko"] body #app #terracleRecruitFinal
+    :is(.trf-intro-section,.trf-mv,.trf-values,.trf-join,.trf-work,.trf-journey,.trf-apply) p:not(.trf-eyebrow,.trf-join-kicker){
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    line-height:1.68!important;
+  }
+  html[lang="ko"] body #app #terracleRecruitFinal .tc-mobile-prose-v4 .tc-mobile-sentence{
+    text-wrap:balance!important;
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+  }
+  html[lang="ko"] body #app #terracleRecruitFinal :is(.trf-rule h3,.trf-work-card h3,.trf-value-title){
+    word-break:keep-all!important;
+    overflow-wrap:break-word!important;
+    text-wrap:balance!important;
+  }
+  body #app .terracle-booking-hero .terracle-booking-desc{
+    text-align:center!important;
+    text-wrap:balance!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+    line-height:1.6!important;
+    max-width:100%!important;
+  }
+  body #app .terracle-booking-hero .terracle-booking-desc .tc-mobile-sentence{
+    text-align:center!important;
+    text-wrap:balance!important;
+  }
+  body #app .terracle-booking-hero .terracle-booking-desc .tc-mobile-phrase{
+    white-space:nowrap!important;
+  }
+}
