@@ -90,7 +90,7 @@
 <link rel="stylesheet" href="./assets/localized-typography.css?v=1">
 <link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
 <style id="terracle-entry-motion-20261214">.terracle-intro[hidden]{display:none!important}.terracle-intro{background:#030607;pointer-events:none;transition:opacity .28s ease,visibility .28s}.terracle-intro__symbol{width:clamp(76px,10vw,112px);animation:tc-entry-mark .48s cubic-bezier(.22,1,.36,1) both;filter:none}.terracle-intro__mark{background:#fff}@keyframes tc-entry-mark{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.terracle-intro{display:none!important}}</style>
-<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap2">
+<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap3">
 <style id="terracle-header-type-20261215">
 /* Increase the top-level navigation and language selector by exactly one point. */
 .header .lang-trigger,.header .lang-menu a{font-size:calc(14px + 1pt)}
@@ -691,5 +691,57 @@
 })();
 </script>
 <script type="module" src="./assets/terracle-public.js?v=7"></script>
+<script id="tc-mobile-prose-reflow-v3">
+(function(){
+  'use strict';
+  const app=document.getElementById('app');
+  const locale=new URLSearchParams(location.search).get('lang')||'ko';
+  if(!app||locale!=='ko')return;
+  const mobile=matchMedia('(max-width:800px)');
+  const selector=[
+    '#terracleUnifiedMain :is(.tu-body,.td-body,.tc-eco-panel-caption p,.td-mobile-details p)',
+    '#teracleDepolySection .td-title',
+    '.tc-about :is(.tc-about-two-col,.tc-about-feature__body,.tc-about-vision__prose,.tc-about-ceo__grid,.tc-about-qa__answer) p',
+    '.tc-about .tc-about-business__statement',
+    '.tc-product-detail :is(.tc-black-copy>p,.tc-product-copy p,.tc-product-details p)',
+    '.tc-service-page :is(.tc-service-copy p,.tc-service-cert__content>p)',
+    '.terracle-booking-section :is(.terracle-calendar-tools p,.terracle-booking-note p,.terracle-time-item p,.terracle-calendar-label p,.terracle-booking-desc)',
+    '#terracleRecruitFinal :is(.trf-copy,.trf-panel-desc,.trf-join-body p)',
+    '.tc-native-news :is(.tn-card__summary,.tn-article__lead p,.tn-article__body p)',
+    '.terracle-home-news__content p'
+  ].join(',');
+  // Replace only editorial BRs with literal spaces on phones. Remember original
+  // elements so rotating a phone or widening the window restores desktop copy.
+  const replaced=new Map();
+  let pending=false;
+  function apply(){
+    pending=false;
+    if(!mobile.matches){
+      replaced.forEach((br,space)=>{if(space.isConnected)space.replaceWith(br);});
+      replaced.clear();
+      app.removeAttribute('data-mobile-prose');
+      return;
+    }
+    replaced.forEach((br,space)=>{if(!space.isConnected)replaced.delete(space);});
+    app.querySelectorAll(selector).forEach(block=>{
+      block.querySelectorAll('br').forEach(br=>{
+        // Leave intentionally empty paragraph separators intact.
+        const prev=br.previousSibling,next=br.nextSibling;
+        if(prev?.nodeName==='BR'||next?.nodeName==='BR')return;
+        const space=document.createTextNode(' ');
+        replaced.set(space,br);
+        br.replaceWith(space);
+      });
+    });
+    app.setAttribute('data-mobile-prose','v3');
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
+  apply();
+  if(mobile.addEventListener)mobile.addEventListener('change',schedule);
+  else if(mobile.addListener)mobile.addListener(schedule);
+  new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
+  window.addEventListener('pageshow',schedule);
+})();
+</script>
 </body>
 </html>
