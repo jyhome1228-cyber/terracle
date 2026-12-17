@@ -90,7 +90,7 @@
 <link rel="stylesheet" href="./assets/localized-typography.css?v=1">
 <link rel="stylesheet" href="./assets/waste-process-motion.css?v=1">
 <style id="terracle-entry-motion-20261214">.terracle-intro[hidden]{display:none!important}.terracle-intro{background:#030607;pointer-events:none;transition:opacity .28s ease,visibility .28s}.terracle-intro__symbol{width:clamp(76px,10vw,112px);animation:tc-entry-mark .48s cubic-bezier(.22,1,.36,1) both;filter:none}.terracle-intro__mark{background:#fff}@keyframes tc-entry-mark{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.terracle-intro{display:none!important}}</style>
-<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap5">
+<link rel="stylesheet" href="./site-release.css?v=20261217-mobile-wrap6">
 <style id="terracle-header-type-20261215">
 /* Increase the top-level navigation and language selector by exactly one point. */
 .header .lang-trigger,.header .lang-menu a{font-size:calc(14px + 1pt)}
@@ -691,7 +691,7 @@
 })();
 </script>
 <script type="module" src="./assets/terracle-public.js?v=7"></script>
-<script id="tc-mobile-prose-reflow-v5">
+<script id="tc-mobile-prose-reflow-v6">
 (function(){
   'use strict';
   const app=document.getElementById('app');
@@ -711,7 +711,7 @@
     '.terracle-home-news__content p'
   ].join(',');
   const plainSpan='.tc-why-sentence,.tc-about-sentence,.trf-nowrap';
-  const phrasePattern=/[가-힣]{1,7}\s+수(?:는|도)?\s+(?:있[가-힣]*|없[가-힣]*)|폐쇄형\s+순환\s+재활용\s+시스템|고순도\s+재생\s+원료|해중합\s+기술(?:입니다|을|이|은|로)?|양산\s+플랜트\s+적용\s+여부|저온·상압\s+조건[가-힣]*|연구·개발[가-힣]*|Google\s+Meet|핵심\s+가치[가-힣]*|팀\s+내\s+조율[가-힣]*|의사결정[가-힣]*을\s+위한|적용\s+분야|카본\s+도핑|Drop-in\s+타입|Black\s+TiO₂(?:-X)?/giu;
+  const phrasePattern=/[가-힣]{1,7}\s+수(?:는|도)?\s+(?:있[가-힣]*|없[가-힣]*)|폐쇄형\s+순환\s+재활용\s+시스템|고순도\s+재생\s+원료|해중합\s+기술(?:입니다|을|이|은|로)?|양산\s+플랜트\s+적용\s+여부|저온·상압\s+조건[가-힣]*|연구·개발[가-힣]*|원료와\s+제조\s+방법이|모두\s+다른\s+방법이\s+필요하며|세계가\s+기억할|Google\s+Meet|핵심\s+가치[가-힣]*|팀\s+내\s+조율[가-힣]*|의사결정[가-힣]*을\s+위한|적용\s+분야|카본\s+도핑|Drop-in\s+타입|Black\s+TiO₂(?:-X)?/giu;
   const records=new Map();
   let pending=false;
   function normalize(text){return text.replace(/\s+/g,' ').trim();}
@@ -780,7 +780,7 @@
       }
     });
     app.querySelectorAll(selector).forEach(block=>{if(!records.has(block))render(block);});
-    app.setAttribute('data-mobile-prose','v5');
+    app.setAttribute('data-mobile-prose','v6');
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
   apply();
