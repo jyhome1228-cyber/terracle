@@ -4,7 +4,7 @@ const pages={"ko":{"home":["폐 PET 화학적 재활용 기업 | 테라클 Terra
 const base="https://terracle.im/",org={"@type":"Organization","@id":"https://terracle.im/#organization","name":"Terracle","alternateName":"테라클","url":"https://terracle.im/","logo":"https://terracle.im/symbol.svg","email":"info@terracle.im","telephone":"+82-32-710-2891","description":"테라클은 폐 PET, 의류·폐섬유, 복합·유색·오염 플라스틱을 해중합해 재생 단량체로 전환하는 화학적 재활용 기업입니다."},site={"@type":"WebSite","@id":"https://terracle.im/#website","url":"https://terracle.im/","name":"Terracle","publisher":{"@id":"https://terracle.im/#organization"},"inLanguage":["ko","en","zh-CN"]};
 const params=new URLSearchParams(location.search),lang=['en','zh'].includes(params.get('lang'))?params.get('lang'):'ko',page=pages[lang][params.get('page')]?params.get('page'):'home';
 const article=page==='news'&&params.has('article');
-const urlFor=(locale)=>{const u=new URL(base);if(page!=='home')u.searchParams.set('page',page);if(article)u.searchParams.set('article',params.get('article'));if(locale!=='ko')u.searchParams.set('lang',locale);return u.href;};
+const urlFor=(locale)=>{if(page==='home'&&locale!=='ko')return new URL(locale+'/',base).href;const u=new URL(base);if(page!=='home')u.searchParams.set('page',page);if(article)u.searchParams.set('article',params.get('article'));if(locale!=='ko')u.searchParams.set('lang',locale);return u.href;};
 const canonical=urlFor(lang),localeCode={ko:'ko',en:'en',zh:'zh-CN'},ogLocale={ko:'ko_KR',en:'en_US',zh:'zh_CN'};
 function meta(key,value,prop=false){const attr=prop?'property':'name';let e=document.head.querySelector('meta['+attr+'="'+key+'"]');if(!e){e=document.createElement('meta');e.setAttribute(attr,key);document.head.append(e);}if(e.content!==value)e.content=value;}
 function apply(){

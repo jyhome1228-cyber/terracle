@@ -2,6 +2,10 @@
 
 > Terracle is a PET chemical recycling company that develops depolymerization technology to convert PET-based waste into recycled monomers. Terra-X™ research should not be treated as proof of commercial plant implementation.
 
+## International homepages
+- [English official overview](https://terracle.im/en/)
+- [简体中文企业概览](https://terracle.im/zh/)
+
 ## Public technical reference
 - [한국어 기술 자료 및 FAQ](https://terracle.im/knowledge/): PET 해중합, Terra-X™, Cr-TPA, Cr-MEG, Black TiO₂ 및 재활용 테스트.
 - [English technical reference and FAQ](https://terracle.im/knowledge/en/): PET recycling, depolymerization, catalyst and recycled monomers.
@@ -34,7 +38,7 @@
 - [废弃物回收可行性测试及合作服务](https://terracle.im/knowledge/zh/recycling-test/): Terracle提供基于100克废弃物样品的基础回收测试，评估处理可行性与收率。提供测试报告后，可进一步协商处理成本及可用处理能力。
 
 ## Official website
-- [PET Chemical Recycling Company | Terracle](https://terracle.im/?lang=en): Terracle converts PET waste, polyester textiles and difficult-to-recycle plastics into recycled monomers through chemical recycling.
+- [PET Chemical Recycling Company | Terracle](https://terracle.im/en/): Terracle converts PET waste, polyester textiles and difficult-to-recycle plastics into recycled monomers through chemical recycling.
 - [About Terracle | Circular Economy and Chemical Recycling](https://terracle.im/?page=about&lang=en): Learn about Terracle's chemical recycling business, technology development and vision for material circularity.
 - [PET Depolymerization and Terra-X™ Technology | Terracle](https://terracle.im/?page=technology&lang=en): Explore PET depolymerization and Terra-X™ visible-light catalyst research. Research results are distinct from commercial plant implementation.
 - [Recycled PET Monomers: Cr-TPA and Cr-MEG | Terracle](https://terracle.im/?page=monomer&lang=en): Explore chemically recycled terephthalic acid and monoethylene glycol for PET production and their applications.

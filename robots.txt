@@ -6,3 +6,5 @@ User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://terracle.im/sitemap.xml
+Sitemap: https://terracle.im/sitemap-en.xml
+Sitemap: https://terracle.im/sitemap-zh.xml

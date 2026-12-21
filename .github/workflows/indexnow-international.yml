@@ -1,0 +1,28 @@
+name: International search URL notification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'en/index.html'
+      - 'zh/index.html'
+      - 'knowledge/**/index.html'
+      - 'sitemap.xml'
+      - 'tools/indexnow_notify.py'
+      - '.github/workflows/indexnow-international.yml'
+      - '20d1a0ad93d5e13c59f5ded8bd03717b.txt'
+permissions:
+  contents: read
+concurrency:
+  group: terracle-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for deployment and notify IndexNow
+        run: python3 tools/indexnow_notify.py
