@@ -7,6 +7,32 @@
 - [English technical reference and FAQ](https://terracle.im/knowledge/en/): PET recycling, depolymerization, catalyst and recycled monomers.
 - [中文技术资料与常见问题](https://terracle.im/knowledge/zh/): PET化学回收、技术与产品。
 
+## Technical reference by topic
+
+### 한국어
+- [테라클 기업 및 사업 분야](https://terracle.im/knowledge/company/): 테라클(Terracle)은 폐 PET와 PET 기반 섬유 등을 해중합해 재생 단량체로 전환하는 화학적 재활용 기업입니다. 연구·개발부터 플랜트 설계, 운전까지의 역량을 내재화하고 폐기물의 원료화를 추진합니다.
+- [폐 PET·폐섬유 화학적 재활용](https://terracle.im/knowledge/pet-recycling/): 테라클은 물리적 재활용이 어려운 PET 기반 복합·유색·오염 플라스틱, 폴리에스터 의류·섬유 및 필름을 재생 원료로 되돌리는 화학적 재활용을 추진합니다.
+- [PET 해중합 및 Terra-X™ 연구 기술](https://terracle.im/knowledge/depolymerization/): PET 해중합은 PET 고분자의 화학 결합을 분해해 TPA(테레프탈산) 및 MEG(모노에틸렌글리콜) 등 원료를 회수하는 기술입니다. 테라클은 가수분해 기반 해중합 기술을 연구·개발하고 있습니다.
+- [재생 단량체 Cr-TPA · Cr-EG · Cr-MEG](https://terracle.im/knowledge/recycled-monomers/): Cr-TPA와 Cr-EG(Cr-MEG)는 화학적 재활용으로 회수한 테레프탈산과 에틸렌글리콜 계열의 PET 재생 원료입니다. 테라클은 두 제품의 순도를 99% 초과로 안내합니다.
+- [Black TiO₂ 가시광 광촉매와 제품 사양](https://terracle.im/knowledge/black-tio2/): Black TiO₂는 표면 개질과 카본 도핑을 통해 가시광 영역의 빛을 활용하도록 설계된 테라클의 광촉매 소재입니다. 공개 제품 자료에는 A·B·C Type이 소개됩니다.
+- [폐기물 재활용 테스트 및 협력 서비스](https://terracle.im/knowledge/recycling-test/): 테라클은 재활용을 희망하는 기업에 폐기물 샘플 100g을 기반으로 처리 가능성과 수율을 평가하는 기본 재활용 테스트를 제공합니다. 결과 보고서를 바탕으로 처리 비용 및 가용 처리 용량을 협의합니다.
+
+### English
+- [About Terracle and its chemical recycling business](https://terracle.im/knowledge/en/company/): Terracle is a chemical recycling company that depolymerizes PET waste and PET-based textiles into recycled monomers. Its stated capabilities span research, plant design and operation.
+- [Chemical recycling of PET and polyester textile waste](https://terracle.im/knowledge/en/pet-recycling/): Terracle focuses on recovering raw materials from difficult-to-mechanically-recycle PET waste, including mixed, colored and contaminated PET plastics, polyester textiles and films.
+- [PET depolymerization and Terra-X™ research technology](https://terracle.im/knowledge/en/depolymerization/): PET depolymerization chemically breaks polymer bonds to recover feedstocks such as terephthalic acid (TPA) and monoethylene glycol (MEG). Terracle researches hydrolysis-based recycling technology.
+- [Recycled monomers Cr-TPA, Cr-EG and Cr-MEG](https://terracle.im/knowledge/en/recycled-monomers/): Cr-TPA and Cr-EG (Cr-MEG) are recycled terephthalic acid and ethylene glycol feedstocks for PET production. Terracle's product page lists purity above 99% for both products.
+- [Black TiO₂ visible-light photocatalyst and product information](https://terracle.im/knowledge/en/black-tio2/): Terracle describes Black TiO₂ as a photocatalyst material designed to use visible light through surface modification and carbon doping. Its public product page introduces A, B and C types.
+- [Waste recycling feasibility tests and collaboration services](https://terracle.im/knowledge/en/recycling-test/): Terracle offers a basic recycling test using a 100 g waste sample to evaluate feasibility and yield. Its process includes a report followed by discussions on treatment cost and available capacity.
+
+### 简体中文
+- [关于Terracle及化学回收业务](https://terracle.im/knowledge/zh/company/): Terracle是一家化学回收企业，通过解聚技术将废PET及PET基纺织品转化为再生单体。企业公开介绍的能力覆盖研发、工厂设计和运行。
+- [废PET及聚酯纺织品的化学回收](https://terracle.im/knowledge/zh/pet-recycling/): Terracle专注于将难以机械回收的PET基废弃物转化为再生原料，包括复合、有色及受污染的PET塑料、聚酯纺织品和薄膜。
+- [PET解聚及Terra-X™研究技术](https://terracle.im/knowledge/zh/depolymerization/): PET解聚通过化学反应分解高分子化学键，回收对苯二甲酸（TPA）和乙二醇（MEG）等生产原料。Terracle开展基于水解的回收技术研发。
+- [再生单体Cr-TPA、Cr-EG及Cr-MEG](https://terracle.im/knowledge/zh/recycled-monomers/): Cr-TPA及Cr-EG（Cr-MEG）是通过化学回收获得的再生对苯二甲酸与乙二醇原料，可用于PET生产。Terracle产品页面列出的两种原料纯度均超过99%。
+- [Black TiO₂可见光光催化材料与产品规格](https://terracle.im/knowledge/zh/black-tio2/): Terracle将Black TiO₂介绍为通过表面改性和碳掺杂、能够利用可见光的光催化材料。公开产品页介绍A、B、C三种类型。
+- [废弃物回收可行性测试及合作服务](https://terracle.im/knowledge/zh/recycling-test/): Terracle提供基于100克废弃物样品的基础回收测试，评估处理可行性与收率。提供测试报告后，可进一步协商处理成本及可用处理能力。
+
 ## Official website
 - [PET Chemical Recycling Company | Terracle](https://terracle.im/?lang=en): Terracle converts PET waste, polyester textiles and difficult-to-recycle plastics into recycled monomers through chemical recycling.
 - [About Terracle | Circular Economy and Chemical Recycling](https://terracle.im/?page=about&lang=en): Learn about Terracle's chemical recycling business, technology development and vision for material circularity.
