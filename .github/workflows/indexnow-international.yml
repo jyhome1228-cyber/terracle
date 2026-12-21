@@ -4,10 +4,15 @@ on:
   push:
     branches: [main]
     paths:
+      - '*.html'
+      - '*.js'
+      - '*.css'
+      - 'assets/**'
       - 'en/index.html'
       - 'zh/index.html'
       - 'knowledge/**/index.html'
-      - 'sitemap.xml'
+      - 'sitemap*.xml'
+      - 'robots.txt'
       - 'tools/indexnow_notify.py'
       - '.github/workflows/indexnow-international.yml'
       - '20d1a0ad93d5e13c59f5ded8bd03717b.txt'
