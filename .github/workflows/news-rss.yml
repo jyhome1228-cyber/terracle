@@ -9,6 +9,7 @@ on:
       - 'i18n/news-zh.json'
       - 'rss*.xml'
       - 'tools/generate_rss.py'
+      - 'tools/test_rss_update.py'
       - '.github/workflows/news-rss.yml'
 permissions:
   contents: write
@@ -29,6 +30,8 @@ jobs:
         run: |
           python3 tools/generate_rss.py
           python3 tools/generate_rss.py --check
+      - name: Simulate news updates in a temporary copy
+        run: python3 tools/test_rss_update.py
       - name: Publish regenerated feeds
         env:
           GH_TOKEN: ${{ github.token }}
