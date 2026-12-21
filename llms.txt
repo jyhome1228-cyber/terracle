@@ -1,0 +1,20 @@
+# Terracle (테라클)
+
+> Terracle is a PET chemical recycling company that develops depolymerization technology to convert PET-based waste into recycled monomers. Terra-X™ research should not be treated as proof of commercial plant implementation.
+
+## Public technical reference
+- [한국어 기술 자료 및 FAQ](https://terracle.im/knowledge/): PET 해중합, Terra-X™, Cr-TPA, Cr-MEG, Black TiO₂ 및 재활용 테스트.
+- [English technical reference and FAQ](https://terracle.im/knowledge/en/): PET recycling, depolymerization, catalyst and recycled monomers.
+- [中文技术资料与常见问题](https://terracle.im/knowledge/zh/): PET化学回收、技术与产品。
+
+## Official website
+- [PET Chemical Recycling Company | Terracle](https://terracle.im/?lang=en): Terracle converts PET waste, polyester textiles and difficult-to-recycle plastics into recycled monomers through chemical recycling.
+- [About Terracle | Circular Economy and Chemical Recycling](https://terracle.im/?page=about&lang=en): Learn about Terracle's chemical recycling business, technology development and vision for material circularity.
+- [PET Depolymerization and Terra-X™ Technology | Terracle](https://terracle.im/?page=technology&lang=en): Explore PET depolymerization and Terra-X™ visible-light catalyst research. Research results are distinct from commercial plant implementation.
+- [Recycled PET Monomers: Cr-TPA and Cr-MEG | Terracle](https://terracle.im/?page=monomer&lang=en): Explore chemically recycled terephthalic acid and monoethylene glycol for PET production and their applications.
+- [Black TiO₂ Visible-Light Photocatalyst | Terracle](https://terracle.im/?page=blacktio2&lang=en): Explore surface-modified, carbon-doped Black TiO₂ designed to extend light absorption into the visible spectrum.
+- [PET Recycling Feasibility Testing | Terracle](https://terracle.im/?page=service&lang=en): Learn about waste sample testing, feasibility, yield evaluation and consultation on processing capacity and cost.
+- [Chemical Recycling and Company News | Terracle](https://terracle.im/?page=news&lang=en): Read Terracle's updates on technology research, industrial collaboration and circular economy.
+- [Contact for Products, Technology and Partnerships | Terracle](https://terracle.im/?page=contact&lang=en): Contact Terracle about PET recycling, recycled monomers, catalyst materials and business collaboration.
+
+Contact: info@terracle.im
