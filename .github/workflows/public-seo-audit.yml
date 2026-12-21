@@ -68,6 +68,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Wait for homepage optimization and independent sources to be live
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request
+          checks=[('https://terracle.im/','terracle-hero-poster-preload'),('https://terracle.im/knowledge/company/','dataIdx=7692'),('https://terracle.im/knowledge/en/company/','dataIdx=7692'),('https://terracle.im/knowledge/zh/company/','dataIdx=7692')]
+          for attempt in range(10):
+              try:
+                  for url, marker in checks:
+                      req=urllib.request.Request(url,headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=15) as r:
+                          if marker not in r.read().decode('utf-8'): raise ValueError('Not live yet: '+url)
+                  print('Homepage poster preload and 3 localized source references verified live')
+                  break
+              except (OSError,ValueError) as e:
+                  print(e,flush=True)
+                  if attempt==9: raise
+                  time.sleep(15)
+          PY
       - name: Measure home and multilingual technical reference pages (lab)
         run: |
           set -euo pipefail
@@ -85,7 +103,7 @@ jobs:
           for (const file of fs.readdirSync('reports').filter(f=>f.endsWith('.json'))) {
             const r=JSON.parse(fs.readFileSync('reports/'+file));
             if(r.runtimeError){console.log(file, r.runtimeError);process.exitCode=1;continue}
-            console.log(JSON.stringify({file,url:r.finalDisplayedUrl,performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),accessibility:Math.round(r.categories.accessibility.score*100),lcp_ms:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbt_ms:r.audits['total-blocking-time'].numericValue}));
+            console.log(JSON.stringify({file,url:r.finalDisplayedUrl,performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),accessibility:Math.round(r.categories.accessibility.score*100),lcp_ms:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbt_ms:r.audits['total-blocking-time'].numericValue,seo_failures:r.categories.seo.auditRefs.filter(x=>r.audits[x.id]?.score===0).map(x=>x.id)}));
           }
           JS
       - uses: actions/upload-artifact@v4
