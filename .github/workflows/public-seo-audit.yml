@@ -1,0 +1,96 @@
+name: Terracle public SEO and mobile performance audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-seo-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: terracle-public-seo-audit
+  cancel-in-progress: false
+jobs:
+  public-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check declared public URLs and feeds
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit
+          from xml.etree import ElementTree as ET
+          from pathlib import Path
+          import json, concurrent.futures
+          base='https://terracle.im/'
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls=[x.text for x in ET.parse('sitemap.xml').findall('s:url/s:loc',ns)]
+          assert len(set(urls))==len(urls)
+          assert all(urlsplit(u).scheme=='https' and urlsplit(u).hostname=='terracle.im' for u in urls)
+          def check(url):
+              try:
+                  with urlopen(Request(url,headers={'User-Agent':'Terracle-SEO-Healthcheck/1.0'}),timeout=20) as r:
+                      return {'url':url,'status':r.status,'final':r.geturl(),'content_type':r.headers.get('Content-Type','')}
+              except Exception as e:
+                  return {'url':url,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+              results=list(executor.map(check,urls))
+          for r in results:
+              print(r)
+          ok=sum(r.get('status')==200 and urlsplit(r.get('final','')).hostname=='terracle.im' for r in results)
+          print(f'Public sitemap URLs: {ok}/{len(results)} HTTP 200 on terracle.im. Not an index count.')
+          feeds=[]
+          for name in ('rss.xml','rss-en.xml','rss-zh.xml','robots.txt','llms.txt','sitemap.xml'):
+              try:
+                  with urlopen(Request(base+name,headers={'Cache-Control':'no-cache'}),timeout=20) as r:
+                      data=r.read()
+                      entry={'file':name,'status':r.status,'matches_repo':data==Path(name).read_bytes()}
+                      if name.startswith('rss'): entry['items']=len(ET.fromstring(data).findall('channel/item'))
+                      feeds.append(entry)
+              except Exception as e:
+                  feeds.append({'file':name,'error':str(e)})
+          for f in feeds: print(f)
+          Path('public-seo-audit.json').write_text(json.dumps({'public_urls':results,'public_files':feeds},ensure_ascii=False,indent=2))
+          if ok!=len(results) or any(f.get('status')!=200 or not f.get('matches_repo') for f in feeds): raise SystemExit('Public URL/file mismatch; inspect report.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-seo-audit
+          path: public-seo-audit.json
+          if-no-files-found: warn
+  lighthouse-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure home and multilingual technical reference pages (lab)
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          for entry in "home|https://terracle.im/" "knowledge-en|https://terracle.im/knowledge/en/" "knowledge-zh|https://terracle.im/knowledge/zh/"; do
+            name="${entry%%|*}"
+            url="${entry#*|}"
+            npx --yes lighthouse@12.8.2 "$url" --only-categories=performance,seo,accessibility --form-factor=mobile --output=json --output-path="$PWD/reports/$name.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+          done
+      - name: Summarize lab metrics (not real-user CrUX)
+        if: always()
+        run: |
+          node - <<'JS'
+          const fs=require('fs');
+          for (const file of fs.readdirSync('reports').filter(f=>f.endsWith('.json'))) {
+            const r=JSON.parse(fs.readFileSync('reports/'+file));
+            if(r.runtimeError){console.log(file, r.runtimeError);process.exitCode=1;continue}
+            console.log(JSON.stringify({file,url:r.finalDisplayedUrl,performance:Math.round(r.categories.performance.score*100),seo:Math.round(r.categories.seo.score*100),accessibility:Math.round(r.categories.accessibility.score*100),lcp_ms:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbt_ms:r.audits['total-blocking-time'].numericValue}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-lighthouse-lab
+          path: reports/
+          if-no-files-found: warn
