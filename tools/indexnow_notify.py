@@ -77,10 +77,13 @@ def main():
             changed = set(git('diff', '--name-only', before, 'HEAD').decode().splitlines())
             previous = urls(git('show', f'{before}:sitemap.xml')) if 'sitemap.xml' in changed else expected
             removed = previous - expected
-            # Migration run and key changes establish the complete public catalog.
-            if SELF not in changed and KEY+'.txt' not in changed:
+            # Key changes establish the complete public catalog; routine pushes only notify changed URLs.
+            if KEY+'.txt' not in changed:
                 candidates = set(expected - previous)
                 candidates.update(u for u in expected if source_path(u) in changed)
+                news_sources = {'news-data.json', 'i18n/news-en.json', 'i18n/news-zh.json'}
+                if changed & news_sources:
+                    candidates.update(u for u in expected if urlsplit(u).query.startswith('page=news'))
                 # Query routes all share index.html and the same client-side runtime.
                 shared = any(p.startswith('assets/') or ('/' not in p and p.endswith(('.js', '.css'))) for p in changed)
                 if shared:
@@ -101,7 +104,7 @@ def main():
                 deleted = [u for u in pool.map(verify_removed, sorted(removed)) if u]
                 # Verify changed text assets as well, rather than pinging before
                 # the public client-side content update has been deployed.
-                text_assets = [p for p in changed if p.endswith(('.js', '.css')) and (ROOT/p).is_file() and (p.startswith('assets/') or '/' not in p)]
+                text_assets = [p for p in changed if (ROOT/p).is_file() and ((p.endswith(('.js', '.css')) and (p.startswith('assets/') or '/' not in p)) or p in {'news-data.json', 'i18n/news-en.json', 'i18n/news-zh.json'})]
                 def verify_asset(p):
                     if fetch(BASE+quote(p, safe='/')).replace(b'\r\n', b'\n') != (ROOT/p).read_bytes().replace(b'\r\n', b'\n'):
                         raise ValueError(f'Live asset differs from checkout: {p}')

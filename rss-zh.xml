@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Terracle 新闻</title>
+    <link>https://terracle.im/?page=news&amp;lang=zh</link>
+    <description>Terracle企业、化学回收及资源循环相关公开新闻摘要。</description>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 23 Jul 2026 00:00:00 +0900</lastBuildDate>
+    <atom:link href="https://terracle.im/rss-zh.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SK 启动首届 Impact Booster 计划，推动与社会创新企业合作</title>
+      <link>https://terracle.im/?page=news&amp;article=1&amp;lang=zh</link>
+      <description>Terracle 入选首届 SK Impact Booster 九家培育企业之一。 将与 SK 成员公司通过技术验证和业务合作，推进减碳及资源循环合作模式。 (来源: Money Today)</description>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=1&amp;lang=zh</guid>
+      <category>ESG · 合作</category>
+    </item>
+    <item>
+      <title>Terracle 与韩国陆军合作回收废旧纺织品</title>
+      <link>https://terracle.im/?page=news&amp;article=2&amp;lang=zh</link>
+      <description>以先进环保技术减少军队产生的大量废纺织品。 推动公共部门循环经济、资源安全与减塑目标。 (来源: Today Energy)</description>
+      <pubDate>Fri, 29 May 2026 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=2&amp;lang=zh</guid>
+      <category>环境</category>
+    </item>
+    <item>
+      <title>难回收海洋塑料重获新生：Terracle 获得 ISCC PLUS OBP 国际认证</title>
+      <link>https://terracle.im/?page=news&amp;article=3&amp;lang=zh</link>
+      <description>解聚技术突破传统回收方式的限制。 Terracle 为海洋废弃物循环利用提出新标准。 (来源: 首尔新闻)</description>
+      <pubDate>Wed, 07 Jan 2026 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=3&amp;lang=zh</guid>
+      <category>环境</category>
+    </item>
+    <item>
+      <title>韩国德国商会创新奖：Dolbomdream、Terracle 与 Tround 获奖</title>
+      <link>https://terracle.im/?page=news&amp;article=4&amp;lang=zh</link>
+      <description>Terracle 在第 11 届 KGCCI 创新奖中获得二等奖。 其废 PET 化学回收工艺 Terra-X™ 获得认可。 (来源: Platum)</description>
+      <pubDate>Fri, 21 Nov 2025 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=4&amp;lang=zh</guid>
+      <category>获奖</category>
+    </item>
+    <item>
+      <title>Terracle 亮相韩国 ESG 环保博览会资源循环展区</title>
+      <link>https://terracle.im/?page=news&amp;article=5&amp;lang=zh</link>
+      <description>Terracle 参加韩国 ESG 环保博览会塑料循环解决方案展区。 展示基于 Terra-X 水解解聚技术生产的再生材料。 (来源: Field News)</description>
+      <pubDate>Tue, 23 Sep 2025 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=5&amp;lang=zh</guid>
+      <category>展览</category>
+    </item>
+    <item>
+      <title>Terracle 参加印度 Startup Mahakumbh 2025</title>
+      <link>https://terracle.im/?page=news&amp;article=6&amp;lang=zh</link>
+      <description>Terracle 推广解聚资源循环技术，并计划在印度建设回收工厂。 寻求与印度回收及化工企业合作的机会。 (来源: AVING)</description>
+      <pubDate>Mon, 31 Mar 2025 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=6&amp;lang=zh</guid>
+      <category>国际</category>
+    </item>
+    <item>
+      <title>Terracle 以解聚技术推动时尚产业 ESG</title>
+      <link>https://terracle.im/?page=news&amp;article=7&amp;lang=zh</link>
+      <description>Terracle 运用解聚技术处理废旧纺织品。 将彩色、复合塑料及海洋废弃物转化为 TPA 和 EG 等原料。 (来源: 世界日报)</description>
+      <pubDate>Thu, 31 Oct 2024 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=7&amp;lang=zh</guid>
+      <category>ESG</category>
+    </item>
+    <item>
+      <title>Terracle 等四家企业投资 1,059 亿韩元在唐津建厂</title>
+      <link>https://terracle.im/?page=news&amp;article=8&amp;lang=zh</link>
+      <description>唐津市与包括 Terracle 在内的四家企业签署总额 1,059 亿韩元的投资协议。 Terracle 将在合德产业园建设环保解聚生产工厂。 (来源: Wide Economy)</description>
+      <pubDate>Wed, 11 Sep 2024 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=8&amp;lang=zh</guid>
+      <category>投资</category>
+    </item>
+    <item>
+      <title>Terracle：让塑料在不污染环境的前提下无限循环使用</title>
+      <link>https://terracle.im/?page=news&amp;article=9&amp;lang=zh</link>
+      <description>Terracle 开发将废塑料还原为 TPA 和 EG 的化学回收技术。 完成 A 轮融资后，持续发展为可持续 ESG 解决方案企业。 (来源: 韩经 Job &amp; Joy)</description>
+      <pubDate>Thu, 20 Jun 2024 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=9&amp;lang=zh</guid>
+      <category>专访</category>
+    </item>
+    <item>
+      <title>难回收塑料实现 97% 回收率与 99% 纯度，获大型企业青睐</title>
+      <link>https://terracle.im/?page=news&amp;article=10&amp;lang=zh</link>
+      <description>News Today 采访了 Terracle 首席执行官权基伯，讨论解聚技术和资源循环业务。 Terracle 通过将废塑料还原为原料，构建可持续循环体系。 (来源: News Today)</description>
+      <pubDate>Thu, 02 May 2024 00:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://terracle.im/?page=news&amp;article=10&amp;lang=zh</guid>
+      <category>专访</category>
+    </item>
+  </channel>
+</rss>

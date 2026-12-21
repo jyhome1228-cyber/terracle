@@ -1,0 +1,70 @@
+name: Generate and verify multilingual news RSS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'news-data.json'
+      - 'i18n/news-en.json'
+      - 'i18n/news-zh.json'
+      - 'rss*.xml'
+      - 'tools/generate_rss.py'
+      - '.github/workflows/news-rss.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: terracle-news-rss
+  cancel-in-progress: false
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate and validate feeds
+        run: |
+          python3 tools/generate_rss.py
+          python3 tools/generate_rss.py --check
+      - name: Publish regenerated feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- rss.xml rss-en.xml rss-zh.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add rss.xml rss-en.xml rss-zh.xml
+            git commit -m "Refresh localized news RSS feeds"
+            git push origin HEAD:main
+            # Token pushes do not trigger branch-based GitHub Pages builds.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Verify published RSS bytes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import time
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          files = ['rss.xml', 'rss-en.xml', 'rss-zh.xml']
+          for attempt in range(16):
+              try:
+                  for name in files:
+                      url = 'https://terracle.im/' + name
+                      req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
+                      with urllib.request.urlopen(req, timeout=15) as response:
+                          data = response.read()
+                          if response.status != 200 or data != Path(name).read_bytes():
+                              raise ValueError('Live feed differs: '+name)
+                          print(f'{name}: {len(ET.fromstring(data).findall("channel/item"))} verified live items')
+                  break
+              except (OSError, ValueError, ET.ParseError) as err:
+                  print(f'Waiting for Pages deployment ({attempt+1}/16): {err}', flush=True)
+                  if attempt == 15:
+                      raise
+                  time.sleep(20)
+          PY
