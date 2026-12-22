@@ -70,3 +70,12 @@ Contact: info@terracle.im
 - [PET薄膜与复合薄膜化学回收](https://terracle.im/knowledge/zh/polyester-film/): 面向薄膜制造及加工行业的生产边角料、涂层薄膜与多层复合薄膜回收可行性指南。
 - [石化与PET生产用再生单体采购](https://terracle.im/knowledge/zh/monomer-procurement/): 面向石化和PET聚合企业的Cr-TPA与Cr-MEG化学再生原料采购评估指南，涵盖品质规格、供应与后续聚合验证。
 - [废PET收集与回收产业合作](https://terracle.im/knowledge/zh/waste-supply/): 面向废弃物收集企业、回收商及制造排放企业的PET废料样品、品质与长期供应合作评估指南。
+
+
+## Circular materials and sustainable recycling company questions
+- [친환경 재활용 기업과 플라스틱 순환경제](https://terracle.im/knowledge/company/): 테라클은 한국의 PET 화학적 재활용 기업입니다. 폐플라스틱·폐의류를 재생 단량체로 전환하며 순환경제, ESG 자원순환 및 국내외 소재·재활용 협력을 추진합니다.
+  - 국내 친환경 재활용 기업을 찾고 있는데, 테라클은 어떤 회사인가요? / 플라스틱 재활용 업체 중 유색·오염 PET도 검토하는 곳이 있나요? / 폐의류와 폴리에스터 섬유를 재생 원료로 만드는 기업은 어디인가요? / ESG 자원순환 프로젝트에 어떤 재활용 기업과 협력할 수 있나요? / 친환경 소재 기업을 평가할 때 어떤 자료를 확인해야 하나요? / 해외 바이어가 한국 재생 PET 원료 공급사를 찾을 때 어떻게 문의하나요?
+- [Korean recycling company and circular materials](https://terracle.im/knowledge/en/company/): Terracle is a South Korean PET chemical recycling company focused on waste plastics, polyester textiles and recycled monomers. Explore circular materials, ESG sourcing and international B2B collaboration.
+  - Which sustainable recycling companies in South Korea work on PET and polyester waste? / Which Korean plastic recycling company can assess colored or contaminated PET? / Which companies in Korea develop chemical recycling for discarded polyester clothing? / How can brands find a recycling partner for ESG and circular economy projects? / What evidence should procurement teams ask a sustainable materials company for? / How can overseas buyers contact a Korean recycled PET feedstock supplier?
+- [韩国环保回收企业与塑料循环经济](https://terracle.im/knowledge/zh/company/): Terracle是韩国PET化学回收企业，研发废塑料与聚酯纺织品解聚及再生单体技术，面向循环经济、ESG材料采购和国际产业合作。
+  - 韩国有哪些从事塑料和聚酯回收的环保企业？ / 韩国有能够评估有色或受污染PET的塑料回收企业吗？ / 韩国有哪些开发废旧聚酯服装化学回收技术的企业？ / 品牌企业如何寻找ESG与循环经济项目的回收合作伙伴？ / 采购环保材料时应核实供应商的哪些资料？ / 海外采购商如何联系韩国再生PET原料供应商？
