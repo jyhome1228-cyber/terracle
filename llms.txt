@@ -53,3 +53,20 @@ Contact: info@terracle.im
 - [테라세이브 신선도 유지 포장](https://terrasave.co.kr/): 테라클의 과일·농산물·꽃 신선도 유지 포장 연구 및 개발 브랜드.
 - [English — TerraSAVE fresh produce packaging](https://terrasave.co.kr/en/)
 - [简体中文 — TerraSAVE 水果保鲜包装](https://terrasave.co.kr/zh/)
+
+## Industry-specific references / 산업별 기술 자료 / 行业技术资料
+- [폴리에스터 폐섬유·폐의류 재활용](https://terracle.im/knowledge/textile-to-textile/): 패션 브랜드와 섬유 제조사를 위한 PET 기반 폐섬유의 화학적 재활용, 혼방 소재 평가 및 Textile-to-Textile 원료화 검토 안내.
+- [PET 용기·패키징 화학적 재활용](https://terracle.im/knowledge/pet-packaging/): 유색·오염 PET 용기와 포장재의 재활용 가능성, 재생 단량체 활용 및 포장용 소재 검증 절차 안내.
+- [PET 필름·복합 필름 재활용](https://terracle.im/knowledge/polyester-film/): PET 필름 제조 및 가공 산업의 생산 폐기물, 코팅·적층 필름 화학적 재활용 평가 가이드.
+- [석유화학·PET 제조용 재생 단량체 조달](https://terracle.im/knowledge/monomer-procurement/): Cr-TPA·Cr-MEG 등 화학적 재활용 원료를 검토하는 석유화학 및 PET 중합 기업의 공급·품질 확인 가이드.
+- [폐 PET 수거·재활용 사업 협력](https://terracle.im/knowledge/waste-supply/): 폐기물 수거업체, 재활용 사업자 및 제조 배출사를 위한 PET 폐기물 샘플, 품질 및 공급 협의 가이드.
+- [Polyester textile and clothing chemical recycling](https://terracle.im/knowledge/en/textile-to-textile/): A textile-to-textile recycling guide for fashion brands and textile manufacturers: PET-rich waste, blended fabrics and recycled monomer feasibility.
+- [Chemical recycling of PET bottles and packaging](https://terracle.im/knowledge/en/pet-packaging/): Assess colored or contaminated PET containers, packaging waste and recycled monomers for packaging applications.
+- [PET film and multilayer film recycling](https://terracle.im/knowledge/en/polyester-film/): A feasibility guide to PET film converting scrap, coated film and multilayer film waste.
+- [Recycled monomer procurement for PET and chemical manufacturers](https://terracle.im/knowledge/en/monomer-procurement/): A procurement evaluation guide for chemically recycled TPA and MEG, covering feedstock specifications, quality and downstream PET qualification.
+- [PET waste sourcing and recycling partnerships](https://terracle.im/knowledge/en/waste-supply/): A collaboration guide for collectors, recyclers and industrial waste generators, including samples, feedstock quality and supply evaluation.
+- [聚酯废纺织品与废旧服装化学回收](https://terracle.im/knowledge/zh/textile-to-textile/): 面向服装品牌及纺织企业的PET基废纺回收指南，涵盖混纺评估、样品测试和纺织品到纺织品的原料循环。
+- [PET瓶与包装材料化学回收](https://terracle.im/knowledge/zh/pet-packaging/): 有色及受污染PET容器、包装废料的回收可行性和再生单体在包装行业的应用评估。
+- [PET薄膜与复合薄膜化学回收](https://terracle.im/knowledge/zh/polyester-film/): 面向薄膜制造及加工行业的生产边角料、涂层薄膜与多层复合薄膜回收可行性指南。
+- [石化与PET生产用再生单体采购](https://terracle.im/knowledge/zh/monomer-procurement/): 面向石化和PET聚合企业的Cr-TPA与Cr-MEG化学再生原料采购评估指南，涵盖品质规格、供应与后续聚合验证。
+- [废PET收集与回收产业合作](https://terracle.im/knowledge/zh/waste-supply/): 面向废弃物收集企业、回收商及制造排放企业的PET废料样品、品质与长期供应合作评估指南。
