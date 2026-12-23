@@ -84,7 +84,7 @@ function banner(){
 function setupAnalytics(){
   if(!store||!features.analytics||doNotTrack())return;
   if(canTrack())pageView();
-  if(!choice())banner();
+  // Consent settings remain accessible from the footer; never open automatically.
   const footer=document.querySelector('#tc-compact-footer')||document.querySelector('footer');
   if(footer&&!document.getElementById('tc-analytics-settings')){
     const b=document.createElement('button');b.id='tc-analytics-settings';b.type='button';b.textContent=content.settings;b.dataset.noTranslate='true';b.style.cssText='display:block;margin:12px auto;background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer';b.addEventListener('click',banner);footer.append(b);const info=document.createElement('small');info.dataset.noTranslate='true';info.style.cssText='display:block;text-align:center;font-size:11px;padding:0 16px 12px;color:inherit';info.textContent=content.consent;footer.append(info)
