@@ -8,7 +8,7 @@
 
   const origin = 'https://player.vimeo.com';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const locale = new URLSearchParams(location.search).get('lang') || 'ko';
+  const locale = new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko';
   const poster = document.createElement('img');
   poster.className = 'tc-hero-poster';
   poster.src = './assets/hero-factory-poster.jpg';

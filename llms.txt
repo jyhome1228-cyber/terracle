@@ -43,13 +43,13 @@
 
 ## Official website
 - [PET Chemical Recycling Company | Terracle](https://terracle.im/en/): Terracle converts PET waste, polyester textiles and difficult-to-recycle plastics into recycled monomers through chemical recycling.
-- [About Terracle | Circular Economy and Chemical Recycling](https://terracle.im/?page=about&lang=en): Learn about Terracle's chemical recycling business, technology development and vision for material circularity.
-- [PET Depolymerization and Terra-X™ Technology | Terracle](https://terracle.im/?page=technology&lang=en): Explore PET depolymerization and Terra-X™ visible-light catalyst research. Research results are distinct from commercial plant implementation.
-- [Recycled PET Monomers: Cr-TPA and Cr-MEG | Terracle](https://terracle.im/?page=monomer&lang=en): Explore chemically recycled terephthalic acid and monoethylene glycol for PET production and their applications.
-- [Black TiO₂ Visible-Light Photocatalyst | Terracle](https://terracle.im/?page=blacktio2&lang=en): Explore surface-modified, carbon-doped Black TiO₂ designed to extend light absorption into the visible spectrum.
-- [PET Recycling Feasibility Testing | Terracle](https://terracle.im/?page=service&lang=en): Learn about waste sample testing, feasibility, yield evaluation and consultation on processing capacity and cost.
-- [Chemical Recycling and Company News | Terracle](https://terracle.im/?page=news&lang=en): Read Terracle's updates on technology research, industrial collaboration and circular economy.
-- [Contact for Products, Technology and Partnerships | Terracle](https://terracle.im/?page=contact&lang=en): Contact Terracle about PET recycling, recycled monomers, catalyst materials and business collaboration.
+- [About Terracle | Circular Economy and Chemical Recycling](https://terracle.im/en-about.html): Learn about Terracle's chemical recycling business, technology development and vision for material circularity.
+- [PET Depolymerization and Terra-X™ Technology | Terracle](https://terracle.im/en-technology.html): Explore PET depolymerization and Terra-X™ visible-light catalyst research. Research results are distinct from commercial plant implementation.
+- [Recycled PET Monomers: Cr-TPA and Cr-MEG | Terracle](https://terracle.im/en-monomer.html): Explore chemically recycled terephthalic acid and monoethylene glycol for PET production and their applications.
+- [Black TiO₂ Visible-Light Photocatalyst | Terracle](https://terracle.im/en-blacktio2.html): Explore surface-modified, carbon-doped Black TiO₂ designed to extend light absorption into the visible spectrum.
+- [PET Recycling Feasibility Testing | Terracle](https://terracle.im/en-service.html): Learn about waste sample testing, feasibility, yield evaluation and consultation on processing capacity and cost.
+- [Chemical Recycling and Company News | Terracle](https://terracle.im/en-news.html): Read Terracle's updates on technology research, industrial collaboration and circular economy.
+- [Contact for Products, Technology and Partnerships | Terracle](https://terracle.im/en-contact.html): Contact Terracle about PET recycling, recycled monomers, catalyst materials and business collaboration.
 
 Contact: info@terracle.im
 

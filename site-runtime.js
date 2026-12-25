@@ -1,7 +1,7 @@
 
 (function(){
   const nav=document.getElementById('main-nav'),button=document.querySelector('.menu-toggle');
-  const menuLabels=()=>({en:['Open menu','Close menu'],zh:['打开菜单','关闭菜单']}[new URLSearchParams(location.search).get('lang')]||['메뉴 열기','메뉴 닫기']);
+  const menuLabels=()=>({en:['Open menu','Close menu'],zh:['打开菜单','关闭菜单']}[new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')]||['메뉴 열기','메뉴 닫기']);
   button.setAttribute('aria-label',menuLabels()[0]);
   const closeMobileNav=()=>{nav.classList.remove('is-open');document.body.classList.remove('tc-mobile-menu-open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',menuLabels()[0])};
   button.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');document.body.classList.toggle('tc-mobile-menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',menuLabels()[open?1:0]);if(open)nav.querySelector('a')?.focus({preventScroll:true})});
@@ -10,7 +10,7 @@
   window.addEventListener('resize',()=>{if(window.innerWidth>800&&nav.classList.contains('is-open'))closeMobileNav()});
   window.addEventListener('pageshow',event=>{if(event.persisted)closeMobileNav()});
   const legacyYear=document.getElementById('year');if(legacyYear)legacyYear.textContent=new Date().getFullYear();
-  const page=new URLSearchParams(location.search).get('page');
+  const page=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('page');
   const info={
     about:{title:'About us',eyebrow:'OUR BUSINESS',heading:'Terracle에 대하여',body:'테라클은 해중합 기술을 기반으로 PET 기반의 폐플라스틱과 폐의류를 재활용하여 원재료인 단량체로 되돌립니다.',image:'20261113-073740-25-8e85378a.webp'},
     technology:{title:'Technology',eyebrow:'CORE RECYCLING TECHNOLOGY',heading:'Terra-X™ 해중합',body:'테라클은 다양한 가수분해 기반 해중합 기술을 연구·개발해 왔습니다. 6세대 해중합 기술 Terra-X™는 가시광 촉매 Black TiO₂-X를 활용합니다.',image:'20261113-074105-15-61f6f367.webp'},
@@ -39,7 +39,7 @@
       const recruit=doc.getElementById('terracleRecruitFinal');
       if(!recruit)throw new Error('Recruit markup missing');
       main.replaceChildren(document.importNode(recruit,true));
-      const langKey=new URLSearchParams(location.search).get('lang');
+      const langKey=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang');
       const typewriter=main.querySelector('.trf-typewriter');
       if(typewriter && ['en','zh'].includes(langKey)){
         const messages={
@@ -67,11 +67,11 @@
     });
   }else if(page==='news'){
     const main=document.getElementById('app');
-    const id=Number(new URLSearchParams(location.search).get('article'));
+    const id=Number(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('article'));
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page==='news')a.setAttribute('aria-current','page')});
     /* Loading copy is rendered after the active news locale has been selected. */
     const htmlEscape=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const newsLocale=new URLSearchParams(location.search).get('lang')||'ko';
+    const newsLocale=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')||'ko';
     // Keep the stored article text intact; separate complete Korean sentences only.
     const editorialText=value=>{const raw=String(value||'');if(newsLocale!=='ko')return htmlEscape(raw);return raw.split(/(?<=[.!?。])\s+(?=[가-힣“‘「])/u).map(htmlEscape).join('<br> ');};
 
@@ -80,10 +80,10 @@
       en:{back:'← Back to News',previous:'Previous article',next:'Next article',navigation:'More news',loading:'Loading news…',error:'Unable to load news.',list:'Back to News'},
       zh:{back:'← 返回新闻列表',previous:'上一篇',next:'下一篇',navigation:'其他新闻',loading:'正在加载新闻…',error:'无法加载新闻。',list:'返回新闻列表'}
     }[newsLocale]||{back:'← Back to News',previous:'Previous article',next:'Next article',navigation:'More news',loading:'Loading news…',error:'Unable to load news.',list:'Back to News'};
-    const detailUrl=index=>'?page=news&article='+index+(newsLocale==='ko'?'':'&lang='+encodeURIComponent(newsLocale));
+    const detailUrl=index=>'/?page=news&article='+index+(newsLocale==='ko'?'':'&lang='+encodeURIComponent(newsLocale));
     const newsListUrl='?page=news'+(newsLocale==='ko'?'':'&lang='+encodeURIComponent(newsLocale));
     main.innerHTML='<div class="tc-native-news"><div class="tn-inner tn-status">'+newsLabels.loading+'</div></div>';
-    fetch((['en','zh'].includes(new URLSearchParams(location.search).get('lang'))?'./i18n/news-'+new URLSearchParams(location.search).get('lang')+'.json':'./news-data.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('News data '+r.status);return r.json()}).then(news=>{
+    fetch((['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))?'./i18n/news-'+new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')+'.json':'./news-data.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('News data '+r.status);return r.json()}).then(news=>{
       if(!Array.isArray(news)||!news.length)throw new Error('Empty news');
       const articleIndex=news.findIndex(item=>Number(item.id)===id);
       if(!Number.isInteger(id)||articleIndex<0){
@@ -91,7 +91,7 @@
         main.innerHTML='<div class="tc-native-news tc-news-index"><section class="tc-unified-hero tn-hero"><div class="tn-hero__copy"><h1>News</h1><p>Discover Terracle through various media channels.</p></div></section><section class="tn-list"><div class="tn-inner"><div class="tn-list__intro"><span class="tn-kicker">NEWS</span></div><div class="tn-grid">'+news.map(item=>'<a class="tn-card" href="'+detailUrl(item.id)+'"><div class="tn-card__image"><img loading="lazy" src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"></div><div class="tn-card__meta"><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h3>'+htmlEscape(item.title)+'</h3><p class="tn-card__summary">'+((Array.isArray(item.summary)?item.summary:[item.summary]).filter(Boolean).slice(0,2).map(editorialText).join('<br> '))+'</p><span class="tn-card__read">'+(newsLocale==='zh'?'阅读全文':'Read More')+' →</span></a>').join('')+'</div></div></section></div>';
       }else{
         const item=news[articleIndex];
-        document.title=item.title+(new URLSearchParams(location.search).get('lang')==='zh'?' | Terracle 新闻':' | Terracle News');
+        document.title=item.title+(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')==='zh'?' | Terracle 新闻':' | Terracle News');
         const description=document.querySelector('meta[name="description"]');
         if(description)description.setAttribute('content',(item.summary||[]).join(' ').slice(0,160));
         let body='';
@@ -107,7 +107,7 @@
             body+=isHeading?'<h2>'+htmlEscape(part.text)+'</h2>':'<p>'+editorialText(part.text)+'</p>';
           }
         });
-        const sourceLabel=new URLSearchParams(location.search).get('lang')==='zh'?'来源':new URLSearchParams(location.search).get('lang')==='en'?'Source':'출처';
+        const sourceLabel=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')==='zh'?'来源':new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')==='en'?'Source':'출처';
         const nav=(other,direction,label)=>other?'<a href="'+detailUrl(other.id)+'"><small>'+label+'</small><strong>'+htmlEscape(other.title)+'</strong></a>':'<span></span>';
         main.innerHTML='<div class="tc-native-news"><section class="tn-article"><div class="tn-inner"><div class="tn-article__inner"><a class="tn-back" href="'+newsListUrl+'">'+newsLabels.back+'</a><div class="tn-article__meta"><span>'+htmlEscape(item.category)+'</span><span>'+htmlEscape(item.source)+'</span><time datetime="'+htmlEscape(String(item.date).replace(/\./g,'-'))+'">'+htmlEscape(item.date)+'</time></div><h1>'+htmlEscape(item.title)+'</h1><div class="tn-article__lead">'+(item.summary||[]).map(t=>'<p>'+editorialText(t)+'</p>').join('')+'</div><figure class="tn-article__cover"><img src="'+htmlEscape(item.image)+'" alt="'+htmlEscape(item.title)+'"><figcaption>'+htmlEscape(item.caption)+'</figcaption></figure><div class="tn-article__body">'+body+'</div><div class="tn-article__source">'+sourceLabel+': '+htmlEscape(item.source)+'</div><nav class="tn-article__nav" aria-label="'+newsLabels.navigation+'">'+nav(news[articleIndex-1],'previous',newsLabels.previous)+nav(news[articleIndex+1],'next',newsLabels.next)+'</nav></div></div></section></div>';
       }
@@ -244,7 +244,7 @@
     document.title='Meeting | Terracle';
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page==='meeting')a.setAttribute('aria-current','page')});
     document.getElementById('app').innerHTML="<section class=\"tc-unified-hero tc-meeting-unified-hero\"><div class=\"terracle-booking-hero\"><p class=\"terracle-booking-kicker tc-unified-kicker\">ONLINE MEETING</p><h1 class=\"terracle-booking-title\">Meeting</h1><p class=\"terracle-booking-desc\">Schedule a video meeting with Terracle via Google Meet.</p></div></section><section class=\"terracle-booking-section\"><div class=\"terracle-booking-inner\">\n<div class=\"terracle-booking-intro\"><div class=\"terracle-intro-title\"><p>BEFORE BOOKING</p><h2>미팅 안내</h2></div><div class=\"terracle-intro-content\"><p>이력서 또는 포트폴리오를 아래 이메일로 보내주세요.</p><div class=\"terracle-email-box\"><a href=\"mailto:info@terracle.im\" class=\"terracle-mail-link\">info@terracle.im</a><button type=\"button\" class=\"terracle-copy-button\" data-copy-email=\"info@terracle.im\">이메일 복사</button></div></div></div>\n<div class=\"terracle-time-area\"><div class=\"terracle-time-head\"><p>AVAILABLE TIME</p><h2>미팅 가능 시간</h2></div><div class=\"terracle-time-list\"><div class=\"terracle-time-item\"><span>평일</span><strong>오후 12:00 – 오후 1:00</strong></div><div class=\"terracle-time-item\"><span>평일</span><strong>오후 7:00 – 오후 10:00</strong></div><div class=\"terracle-time-item\"><span>일요일</span><strong>오후 3:00 – 오후 10:00</strong></div></div></div>\n<div class=\"terracle-booking-guide\"><div class=\"terracle-guide-item\"><div class=\"terracle-guide-head\"><span>01</span><strong>일정을 선택해 주세요.</strong></div><p>아래 캘린더에서 가능한 날짜와 시간을 선택해 예약을 진행합니다.</p></div><div class=\"terracle-guide-item\"><div class=\"terracle-guide-head\"><span>02</span><strong>자료를 보내주세요.</strong></div><p>이력서 또는 포트폴리오를 info@terracle.im으로 보내주시면 확인 후 미팅이 진행됩니다.</p></div><div class=\"terracle-guide-item\"><div class=\"terracle-guide-head\"><span>03</span><strong>화상 미팅이 진행됩니다.</strong></div><p>예약 완료 후 이메일로 Google Meet 링크가 발송되며, 예약 시간에 온라인으로 접속해 진행합니다.</p></div></div>\n<div class=\"terracle-calendar-area\" id=\"terracle-calendar\"><div class=\"terracle-calendar-label\"><div><h2>예약 가능 시간</h2><p>날짜와 시간을 선택하면 예약이 진행됩니다.</p></div><span>Google Calendar</span></div><div class=\"terracle-calendar-frame\"><iframe src=\"https://calendar.google.com/calendar/appointments/schedules/AcZssZ0tLwEnDY_JzCAlKqvS2Petp_LHv0QmKwSo4vcfNuRt6oqIb7Fi2Oy0knPqZucclMopQ2Td-Nd_?gv=true\" title=\"테라클 지원자 화상 미팅 신청\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"fullscreen\" width=\"100%\" height=\"880\"></iframe></div></div>\n<div class=\"terracle-booking-note\"><h2>예약 안내</h2><p>예약 완료 메일에서 Google Meet 링크 확인 및 일정 변경이 가능합니다.</p></div>\n</div></section>";
-    const meetingLocale=new URLSearchParams(location.search).get('lang')||'ko';
+    const meetingLocale=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')||'ko';
     const meetingText=({ko:{open:'Google Calendar에서 예약하기',hint:'실제 예약 가능 시간과 시간대는 Google Calendar에서 확인해 주세요.',copy:'이메일 복사',done:'복사 완료',fail:'복사할 수 없습니다. 이메일을 직접 선택해 주세요.'},en:{open:'Book in Google Calendar',hint:'Check Google Calendar for current availability and time zone.',copy:'Copy email',done:'Copied',fail:'Unable to copy. Please select the email address manually.'},zh:{open:'在 Google Calendar 中预约',hint:'请在 Google Calendar 中确认实际可预约时间及时区。',copy:'复制邮箱',done:'已复制',fail:'无法复制，请手动选择邮箱地址。'}})[meetingLocale]||{open:'Book in Google Calendar',hint:'Check Google Calendar for current availability and time zone.',copy:'Copy email',done:'Copied',fail:'Unable to copy.'};
     const calendar=document.querySelector('.terracle-calendar-frame iframe');
     if(calendar){
@@ -325,7 +325,7 @@
       if(!form.reportValidity())return;
       const data=new FormData(form);
       const phone=String(data.get('phone')||'').trim();
-      const locale=new URLSearchParams(location.search).get('lang')||'ko';
+      const locale=new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')||'ko';
       const prefix=locale==='zh'?'[Terracle 咨询] ':locale==='en'?'[Terracle Inquiry] ':'[Terracle 문의] ';
       const inquiryLabels={product:['제품 문의','Product inquiry','产品咨询'],technology:['기술·재활용 테스트','Technology / recycling test','技术及回收测试'],partnership:['사업 제휴','Business partnership','业务合作'],investment:['투자 문의','Investment inquiry','投资咨询'],other:['기타 문의','Other inquiry','其他咨询']};
       const inquiry=(inquiryLabels[data.get('type')]||inquiryLabels.other)[locale==='zh'?2:locale==='en'?1:0];
@@ -367,7 +367,7 @@
           const answer=node.querySelector('.tc-about-qa__answer');
           if(answer){answer.querySelectorAll('p').forEach(p=>{
             const clone=p.cloneNode(true);
-            if(!clone.querySelector('br')&&!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){
+            if(!clone.querySelector('br')&&!['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))){
               const parts=clone.textContent.trim().split(/(?<=\.)\s+(?=[가-힣A-Za-z])/u).flatMap(part=>part.startsWith('그럼에도 테라클은 전 세계 누구나 사용할 수 있는 재생소재 Cr-TPA')?part.split(/(?<=재생소재)\s+(?=Cr-TPA)/u):part.startsWith('테라클은 연구실부터 파일럿, 상업플랜트로')?part.split(/(?<=직접 해결하며)\s+(?=원천기술)/u):[part]);
               if(parts.length>1)clone.replaceChildren(...parts.map((part,i)=>{const span=document.createElement('span');span.className='tc-why-sentence';span.textContent=part+(i<parts.length-1?' ':'');return span;}));
             }
@@ -410,7 +410,7 @@
         const statement=document.createElement('p');
         statement.className='tc-about-business__statement';
         statement.textContent=lead.textContent;
-        if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))&&statement.textContent.includes('PET 기반의 폐플라스틱과 폐의류를')){const phrase='PET 기반의 폐플라스틱과 폐의류를';const pos=statement.textContent.indexOf(phrase);const value=statement.textContent;const br=document.createElement('br');br.className='tc-vision-break';statement.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
+        if(!['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))&&statement.textContent.includes('PET 기반의 폐플라스틱과 폐의류를')){const phrase='PET 기반의 폐플라스틱과 폐의류를';const pos=statement.textContent.indexOf(phrase);const value=statement.textContent;const br=document.createElement('br');br.className='tc-vision-break';statement.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos)));}
         lead.remove();
         business.insertBefore(statement,businessCopy);
         const visual=document.createElement('figure');visual.className='tc-about-business__visual';
@@ -436,7 +436,7 @@
       }
       // Move existing Vision paragraphs into a readable editorial column.
       const vision=aboutRoot.querySelector('.tc-about-vision__copy');
-      if(vision&&['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){
+      if(vision&&['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))){
         const heading=vision.querySelector('h3');if(heading)heading.textContent=heading.textContent.replace(/\s+/g,' ').trim();
       }
       if(vision){
@@ -454,11 +454,11 @@
         intro.className='tc-about-ceo__intro';
         const quote=ceo.querySelector('.tc-about-ceo__grid > div:first-child p:nth-child(2)');
         intro.textContent=quote?.textContent||'';
-        if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))&&intro.textContent.includes('기술만이 해결할 수 있는 문제가')){const phrase='기술만이 해결할 수 있는 문제가';const comma=intro.textContent.indexOf(',');const pos=comma>=0?comma+1:intro.textContent.indexOf(phrase);const value=intro.textContent;const br=document.createElement('br');br.className='tc-vision-break';intro.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos).trimStart()));}
+        if(!['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))&&intro.textContent.includes('기술만이 해결할 수 있는 문제가')){const phrase='기술만이 해결할 수 있는 문제가';const comma=intro.textContent.indexOf(',');const pos=comma>=0?comma+1:intro.textContent.indexOf(phrase);const value=intro.textContent;const br=document.createElement('br');br.className='tc-vision-break';intro.replaceChildren(document.createTextNode(value.slice(0,pos).trimEnd()),br,document.createTextNode(' '+value.slice(pos).trimStart()));}
         if(quote)quote.remove();
         introParagraph.insertAdjacentElement('afterend',intro);
         // Preserve the Korean wording while separating the requests and closing sentences.
-        if(!['en','zh'].includes(new URLSearchParams(location.search).get('lang'))){
+        if(!['en','zh'].includes(new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang'))){
           const paragraphs=ceo.querySelectorAll('.tc-about-ceo__grid > div:last-child > p');
           const request=paragraphs[2],closing=paragraphs[3];
           function lines(element,parts,classes){

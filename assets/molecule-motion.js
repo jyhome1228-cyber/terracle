@@ -9,7 +9,7 @@
   const selector = '#teracleDepolySection .td-flow-layout, #teracleDepolySection .tc-molecule-mobile';
   const diagrams = new Set();
   const registeredCards = new WeakSet();
-  const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
+  const locale = (new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko').toLowerCase();
   const inView = new Set();
   const introTimers = new Map();
   const replayTimers = new Map();

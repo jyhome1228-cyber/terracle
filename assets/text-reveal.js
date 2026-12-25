@@ -6,7 +6,7 @@
   window.__tcTextRevealMotion = true;
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
+  const locale = (new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko').toLowerCase();
   const headingSelector = [
     '.tc-unified-hero h1', '.tc-product-hero h1', '.tn-hero h1',
     '.tc-about h2',

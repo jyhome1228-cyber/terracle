@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://terracle.im/zh/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://terracle.im/zh/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://terracle.im/knowledge/zh/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://terracle.im/knowledge/zh/company/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://terracle.im/knowledge/zh/pet-recycling/</loc></url>
@@ -13,4 +13,13 @@
   <url><loc>https://terracle.im/knowledge/zh/polyester-film/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://terracle.im/knowledge/zh/monomer-procurement/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://terracle.im/knowledge/zh/waste-supply/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://terracle.im/zh-about.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-technology.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-monomer.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-blacktio2.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-service.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-news.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-contact.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-meeting.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://terracle.im/zh-recruit.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

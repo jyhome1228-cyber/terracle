@@ -7,7 +7,7 @@
   const selector = '.tc-service-test-process-bottom .tc-service-process';
   const panels = new Set();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
+  const locale = (new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko').toLowerCase();
   const inView = new Set();
   const timers = new Map();
   let scheduled = 0;

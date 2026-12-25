@@ -11,7 +11,7 @@ function write(collection,id,data){
   return setDoc(doc(db,collection,id),{...data,createdAt:serverTimestamp()});
 }
 const kstDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
-const query=new URLSearchParams(location.search);
+const query=new URLSearchParams((document.documentElement.dataset.route||location.search));
 const lang=['en','zh'].includes(query.get('lang'))?query.get('lang'):'ko';
 const content={
  ko:{heading:'개인정보 수집·이용 안내',privacy:'문의 접수와 회신을 위해 이름, 연락처, 이메일, 문의 유형 및 내용을 서버에 저장합니다. 문의 처리 및 후속 대응 목적에 한해 접근 권한이 있는 담당자가 사용하며, 목적 달성 후 관련 법령과 회사의 개인정보 처리방침에 따라 파기합니다. 동의를 거부할 수 있으나 온라인 문의 접수가 제한됩니다.',agree:'개인정보 수집 및 이용에 동의합니다.',submit:'문의 접수하기',ready:'문의 접수 후 담당자가 확인하여 회신드립니다.',sending:'문의 접수 중입니다.',success:'문의가 접수되었습니다. 담당자가 확인 후 회신드리겠습니다.',fail:'문의 접수 결과를 확인하지 못했습니다. 입력 내용은 유지됩니다. 다시 시도해 주세요.',email:'직접 이메일로 문의',consent:'방문 통계는 페이지, 언어, 기기 및 유입 유형을 집계합니다. 동의한 경우에만 무작위 브라우저·방문 ID를 저장하여 중복 방문을 집계합니다. 이름이나 IP 원문은 통계에 저장하지 않습니다. 통계 수집을 거부할 수 있습니다.',yes:'동의',no:'거부',settings:'방문 통계 설정'},

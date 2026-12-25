@@ -9,7 +9,7 @@
     const selector = '#recyclable [data-waste-process]';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
-    const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
+    const locale = (new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko').toLowerCase();
     const states = new Map();
     const byStage = new WeakMap();
     let scheduled = 0;

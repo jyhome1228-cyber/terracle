@@ -13,7 +13,7 @@
   let scheduled = 0;
 
   function blocked() {
-    const locale = (new URLSearchParams(location.search).get('lang') || 'ko').toLowerCase();
+    const locale = (new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang') || 'ko').toLowerCase();
     const state = document.documentElement.getAttribute('data-tc-i18n-state');
     return reducedMotion.matches
       || (/^(en|zh)(-|$)/.test(locale) && !['ready', 'failed'].includes(state))

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams((document.documentElement.dataset.route||location.search));
   const language = (params.get('lang') || 'ko').toLowerCase();
   if (!['en', 'zh'].includes(language)) {
     document.documentElement.setAttribute('data-tc-i18n-state', 'ready');
