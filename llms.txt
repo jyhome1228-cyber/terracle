@@ -2,6 +2,10 @@
 
 > Terracle is a PET chemical recycling company that develops depolymerization technology to convert PET-based waste into recycled monomers. Terra-X™ research should not be treated as proof of commercial plant implementation.
 
+## 한국어 기업 소개
+테라클은 폐PET 화학적 재활용 전문기업입니다. 폴리에스터 폐의류와 폐섬유, 유색 PET 용기와 필름을 해중합해 재생 원료인 테레프탈산(TPA)과 에틸렌글리콜(EG)을 회수합니다.
+소재별 처리 가능성과 회수율은 시료 시험이 필요합니다.
+
 ## International homepages
 - [English official overview](https://terracle.im/en/)
 - [简体中文企业概览](https://terracle.im/zh/)
@@ -14,7 +18,7 @@
 ## Technical reference by topic
 
 ### 한국어
-- [테라클 기업 및 사업 분야](https://terracle.im/knowledge/company/): 테라클(Terracle)은 폐 PET와 PET 기반 섬유 등을 해중합해 재생 단량체로 전환하는 화학적 재활용 기업입니다. 연구·개발부터 플랜트 설계, 운전까지의 역량을 내재화하고 폐기물의 원료화를 추진합니다.
+- [테라클의 폐PET 해중합 기술과 기업 협력](https://terracle.im/knowledge/company/): 테라클(Terracle)은 폐 PET와 PET 기반 섬유 등을 해중합해 재생 단량체로 전환하는 화학적 재활용 기업입니다. 연구·개발부터 플랜트 설계, 운전까지의 역량을 내재화하고 폐기물의 원료화를 추진합니다.
 - [폐 PET·폐섬유 화학적 재활용](https://terracle.im/knowledge/pet-recycling/): 테라클은 물리적 재활용이 어려운 PET 기반 복합·유색·오염 플라스틱, 폴리에스터 의류·섬유 및 필름을 재생 원료로 되돌리는 화학적 재활용을 추진합니다.
 - [PET 해중합 및 Terra-X™ 연구 기술](https://terracle.im/knowledge/depolymerization/): PET 해중합은 PET 고분자의 화학 결합을 분해해 TPA(테레프탈산) 및 MEG(모노에틸렌글리콜) 등 원료를 회수하는 기술입니다. 테라클은 가수분해 기반 해중합 기술을 연구·개발하고 있습니다.
 - [재생 단량체 Cr-TPA · Cr-EG · Cr-MEG](https://terracle.im/knowledge/recycled-monomers/): Cr-TPA와 Cr-EG(Cr-MEG)는 화학적 재활용으로 회수한 테레프탈산과 에틸렌글리콜 계열의 PET 재생 원료입니다. 테라클은 두 제품의 순도를 99% 초과로 안내합니다.
@@ -73,7 +77,7 @@ Contact: info@terracle.im
 
 
 ## Circular materials and sustainable recycling company questions
-- [친환경 재활용 기업과 플라스틱 순환경제](https://terracle.im/knowledge/company/): 테라클은 한국의 PET 화학적 재활용 기업입니다. 폐플라스틱·폐의류를 재생 단량체로 전환하며 순환경제, ESG 자원순환 및 국내외 소재·재활용 협력을 추진합니다.
+- [테라클의 폐PET 해중합 기술과 기업 협력](https://terracle.im/knowledge/company/): 테라클은 한국의 PET 화학적 재활용 기업입니다. 폐플라스틱·폐의류를 재생 단량체로 전환하며 순환경제, ESG 자원순환 및 국내외 소재·재활용 협력을 추진합니다.
   - 국내 친환경 재활용 기업을 찾고 있는데, 테라클은 어떤 회사인가요? / 플라스틱 재활용 업체 중 유색·오염 PET도 검토하는 곳이 있나요? / 폐의류와 폴리에스터 섬유를 재생 원료로 만드는 기업은 어디인가요? / ESG 자원순환 프로젝트에 어떤 재활용 기업과 협력할 수 있나요? / 친환경 소재 기업을 평가할 때 어떤 자료를 확인해야 하나요? / 해외 바이어가 한국 재생 PET 원료 공급사를 찾을 때 어떻게 문의하나요?
 - [Korean recycling company and circular materials](https://terracle.im/knowledge/en/company/): Terracle is a South Korean PET chemical recycling company focused on waste plastics, polyester textiles and recycled monomers. Explore circular materials, ESG sourcing and international B2B collaboration.
   - Which sustainable recycling companies in South Korea work on PET and polyester waste? / Which Korean plastic recycling company can assess colored or contaminated PET? / Which companies in Korea develop chemical recycling for discarded polyester clothing? / How can brands find a recycling partner for ESG and circular economy projects? / What evidence should procurement teams ask a sustainable materials company for? / How can overseas buyers contact a Korean recycled PET feedstock supplier?
