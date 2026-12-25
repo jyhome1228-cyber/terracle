@@ -131,6 +131,43 @@
  .header .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
 }
 </style>
+<style id="tc-layout-refinement">
+#app .tc-native-news .tn-card__image.tc-image-unavailable::after{content:none}
+/* Keep the star field while bringing the opening content into view. */
+html body main#app section:is(.tc-native-news .tn-hero.tc-unified-hero,.tc-unified-hero,.tc-product-detail .tc-product-hero){
+ min-height:clamp(280px,35vh,370px)!important;
+ height:auto!important;
+ padding-block:64px!important;
+}
+html body main#app .tc-product-detail .tc-product-tabs{
+ width:min(420px,calc(100% - 40px));margin:0 auto!important;gap:0!important;
+}
+html body main#app .tc-product-detail .tc-product-tabs a{
+ flex:1 1 50%;min-width:0;padding:10px 6px!important;text-align:center;line-height:1.35;
+}
+html body main#app .tc-product-tabs a:not(.is-active):is(:hover,:focus-visible){
+ background:#132326;color:#b5eff1;
+}
+html body main#app :is(.tn-card__image,.terracle-home-news__image).tc-image-unavailable img{visibility:hidden!important}
+html body main#app .tn-card:is(:hover,:focus-visible) h3{color:#9edbe5!important}
+#app .tc-scroll-guide{
+ position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ display:grid;place-items:center;width:48px;height:48px;z-index:4;
+ background:rgba(0,16,21,.52);border:1px solid rgba(255,255,255,.65);color:white;
+}
+#app .tc-scroll-guide::after{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+#app .tc-scroll-guide:is(:hover,:focus-visible){background:#10282c;color:#a1e4e6}
+@media(max-width:800px){
+ html body main#app section:is(.tc-native-news .tn-hero.tc-unified-hero,.tc-unified-hero,.tc-product-detail .tc-product-hero){
+  min-height:clamp(204px,26svh,248px)!important;padding-block:44px!important;
+ }
+ html body main#app .tc-product-detail .tc-product-tabs{width:calc(100% - 36px);max-width:420px}
+ html body main#app .tc-product-detail .tc-product-tabs a{font-size:14px!important}
+ html body main#app :is(.tc-about-business,.tc-service-page .tc-service-hero + section,.tc-contact-content,.tn-list,.tc-product-information,.tc-black-page .tc-product-tabs + section){
+  padding-top:44px!important;
+ }
+}
+</style>
 </head>
 <body>
 <a href="#app" class="tc-skip-link" id="tcSkipLink">본문 바로가기</a>
@@ -164,6 +201,7 @@
 <main id="app" tabindex="-1">
   <section class="terracle-hero-video-section" aria-label="Terracle factory hero video">
  <div class="terracle-hero-video-bg"><iframe id="terracleHeroVideo" data-src="https://player.vimeo.com/video/1204027920?background=1&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&autopause=0&dnt=1" title="Terracle Hero Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="terracle-hero-video-shield" aria-hidden="true"></div></div>
+<a class="tc-scroll-guide" href="#terracleHeroV3" aria-label="테라클 소개로 이동"></a>
 </section>
 <section class="terracle-hero-v3" id="terracleHeroV3"><div class="terracle-inner">
 <div class="terracle-visual"><div class="terracle-symbol-wrap"><img class="terracle-symbol" src="https://cdn.imweb.me/upload/S2023030963558ef55ba8e/02e718d5c1a07.png" alt="Terracle Symbol"></div></div>
@@ -687,6 +725,8 @@
 </script>
 <script id="terracle-h06-nav-state">
 (function(){
+ const guide=document.querySelector('.tc-scroll-guide');
+ if(guide)guide.setAttribute('aria-label',({en:'Explore Terracle',zh:'了解 Terracle'})[new URLSearchParams(location.search).get('lang')]||'테라클 소개로 이동');
  const nav=document.getElementById('main-nav'), brand=document.querySelector('.header .brand');
  if(!nav)return;
  const params=new URLSearchParams(location.search);
