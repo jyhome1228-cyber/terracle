@@ -34,7 +34,7 @@ function setupInquiry(){
   feedback.textContent=content.ready;feedback.dataset.noTranslate='true';consent.checked=false;
   const email=document.createElement('a');email.href='mailto:info@terracle.im';email.textContent=content.email;email.dataset.noTranslate='true';email.style.cssText='display:inline-block;margin-top:8px;font-size:13px;text-decoration:underline';feedback.after(email);
   const limits={name:100,phone:40,email:254,message:5000};for(const [name,max] of Object.entries(limits)){const el=form.elements.namedItem(name);if(el)el.maxLength=max}
-  form.dataset.serverReady='true';
+  feedback.setAttribute('aria-live','polite');form.dataset.serverReady='true';
   let busy=false,requestId='',lastPayload='';
   form.addEventListener('submit',async e=>{
     e.preventDefault();e.stopImmediatePropagation();
@@ -42,9 +42,12 @@ function setupInquiry(){
     const data=new FormData(form),payload={name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim(),email:String(data.get('email')||'').trim(),type:String(data.get('type')||''),message:String(data.get('message')||'').trim(),lang,consent:true,privacyVersion:'2026-12-15-v1'};
     const json=JSON.stringify(payload);if(json!==lastPayload||!requestId){requestId=crypto.randomUUID();lastPayload=json}
     busy=true;btn.disabled=true;feedback.textContent=content.sending;
+    const slow=setTimeout(()=>{
+      feedback.textContent=({ko:'서버 응답을 기다리고 있습니다. 아직 접수가 확인되지 않았습니다. 중복 제출을 피하려면 이 창을 유지해 주세요.',en:'Waiting for the server. Receipt is not confirmed yet. Please keep this page open to avoid duplicate submissions.',zh:'正在等待服务器响应，尚未确认收件。请保持此页面打开，避免重复提交。'})[lang];
+    },12000);
     try{await write('inquiries',requestId,{...payload,status:'new',note:''});feedback.textContent=content.success;form.reset();requestId='';lastPayload=''}
     catch{feedback.textContent=content.fail}
-    finally{busy=false;btn.disabled=false}
+    finally{clearTimeout(slow);busy=false;btn.disabled=false}
   },true);
 }
 const consentKey='terracle-analytics-consent-v2',sessionKey='terracle-analytics-session-v1',sourceKey='terracle-analytics-source-v1';

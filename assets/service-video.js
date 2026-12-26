@@ -23,7 +23,8 @@
     link.href = 'https://www.youtube.com/watch?v=arCUoYVPSUM';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = 'YouTube에서 영상 보기';
+    link.dataset.noTranslate='true';
+    link.textContent = ({en:'Watch on YouTube',zh:'在 YouTube 上观看'})[document.documentElement.lang.split('-')[0]] || 'YouTube에서 영상 보기';
     column.appendChild(link);
   }
 
