@@ -479,7 +479,8 @@ html body main#app .tn-card:is(:hover,:focus-visible) h3{color:#9edbe5!important
  nav.setAttribute('aria-label',({en:'Main navigation',zh:'主导航'})[locale]||'주 메뉴');
  nav.querySelectorAll('a[data-page],.nav-product__submenu a,.nav-contact__submenu a').forEach(a=>{
    a.removeAttribute('aria-current');a.classList.remove('is-parent-current');
-   const target=a.dataset.page||new URL(a.href,location.href).searchParams.get('page');
+   const url=new URL(a.href,location.href);
+   const target=a.dataset.page||url.searchParams.get('page')||url.pathname.match(/^\/(?:(?:en|zh)-)?([a-z0-9]+)\.html$/)?.[1];
    const parent=a.matches('.nav-product__link,.nav-contact__link');
    if(parent){
      if((a.matches('.nav-product__link')&&['monomer','blacktio2'].includes(current))||(a.matches('.nav-contact__link')&&['contact','recruit'].includes(current)))a.classList.add('is-parent-current');
@@ -633,7 +634,14 @@ html body main#app .tn-card:is(:hover,:focus-visible) h3{color:#9edbe5!important
  }
  function update(){document.querySelectorAll('a[href*="page="]').forEach(convert)}
  update();document.addEventListener('terracle:localized',update);window.addEventListener('load',update);
- new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
+ const selector='a[href*="page="]';
+ new MutationObserver(records=>{
+   for(const record of records)for(const node of record.addedNodes){
+     if(node.nodeType!==1)continue;
+     if(node.matches(selector))convert(node);
+     node.querySelectorAll(selector).forEach(convert);
+   }
+ }).observe(document.body,{childList:true,subtree:true});
 })();
 </script></body>
 </html>
