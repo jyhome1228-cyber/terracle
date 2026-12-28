@@ -1,6 +1,6 @@
 #app #challenge .tx-split{display:block}
 #app #challenge .tx-copy{max-width:780px;margin-bottom:32px}
-#app .tf,#app #circular-process .tx-process{--ice:#9edbe5;background:#090b0c;border:1px solid #263032;container-type:inline-size}
+#app .tf{--ice:#9edbe5;background:#090b0c;border:1px solid #263032;container-type:inline-size}
 .tf-row{display:grid;grid-template-columns:20% 1fr;align-items:center;padding:26px 4%;--size:clamp(90px,8cqw,122px)}
 .tf-row+.tf-row{border-top:1px solid #293234;padding-bottom:88px;color:var(--ice)}
 .tf-row .tf-label{position:static;background:none;height:auto;width:auto;display:grid;gap:6px;padding:0 10px 0 0}
@@ -10,8 +10,8 @@
 .tf-track span{display:grid;place-items:center;text-align:center;width:var(--size);height:var(--size);border:1px solid #657073;border-radius:50%;font-size:clamp(14px,1.1cqw,17px);color:#eef2f2}
 .tf-track span:last-of-type{background:#343a3c;border-color:transparent;font-weight:600}
 .tf-row+.tf-row span:last-of-type{background:var(--ice);color:#041214;box-shadow:0 0 24px #9edbe522}
-.tf-track i,.tx-step .tf-link{align-self:center;flex:1;margin:0 1.4%;height:1px;background:#667477;position:relative}
-.tf-track i:after,.tf-back:after,.tx-step .tf-link:after{content:"";position:absolute;right:0;top:-7px;height:13px;width:7px;border:1px solid currentColor;border-left:0;border-radius:0 9px 9px 0}
+.tf-track i{align-self:center;flex:1;margin:0 1.4%;height:1px;background:#667477;position:relative}
+.tf-track i:after,.tf-back:after{content:"";position:absolute;right:0;top:-7px;height:13px;width:7px;border:1px solid currentColor;border-left:0;border-radius:0 9px 9px 0}
 .tf-back{position:absolute;top:calc(100% + 7px);left:calc(var(--size)/2);right:calc(var(--size)/2);height:40px;border:1px solid #8fd0d4;border-top:0;border-radius:0 0 24px 24px;text-align:center}
 .tf-back:after{left:-5px;top:-4px;transform:rotate(-90deg)}
 .tf-back em{position:relative;top:27px;background:#090b0c;padding:0 16px;font-style:normal;font-size:14px;line-height:24px;display:inline-block}
@@ -23,24 +23,39 @@
 .tf-back em{font-size:clamp(11px,3cqw,14px);padding:0 5px}
 .tf-track i:after{height:9px;width:5px;top:-5px}
 }
-#app #circular-process .tx-process{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:32px 0}
+#app #circular-process .tx-process{grid-template-columns:repeat(6,minmax(0,1fr));--ice:#9edbe5;gap:0;padding:12px 0}
 #app #circular-process .tx-step{border:0;padding:0 5px;text-align:center}
 #app #circular-process .tx-step:after{display:none}
 #app #circular-process .tx-step span{margin:0 0 14px}
-#app #circular-process .tx-step svg{box-sizing:border-box;width:clamp(84px,8vw,116px);padding:clamp(18px,1.8vw,26px);aspect-ratio:1;height:auto;border:1px solid #8fd0d4;border-radius:50%;margin:0 auto 16px}
+#app #circular-process .tx-step svg{box-sizing:border-box;width:60px;height:60px;margin:0 auto 16px}
 #app #circular-process .tx-step strong{font-size:clamp(15px,1.1vw,18px);font-weight:500}
-#app #circular-process .tx-step .tf-link{position:absolute;top:calc(14px + 18px + clamp(42px,4vw,58px));left:calc(50% + clamp(42px,4vw,58px) + 8px);width:calc(100% - clamp(84px,8vw,116px) - 16px);margin:0;color:var(--ice)}
+#app #circular-process .tx-step .tf-link{position:absolute;top:62px;left:calc(50% + 42px);width:calc(100% - 84px);height:1px;color:var(--ice)}
 #app #circular-process .tx-step span{line-height:18px}
-#app #circular-process .tx-step:nth-child(5) svg{color:#041214;background:var(--ice)}
-#app #circular-process .tx-step:last-child svg{border-style:dashed}
+
+
 #app #circular-process .tx-step:last-child strong{color:var(--ice)}
-#app #circular-process .tx-step:nth-child(5) .tf-link{background:none;border-top:1px dashed #8fd0d4}
+
 #app #circular-process .tf-stage{display:block;color:var(--ice);font-size:13px;margin-top:12px;font-style:normal}
 @media(max-width:1100px){
-#app #circular-process .tx-process{grid-template-columns:1fr;padding:22px 5%;gap:34px}
+#app #circular-process .tx-process{grid-template-columns:1fr;padding:22px 5%;gap:40px}
 #app #circular-process .tx-step{display:grid;grid-template-columns:24px 62px 1fr;column-gap:12px;align-items:center;padding:0;text-align:left}
 #app #circular-process .tx-step :is(svg,span){grid-row:1/4;margin:0}
-#app #circular-process .tx-step svg{width:62px;padding:12px}
+#app #circular-process .tx-step svg{width:54px;height:54px;justify-self:center}
 #app #circular-process .tx-step :is(strong,small,.tf-stage){grid-column:3;text-align:left;margin:0;line-height:1.4}
-#app #circular-process .tx-step .tf-link{left:67px;top:calc(100% + 5px);width:24px;transform-origin:left;transform:rotate(90deg)}
+#app #circular-process .tx-step .tf-link{left:67px;top:calc(100% + 5px);width:30px;transform-origin:left;transform:rotate(90deg)}
+}
+.tx-step .tf-link:before,.tf-track i:before{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:#9edbe5;box-shadow:-9px 0 0 -1px #9edbe58c,-16px 0 0 -2px #9edbe54a}
+.tf-track i:before{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes tx-flight{0%{left:0;opacity:0}2%{opacity:1}14%{left:98%;opacity:1}16%,100%{left:100%;opacity:0}}
+@keyframes tx-pulse{0%,18%,100%{filter:none}7%{filter:drop-shadow(0 0 6px #9edbe5a6);color:white}}
+.tx-on .tf-link:before,.tf.tx-on .tf-track i:before{display:block;animation:tx-flight 3.9s ease-in-out calc(var(--order,0)*.56s) infinite both}
+#app .tx-process.tx-on .tx-step svg{animation:tx-pulse 3.9s ease calc(var(--order,0)*.56s - .27s) infinite both}
+.tx-process:active *,.tx-process:active .tf-link:before{animation-play-state:paused!important}
+#app .tc-textile-page :is(.tx-grid article,.tx-industry article,.tx-product,.tx-chem>div,.tx-step,.tx-link){transition:translate .32s ease,filter .32s ease,color .32s ease}
+@media(hover:hover){
+#app .tc-textile-page :is(.tx-grid article,.tx-industry article,.tx-product,.tx-chem>div,.tx-step):hover{translate:0 -4px;filter:brightness(1.16)}
+#app .tc-textile-page .tx-link:is(:hover,:focus-visible){translate:4px 0;color:white}
+}
+#app .tc-textile-page :is(.tx-step,.tx-grid article,.tx-industry article,.tx-chem>div):active{filter:brightness(1.25);translate:0 -3px}
 }
