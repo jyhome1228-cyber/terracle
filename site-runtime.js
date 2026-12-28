@@ -5,6 +5,7 @@
   const raw=document.documentElement.lang||'ko';
   const lang=params.get('lang')|| (raw.startsWith('zh')?'zh':raw.startsWith('en')?'en':'ko');
   const href='/'+(['en','zh'].includes(lang)?lang+'-':'')+'people.html';
+  document.querySelectorAll('.nav-contact__submenu a[href*="people.html"],#tc-compact-footer a[href*="people.html"]:not([data-language-choice])').forEach(a=>{a.href=href});
   const submenu=document.querySelector('.nav-contact__submenu');
   if(submenu&&!submenu.querySelector('a[href*="people.html"]')){
     const a=document.createElement('a');a.href=href;a.textContent='People of Terracle';a.setAttribute('data-no-translate','');submenu.appendChild(a);
