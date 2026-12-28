@@ -111,3 +111,10 @@ html[lang="zh-CN"] #app .tc-textile-page :is(h2,h3,p,span,small){letter-spacing:
 #app .tc-textile-page .tx-product-block .tx-link{margin-top:0}
 @media(max-width:1050px){#app .tc-textile-page #technology .tx-split{grid-template-columns:1fr}#app .tc-textile-page .tx-chem{max-width:760px;width:100%;margin:auto}}
 @media(max-width:600px){#app .tc-textile-page .tx-chem{grid-template-columns:1fr 1fr;gap:24px 12%}.tx-chem div:nth-child(3):before{content:none}.tx-chem div:nth-child(3):after{content:"↓";position:absolute;top:-22px;left:100%;color:#9edbe5}#app .tc-textile-page .tx-chain--cycle i{left:1%;right:1%}#app .tc-textile-page .tx-chain--cycle i:before,#app .tc-textile-page .tx-chain--cycle i:after{width:9%}#app .tc-textile-page .tx-chain span{font-size:11px;overflow-wrap:anywhere;padding-inline:6px}#app .tc-textile-page .tx-step svg{width:54px}}
+
+@media (width > 1280px){
+  #app #materials .tx-grid{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(12px,1.1vw,22px)}
+  #app #materials .tx-grid h3{font-size:clamp(16px,1.1vw,19px);margin-top:14px;text-wrap:balance}
+}
+
+#app .tc-textile-page .tx-industry article>img{display:block;width:100%;height:auto;min-width:0}
