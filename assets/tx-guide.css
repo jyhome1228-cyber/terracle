@@ -124,3 +124,36 @@
 #app .tc-textile-page .tc-original:lang(zh),#app .tc-textile-page .t2-model h4:lang(zh){line-break:anywhere!important;word-break:normal}
 
 #app .tc-textile-page .t2-model h4{text-wrap:balance;overflow-wrap:anywhere}#app .tc-textile-page .t2-model h4:lang(zh){letter-spacing:0!important;padding-right:6px}
+
+/* Preserve word boundaries and natural line endings in editorial copy. */
+#app .tc-textile-page :is(.tx-copy,.tx-head,.t2,.tx-note,.tx-product,.tx-industry,.tx-contact,.tc-original) {
+  min-width:0;
+}
+#app .tc-textile-page:lang(ko) :is(h1,h2,h3,h4,p,li,small,summary,th,td,.tf-label b,.tx-step strong,.t2-key span,.t2-line>div) {
+  word-break:keep-all!important;
+  overflow-wrap:break-word!important;
+  line-break:strict!important;
+}
+#app .tc-textile-page :is(.tx-copy p:not(.tx-kicker),.tx-head>p,.t2 p,.tc-original li,.tx-contact p,.tx-industry p,.tx-product p,.tx-note) {
+  text-wrap:pretty;
+  max-width:100%;
+}
+#app .tc-textile-page :is(h2,h3,h4,.t2 summary) {
+  text-wrap:balance;
+}
+#app .tc-textile-page:lang(ko) .tx-sentence {
+  display:block;
+  text-wrap:balance;
+}
+#app .tc-textile-page .tx-sentence + .tx-sentence{margin-top:0.4em}
+#app .tc-textile-page .tx-phrase{white-space:nowrap}
+#app .tc-textile-page :lang(en):is(h1,h2,h3,h4,p,li,small,summary,th,td) {
+  word-break:normal;overflow-wrap:break-word;
+}
+#app .tc-textile-page :lang(zh):is(h1,h2,h3,h4,p,li,small,summary,th,td) {
+  word-break:normal;overflow-wrap:break-word;
+}
+@media(max-width:800px){
+  #app .tc-textile-page .tx-sentence{text-wrap:pretty}
+  #app .tc-textile-page .tx-phrase{white-space:normal}
+}
