@@ -81,3 +81,33 @@ html[lang="zh-CN"] #app .tc-textile-page :is(h2,h3,p,span,small){letter-spacing:
 @media(max-width:480px){#app .tc-textile-page .tx-grid{gap:20px 12px}#app .tc-textile-page .tx-grid h3{font-size:17px}#app .tc-textile-page .tx-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}#app .tc-textile-page .tx-step:nth-child(3)::after{display:block}#app .tc-textile-page .tx-step:nth-child(2n)::after{display:none}#app .tc-textile-page .tx-step span{margin-bottom:12px}#app .tc-textile-page .tx-slot span{font-size:11px;padding:6px}#app .tc-textile-page .tx-molecule{padding:20px 10px 14px}#app .tc-textile-page .tx-molecule-flow{gap:8px}#app .tc-textile-page .tx-mol-graphic{height:85px}#app .tc-textile-page .tx-chain{gap:10px}#app .tc-textile-page .tx-chain span:not(:last-child)::after{left:calc(100% + 2px)}}
 
 #app .tc-textile-page .tx-table tbody th{border-top:0;color:#d2d9da;font-weight:500}
+
+/* Textile visual hierarchy */
+#app .tc-textile-page .tx-compare{border:0;gap:32px;padding:0}
+#app .tc-textile-page .tx-chain{position:relative;gap:0}
+#app .tc-textile-page .tx-chain span{border:0;background:none;padding:22px 3px 0;line-height:1.45}
+#app .tc-textile-page .tx-chain span:before{content:"";position:absolute;top:3px;left:calc(50% - 4px);width:8px;height:8px;background:currentColor;border-radius:50%}
+#app .tc-textile-page .tx-chain span:not(:last-child):after{content:"";height:1px;top:7px;left:calc(50% + 8px);width:calc(100% - 16px);background:currentColor;opacity:.6}
+#app .tc-textile-page .tx-chain--cycle{padding-bottom:32px}
+#app .tc-textile-page .tx-chain--cycle i{position:absolute;inset: auto 6% 0;height:calc(100% - 7px);border:1px solid #8fd0d4;border-top:0;border-radius:0 0 16px 16px}
+#app .tc-textile-page .tx-chain--cycle i:before,#app .tc-textile-page .tx-chain--cycle i:after{content:"";position:absolute;top:0;width:6%;border-top:1px solid #8fd0d4}
+#app .tc-textile-page .tx-chain--cycle i:after{right:0}
+#app .tc-textile-page .tx-chain--cycle:after{content:"";position:absolute;bottom:-5px;left:50%;width:9px;height:9px;border-left:2px solid #9edbe5;border-bottom:2px solid #9edbe5;transform:rotate(45deg)}
+#app .tc-textile-page .tx-chem{display:grid;grid-template-columns:1.35fr 1.25fr 1fr .82fr;align-items:center;gap:4%;position:relative}
+.tx-chem div{text-align:center;position:relative}
+.tx-chem svg{width:100%;height:clamp(94px,9vw,152px);display:block;margin-bottom:16px}
+.tx-chem b{font:500 14px/1.4 inherit;color:#d2d9da;font-size:14px;font-weight:500}
+.tx-chem div+div:before{position:absolute;content:"→";color:#9edbe5;right:104%;top:38%}
+.tx-chem div:last-child:before{content:"+"}
+#app .tc-textile-page .tx-step:after{display:none}
+#app .tc-textile-page .tx-step{border-color:#ffffff30;padding:18px 0}
+#app .tc-textile-page .tx-step svg{display:block;width:68px;color:#9edbe5;margin:0 auto 24px}
+#app .tc-textile-page .tx-step :is(strong,small){text-align:center;overflow-wrap:anywhere}
+#app .tc-textile-page .tx-product{display:flex;flex-direction:column;align-items:stretch;gap:20px;border-top:0;padding:0 0 22px}
+#app .tc-textile-page .tx-product img{display:block;width:100%;height:auto;background:#000}
+#app .tc-textile-page .tx-product h3{font-size:18px}
+#app .tc-textile-page .tx-product strong{font-size:21px}
+#app .tc-textile-page .tx-table-wrap h3,#app .tc-textile-page .tx-product-block>h3{font-size:20px;margin-bottom:18px}
+#app .tc-textile-page .tx-product-block .tx-link{margin-top:0}
+@media(max-width:1050px){#app .tc-textile-page #technology .tx-split{grid-template-columns:1fr}#app .tc-textile-page .tx-chem{max-width:760px;width:100%;margin:auto}}
+@media(max-width:600px){#app .tc-textile-page .tx-chem{grid-template-columns:1fr 1fr;gap:24px 12%}.tx-chem div:nth-child(3):before{content:none}.tx-chem div:nth-child(3):after{content:"↓";position:absolute;top:-22px;left:100%;color:#9edbe5}#app .tc-textile-page .tx-chain--cycle i{left:1%;right:1%}#app .tc-textile-page .tx-chain--cycle i:before,#app .tc-textile-page .tx-chain--cycle i:after{width:9%}#app .tc-textile-page .tx-chain span{font-size:11px;overflow-wrap:anywhere;padding-inline:6px}#app .tc-textile-page .tx-step svg{width:54px}}
