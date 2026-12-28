@@ -47,12 +47,12 @@
 #app #circular-process .tx-process-scroll{margin-top:24px}
 #app #circular-process .tx-process{min-width:780px}
 }
-.tf-track i:before{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:#9edbe5;box-shadow:-9px 0 0 -1px #9edbe58c,-16px 0 0 -2px #9edbe54a}
-.tf-track i:before{display:none}
-@media(prefers-reduced-motion:no-preference){
-@keyframes tx-flight{0%{left:0;opacity:0}2%{opacity:1}14%{left:98%;opacity:1}16%,100%{left:100%;opacity:0}}
 
-.tf.tx-on .tf-track i:before{display:block;animation:tx-flight 3.9s ease-in-out calc(var(--order,0)*.56s) infinite both}
+
+@media(prefers-reduced-motion:no-preference){
+
+
+
 
 
 #app .tc-textile-page :is(.tx-grid article,.tx-industry article,.tx-product,.tx-chem>div,.tx-link){transition:translate .32s ease,filter .32s ease,color .32s ease}
@@ -61,4 +61,14 @@
 #app .tc-textile-page .tx-link:is(:hover,:focus-visible){translate:4px 0;color:white}
 }
 #app .tc-textile-page :is(.tx-grid article,.tx-industry article,.tx-chem>div):active{filter:brightness(1.25);translate:0 -3px}
+}
+
+#app .tf-back em{top:44px;background:transparent}
+#app .tf-row+.tf-row{padding-bottom:100px}
+.tf-tracer{display:none}
+@media(prefers-reduced-motion:no-preference){
+.tf.tx-on .tf-tracer{display:block;position:absolute;left:0;top:0;pointer-events:none;width:9px;height:9px;border-radius:50%;background:#c2f6ff;box-shadow:0 0 9px #9edbe5,0 0 2px #041214;offset-rotate:0deg;animation:tf-stop 6s linear infinite}
+.tf.tx-on .tf-row+.tf-row .tf-tracer{animation-name:tf-return}
+@keyframes tf-stop{0%,3%{offset-distance:0%;opacity:1}50%,95%{offset-distance:100%;opacity:1}98%,100%{offset-distance:100%;opacity:0}}
+@keyframes tf-return{0%,3%{offset-distance:0%}50%,53%{offset-distance:var(--turn)}97%,100%{offset-distance:100%}}
 }
