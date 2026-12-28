@@ -1,4 +1,21 @@
 
+/* People of Terracle: shared Contact navigation across existing pages. */
+(function(){
+  const params=new URLSearchParams(document.documentElement.dataset.route||location.search);
+  const raw=document.documentElement.lang||'ko';
+  const lang=params.get('lang')|| (raw.startsWith('zh')?'zh':raw.startsWith('en')?'en':'ko');
+  const href='/'+(['en','zh'].includes(lang)?lang+'-':'')+'people.html';
+  const submenu=document.querySelector('.nav-contact__submenu');
+  if(submenu&&!submenu.querySelector('a[href*="people.html"]')){
+    const a=document.createElement('a');a.href=href;a.textContent='People of Terracle';a.setAttribute('data-no-translate','');submenu.appendChild(a);
+  }
+  const footer=document.getElementById('tc-compact-footer');
+  if(footer&&!footer.querySelector('a[href*="people.html"]')){
+    const contact=Array.from(footer.querySelectorAll('a')).find(a=>/\/(?:en-|zh-)?contact\.html$/.test(a.getAttribute('href')||''));
+    if(contact&&contact.parentElement){const a=document.createElement('a');a.href=href;a.textContent='People of Terracle';a.setAttribute('data-no-translate','');const item=contact.closest('li');if(item){const li=document.createElement('li');li.append(a);item.after(li)}else contact.after(a);}
+  }
+})();
+
 (function(){
   const nav=document.getElementById('main-nav'),button=document.querySelector('.menu-toggle');
   const menuLabels=()=>({en:['Open menu','Close menu'],zh:['打开菜单','关闭菜单']}[new URLSearchParams((document.documentElement.dataset.route||location.search)).get('lang')]||['메뉴 열기','메뉴 닫기']);
