@@ -72,3 +72,55 @@
 #app .tc-history:lang(zh) small{word-break:break-all;line-break:anywhere}
 
 #app .tc-history:lang(zh) small{width:calc(100% - 1.5em)}
+
+/* Editorial hierarchy for the seven manuscript chapters. */
+#app .tc-textile-page {
+  --tx-chapter:clamp(25px,1.85vw,30px);
+  --tx-topic:clamp(21px,1.45vw,24px);
+  --tx-sub:19px;
+  --tx-item:17px;
+  --tx-text:16px;
+  --tx-stat:var(--tx-chapter);
+}
+#app .tc-textile-page section h2 {
+  font-size:var(--tx-chapter)!important;
+  line-height:1.38!important;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+#app .tc-textile-page :is(#origins,#challenge,#materials,#contact) h2,
+#app .tc-textile-page #circular-process .tx-head h2 {font-size:var(--tx-topic)!important}
+#app .tc-textile-page :is(.tx-inner,.tx-table-wrap,.tx-product-block) h3 {
+  font-size:var(--tx-sub)!important;line-height:1.5!important;font-weight:600;
+}
+#app .tc-textile-page :is(.tx-grid,.tx-industry,.tx-product) h3,
+#app .tc-textile-page :is(.t2 h4,.tx-product strong,.tf-label b,.tx-step strong) {
+  font-size:var(--tx-item)!important;line-height:1.5!important;
+}
+#app .tc-textile-page :is(.tx-copy p:not(.tx-kicker),.t2 p,.tc-original,.tx-head>p,.tx-contact p,.t2 summary) {
+  font-size:var(--tx-text)!important;line-height:1.8!important;
+}
+#app .tc-textile-page .t2 summary{font-weight:550;line-height:1.6!important}
+#app .tc-textile-page .t2 summary:after{font-size:18px}
+#app .tc-textile-page .tx-kicker{font-size:13px!important}
+#app .tc-textile-page .t2-stats b{font-size:var(--tx-stat);line-height:1.18;font-weight:550}
+#app .tc-textile-page .t2-key{font-size:15px}
+#app .tc-textile-page .t2-key:last-of-type b{font-size:var(--tx-item)}
+#app .tc-textile-page .tx-table :is(td,th){font-size:15px}
+#app .tc-textile-page .tc-benefit{margin-bottom:44px}
+#app .tc-textile-page .tx-copy h2+p{margin-top:0}
+#app .tc-textile-page .tx-copy p+p{margin-top:14px}
+@media(max-width:800px){
+  #app .tc-textile-page{--tx-chapter:22px;--tx-topic:19px;--tx-sub:17px;--tx-item:16px;--tx-text:15px;--tx-stat:22px}
+  #app .tc-textile-page .tx-kicker{font-size:12px!important}
+  #app .tc-textile-page .t2-key{font-size:13px}
+  #app .tc-textile-page .t2-key:last-of-type b{font-size:14px}
+  #app .tc-textile-page .tx-table :is(th,td){font-size:13px}
+  #app .tc-textile-page .t2-stats p{font-size:14px!important;line-height:1.6!important}
+  #app .tc-textile-page .t2 summary{padding-block:17px;gap:12px}
+  #app .tc-textile-page .tc-benefit{margin-bottom:32px}
+}
+
+#app .tc-textile-page .tc-original:lang(zh),#app .tc-textile-page .t2-model h4:lang(zh){line-break:anywhere!important;word-break:normal}
+
+#app .tc-textile-page .t2-model h4{text-wrap:balance;overflow-wrap:anywhere}#app .tc-textile-page .t2-model h4:lang(zh){letter-spacing:0!important;padding-right:6px}
