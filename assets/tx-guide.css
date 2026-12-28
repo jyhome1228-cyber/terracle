@@ -43,3 +43,32 @@
 #app .t2-nav a:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:5px}
 #app .t2-line>div{line-height:1.75;color:#d2d9da}
 #app .t2-label b{color:#12272b}
+
+#app .tc-original{margin:18px 0 32px;padding:0 0 0 1.2em;max-width:92ch;list-style:disc;color:#d2d9da;font-size:clamp(15px,1.05vw,17px);line-height:1.82;word-break:keep-all;overflow-wrap:anywhere}
+#app .tc-original li{list-style:disc;margin-bottom:12px}
+#app .tc-original li::marker{color:#9edbe5}
+#app :lang(zh) .tc-original{word-break:normal}
+#app .tc-history{max-width:92ch}
+#app .tc-history p{max-width:none;margin-top:20px}
+#app .tc-history p:last-child{padding-left:20px;border-left:2px solid #9edbe5;color:#f5f7f7}
+#app .tc-benefit{margin-bottom:60px}
+#app .tc-benefit p,#app #waste .t2 p{max-width:92ch}
+#app #technology .tx-copy .t2{margin-top:24px}
+#app .tc-sources{display:flex;flex-wrap:wrap;gap:0 22px}
+#app .tc-key-heading,#app .t2-key{display:grid;grid-template-columns:12px 36% 1fr;gap:10px;line-height:1.5}
+#app .tc-key-heading{font-size:14px;color:#adbfc1;border-bottom:1px solid #ffffff33;padding-bottom:12px}
+#app .tc-key-heading b:first-child{grid-column:2}
+#app .t2-key b{margin:0;white-space:normal}
+#app .t2-key:last-of-type{color:#9edbe5;font-weight:600}
+#app .t2-key:last-of-type b{font-size:clamp(15px,1.4vw,22px)}
+#app .t2-model h4{color:#9edbe5}
+#app #guide table{margin:24px 0 8px}
+#app .tx-table{table-layout:fixed;width:100%}
+#app .tx-table :is(th,td){vertical-align:top}
+#app #overview .tx-copy p+p{margin-top:14px}
+@media(max-width:640px){#app .tc-key-heading,#app .t2-key{grid-template-columns:10px 35% 1fr;gap:7px;font-size:13px}#app #guide .tx-table :is(td,th),#app #technology .tx-table :is(td,th){font-size:13px;padding:12px 5px;word-break:normal;overflow-wrap:anywhere}}
+
+#app .tc-history small{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app .tc-history:lang(zh) small{word-break:break-all;line-break:anywhere}
+
+#app .tc-history:lang(zh) small{width:calc(100% - 1.5em)}
