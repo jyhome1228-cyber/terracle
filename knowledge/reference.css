@@ -73,3 +73,34 @@ html[lang="zh-CN"] .tc-knowledge-inner :is(h1,h2,p){word-break:normal;overflow-w
  .header .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
 }
 
+
+/* Korean technical-reference typography refinement. Keep the semantic content and shared chrome. */
+html[lang="ko"] body.tc-knowledge{background:#03080c;color:#f3f6f6}
+html[lang="ko"] #app.tc-knowledge-main{background:#03080c}
+html[lang="ko"] .tc-knowledge-inner{max-width:1240px;padding:44px clamp(18px,3.6vw,48px) 64px;box-sizing:border-box}
+html[lang="ko"] .tc-knowledge-inner .breadcrumb{font-size:12px;margin-bottom:22px;color:#aab7b9}
+html[lang="ko"] .tc-knowledge-inner h1{font-size:clamp(26px,2.35vw,34px);font-weight:620;line-height:1.35;letter-spacing:-.035em;margin-bottom:16px}
+html[lang="ko"] .tc-knowledge-inner :is(.lead,.intro){font-size:16px;line-height:1.8;margin-bottom:32px;color:#c4ccce}
+html[lang="ko"] .tc-knowledge-inner :is(.question,section[id^="faq-"]){grid-template-columns:minmax(0, .95fr) minmax(0, 1.65fr);column-gap:clamp(24px,3.5vw,48px);row-gap:8px;padding:22px 0;align-items:start;border-color:rgba(194,214,217,.16)}
+html[lang="ko"] .tc-knowledge-inner :is(.question,section[id^="faq-"]) h2{font-size:16px;font-weight:600;line-height:1.65;letter-spacing:-.025em;color:#edf2f2}
+html[lang="ko"] .tc-knowledge-inner :is(.question,section[id^="faq-"]) p{font-size:15px;line-height:1.8;color:#c3cdcf;letter-spacing:-.025em;max-width:none}
+html[lang="ko"] .tc-knowledge-inner section[id^="faq-"]>a{font-size:13px;color:#9edbe5}
+html[lang="ko"] .tc-knowledge-inner .source{margin-top:26px;padding:17px 20px;background:#0a171a;border:0;border-left:2px solid #78b5bc;font-size:14px;line-height:1.75}
+html[lang="ko"] .tc-knowledge-inner .source p{max-width:none;margin-bottom:10px}
+html[lang="ko"] .tc-knowledge-inner .source-links{font-size:13px;gap:10px 20px;font-weight:550}
+html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list){margin-top:32px}
+html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list) h2{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:10px;letter-spacing:-.025em}
+html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list) li{border-color:rgba(194,214,217,.15)}
+html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list) li a{font-size:14px;line-height:1.65;padding:11px 0;color:#cbd4d5}
+html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list) li a:hover{color:#9edbe5}
+html[lang="ko"] .tc-knowledge-inner .aeo-topic-list+section[id^="faq-"]{margin-top:36px}
+@media(max-width:800px){
+ html[lang="ko"] .tc-knowledge-inner{padding-top:30px;padding-bottom:44px}
+ html[lang="ko"] .tc-knowledge-inner h1{font-size:26px}
+ html[lang="ko"] .tc-knowledge-inner :is(.lead,.intro){font-size:15px;margin-bottom:25px}
+ html[lang="ko"] .tc-knowledge-inner :is(.question,section[id^="faq-"]){grid-template-columns:minmax(0,1fr);padding:18px 0;gap:8px}
+ html[lang="ko"] .tc-knowledge-inner :is(.question,section[id^="faq-"]) h2{font-size:16px}
+ html[lang="ko"] .tc-knowledge-inner .source{padding:15px 16px}
+ html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list){margin-top:26px}
+ html[lang="ko"] .tc-knowledge-inner :is(.related,.aeo-topic-list) ul{grid-template-columns:1fr}
+}
