@@ -19,6 +19,8 @@ LOCALES = {
 }
 
 def route(lang, article=None):
+    if article is None:
+        return BASE + ('' if lang == 'ko' else lang + '-') + 'news.html'
     q = {'page': 'news'}
     if article is not None:
         q['article'] = str(article)
