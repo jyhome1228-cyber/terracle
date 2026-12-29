@@ -2,7 +2,7 @@
  const page=document.querySelector('.tc-textile-page')
  if(!page || !('IntersectionObserver' in window))return
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const items=page.querySelectorAll('.tx-hero-copy,.tx-head,.tx-split>.tx-copy,.tf,.tx-grid article,.tx-chem>div,.tx-table-wrap,.tx-process,.tx-product,.tx-industry article,.tx-contact>div')
+ const items=page.querySelectorAll('.tx-hero-copy,.tx-head,.tf,.tx-grid article,.tx-chem>div,.tx-table-wrap:not(.tx-comparison),.tx-process,.tx-product,.tx-industry article,.tx-contact>div')
  const seen=new WeakSet(),running=new Set()
  page.querySelectorAll('.tx-step,.tf-track i').forEach(el=>{
    const order=el.matches('i')?[...el.parentNode.querySelectorAll('i')].indexOf(el):[...el.parentNode.children].indexOf(el)
@@ -138,4 +138,65 @@
     key.addEventListener('click', () => select(key === selected ? null : key))
   })
   chart.addEventListener('keydown', e => { if (e.key === 'Escape') select(null) })
+})()
+
+/* Keep 1,000 dots per sample, with larger spacing on narrow screens. */
+;(() => {
+  const compact = matchMedia('(max-width: 560px)')
+  const plots = document.querySelectorAll('#origins .tx-dot-field')
+  function fit() {
+    const [width,height] = compact.matches ? [400,250] : [500,200]
+    plots.forEach(plot => {
+      const amount = plot.querySelector('rect').width.baseVal.value
+      plot.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
+      plot.querySelector('path').setAttribute('d', 'M0 10H' + amount + 'V0H' + width + 'V' + height + 'H0Z')
+    })
+  }
+  fit()
+  compact.addEventListener?.('change', fit)
+})()
+
+/* Draw the data once on entry. All figures render at their final values without motion. */
+;(() => {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  if (reduced.matches) return
+  const playing = new Set()
+  function draw(node, frames, duration, delay, easing = 'cubic-bezier(.22,.75,.28,1)') {
+    const animation = node.animate(frames, {duration, delay, easing, fill:'backwards'})
+    playing.add(animation)
+    animation.onfinish = animation.oncancel = () => playing.delete(animation)
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      observer.unobserve(target)
+      if (target.matches('.tx-mass')) {
+        target.querySelectorAll('rect').forEach((bar, i) => {
+          const count = bar.width.baseVal.value / 10
+          draw(bar, [{clipPath:'inset(0 100% 0 0) fill-box'}, {clipPath:'inset(0 0% 0 0) fill-box'}],
+               i ? 850 : 375, i * 130, 'steps(' + count + ',end)')
+        })
+      } else if (target.matches('.t2-shirts')) {
+        target.querySelectorAll('svg').forEach((icon, i) => {
+          draw(icon, [{transform:'translateY(4px) scale(.82)',opacity:.18}, {transform:'none'}],
+               340, Math.floor(i / 10) * 42 + (i % 10) * 16)
+        })
+      } else if (target.matches('.tx-poly-stats')) {
+        target.querySelectorAll('circle[stroke-dasharray]').forEach((ring, i) => {
+          draw(ring, [{strokeDasharray:'0 100'}, {strokeDasharray:ring.getAttribute('stroke-dasharray')}], 980, 130 * i)
+        })
+      } else {
+        target.querySelectorAll('b,span').forEach((text, i) => {
+          draw(text, [{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}], 460, Math.floor(i / 2) * 100)
+        })
+      }
+    }
+  }, {threshold:.12})
+  document.querySelectorAll('#origins .tx-mass,#waste .t2-shirts,#waste .tx-poly-stats,#technology .tx-records').forEach(node => observer.observe(node))
+  reduced.addEventListener?.('change', () => {
+    if (!reduced.matches) return
+    observer.disconnect()
+    playing.forEach(animation => animation.cancel())
+  })
 })()
