@@ -14,9 +14,9 @@ const kstDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const query=new URLSearchParams((document.documentElement.dataset.route||location.search));
 const lang=['en','zh'].includes(query.get('lang'))?query.get('lang'):'ko';
 const content={
- ko:{heading:'개인정보 수집·이용 안내',privacy:'문의 접수와 회신을 위해 이름, 연락처, 이메일, 문의 유형 및 내용을 서버에 저장합니다. 문의 처리 및 후속 대응 목적에 한해 접근 권한이 있는 담당자가 사용하며, 목적 달성 후 관련 법령과 회사의 개인정보 처리방침에 따라 파기합니다. 동의를 거부할 수 있으나 온라인 문의 접수가 제한됩니다.',agree:'개인정보 수집 및 이용에 동의합니다.',submit:'문의 접수하기',ready:'문의 접수 후 담당자가 확인하여 회신드립니다.',sending:'문의 접수 중입니다.',success:'문의가 접수되었습니다. 담당자가 확인 후 회신드리겠습니다.',fail:'문의 접수 결과를 확인하지 못했습니다. 입력 내용은 유지됩니다. 다시 시도해 주세요.',email:'직접 이메일로 문의',consent:'방문 통계는 페이지, 언어, 기기 및 유입 유형을 집계합니다. 동의한 경우에만 무작위 브라우저·방문 ID를 저장하여 중복 방문을 집계합니다. 이름이나 IP 원문은 통계에 저장하지 않습니다. 통계 수집을 거부할 수 있습니다.',yes:'동의',no:'거부',settings:'방문 통계 설정'},
- en:{heading:'Personal information collection and use',privacy:'Your name, contact number, email, inquiry type and message are stored on the server to receive and respond to inquiries. Only authorized staff use these data for inquiry handling and follow-up. Data are deleted after the purpose is fulfilled, in accordance with applicable laws and company privacy policy. You may refuse consent, but online inquiry submission will be unavailable.',agree:'I consent to collection and use of personal information.',submit:'Submit inquiry',ready:'Our team will review and respond to your inquiry.',sending:'Submitting your inquiry.',success:'Your inquiry has been received. Our team will respond.',fail:'Submission could not be confirmed. Your entries are retained. Please try again.',email:'Contact by email directly',consent:'Visitor statistics collect page, language, device and source categories and, only with consent, random browser and session IDs to count unique visits. You can opt out.',yes:'Allow',no:'Decline',settings:'Visitor statistics settings'},
- zh:{heading:'个人信息收集与使用说明',privacy:'为受理及回复咨询，我们将在服务器保存您的姓名、联系方式、电子邮箱、咨询类型和内容。仅授权工作人员可为处理咨询及后续沟通使用相关信息，目的达成后将依照适用法律及公司隐私政策删除。您可以拒绝同意，但将无法在线提交咨询。',agree:'我同意收集及使用个人信息。',submit:'提交咨询',ready:'工作人员将确认并回复您的咨询。',sending:'正在提交咨询。',success:'咨询已提交，工作人员将确认并回复。',fail:'无法确认提交结果。已保留输入内容，请重试。',email:'直接发送电子邮件',consent:'访问统计仅记录页面、语言、设备及来源类别，仅在同意后保存随机浏览器及会话ID，以统计独立访问。您可以拒绝统计。',yes:'同意',no:'拒绝',settings:'访客统计设置'}
+ ko:{heading:'개인정보 수집·이용 안내',privacy:'문의 접수와 회신을 위해 이름, 연락처, 이메일, 문의 유형 및 내용을 서버에 저장합니다. 문의 처리 및 후속 대응 목적에 한해 접근 권한이 있는 담당자가 사용하며, 목적 달성 후 관련 법령과 회사의 개인정보 처리방침에 따라 파기합니다. 동의를 거부할 수 있으나 온라인 문의 접수가 제한됩니다.',agree:'개인정보 수집 및 이용에 동의합니다.',submit:'문의 접수하기',ready:'문의 접수 후 담당자가 확인하여 회신드립니다.',sending:'문의 접수 중입니다.',success:'문의가 접수되었습니다. 담당자가 확인 후 회신드리겠습니다.',fail:'문의 접수 결과를 확인하지 못했습니다. 입력 내용은 유지됩니다. 다시 시도해 주세요.',email:'직접 이메일로 문의',consent:'선택 전에는 페이지와 언어별 조회수만 집계합니다. 동의하면 기기·유입 유형과 무작위 브라우저·방문 ID로 순방문과 미팅 클릭도 집계합니다. 거부하면 이후 집계를 중단합니다.',yes:'동의',no:'거부',settings:'방문 통계 설정'},
+ en:{heading:'Personal information collection and use',privacy:'Your name, contact number, email, inquiry type and message are stored on the server to receive and respond to inquiries. Only authorized staff use these data for inquiry handling and follow-up. Data are deleted after the purpose is fulfilled, in accordance with applicable laws and company privacy policy. You may refuse consent, but online inquiry submission will be unavailable.',agree:'I consent to collection and use of personal information.',submit:'Submit inquiry',ready:'Our team will review and respond to your inquiry.',sending:'Submitting your inquiry.',success:'Your inquiry has been received. Our team will respond.',fail:'Submission could not be confirmed. Your entries are retained. Please try again.',email:'Contact by email directly',consent:'Before you choose, we count page views by page and language only. Allow optional browser and session IDs, device and source categories, and meeting clicks. Declining stops further counts.',yes:'Allow',no:'Decline',settings:'Visitor statistics settings'},
+ zh:{heading:'个人信息收集与使用说明',privacy:'为受理及回复咨询，我们将在服务器保存您的姓名、联系方式、电子邮箱、咨询类型和内容。仅授权工作人员可为处理咨询及后续沟通使用相关信息，目的达成后将依照适用法律及公司隐私政策删除。您可以拒绝同意，但将无法在线提交咨询。',agree:'我同意收集及使用个人信息。',submit:'提交咨询',ready:'工作人员将确认并回复您的咨询。',sending:'正在提交咨询。',success:'咨询已提交，工作人员将确认并回复。',fail:'无法确认提交结果。已保留输入内容，请重试。',email:'直接发送电子邮件',consent:'选择前仅按页面和语言统计浏览量。同意后使用随机浏览器和会话标识统计访客、设备类别、来源及会议点击。拒绝后停止统计。',yes:'同意',no:'拒绝',settings:'访客统计设置'}
 }[lang];
 const allowed=['about','technology','monomer','blacktio2','service','news','contact','meeting','recruit'];
 const page=allowed.includes(query.get('page'))?query.get('page'):'home';
@@ -60,7 +60,7 @@ function sourceCategory(){
   try{const u=new URL(document.referrer),h=u.hostname.toLowerCase();if(h===location.hostname||/(^|\.)terracle\.im$/.test(h))return 'direct';if(/(^|\.)(google\.[a-z.]+|naver\.com|daum\.net|bing\.com|duckduckgo\.com|baidu\.com|yahoo\.com)$/.test(h))return 'search';if(/(^|\.)(linkedin\.com|youtube\.com|facebook\.com|instagram\.com|x\.com|twitter\.com|t\.co|kakao\.com)$/.test(h))return 'social';return 'referral'}catch{return 'direct'}
 }
 function deviceCategory(){const ua=navigator.userAgent||'';return /iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|iPhone|Android/i.test(ua)?'mobile':'desktop'}
-function choice(){return memoryChoice||get(localStorage,consentKey)||(get(localStorage,'terracle-analytics-consent-v1')==='no'?'no':null)}
+function choice(){try{return memoryChoice||get(localStorage,consentKey)||(get(localStorage,'terracle-analytics-consent-v1')==='no'?'no':null)}catch{return memoryChoice}}
 function canTrack(){return features.analytics&&!doNotTrack()&&choice()==='yes'}
 const visitorKey='terracle-analytics-visitor-v2',activityKey='terracle-analytics-activity-v2';
 function trackingIds(){
@@ -70,24 +70,31 @@ function trackingIds(){
  if(!session||now-session.last>1800000)session={id:crypto.randomUUID(),last:now};session.last=now;put(sessionStorage,activityKey,JSON.stringify(session));return {visitor:v,session:session.id};
 }
 async function record(event){
-  if(!store||!canTrack())return false;
+  if(!store||!features.analytics||doNotTrack()||choice()==='no')return false;
+  if(!canTrack()){
+    if(event!=='page_view')return false;
+    try{
+      await write('anonymousVisits',crypto.randomUUID(),{event,page,lang,device:'other',source:'other'});
+      return true;
+    }catch(e){console.warn('Terracle page count unavailable',e?.code);return false}
+  }
   try{const id=crypto.randomUUID(),data={event,page,lang,device:deviceCategory(),source:sourceCategory()};const ids=trackingIds();try{await write('anonymousVisits',id,{...data,...ids})}catch(e){if(e?.code==='permission-denied'&&ids.visitor){console.warn('Terracle visitor fields rejected: check published Firestore rules');throw e}else throw e}return true}catch(e){console.warn('Terracle statistics write failed:',e?.code||'connection-error');return false}
 }
-function pageView(){if(canTrack()&&!sentPage){sentPage=true;void record('page_view').then(ok=>{if(!ok)sentPage=false})}}
+function pageView(){if(!doNotTrack()&&choice()!=='no'&&!sentPage){sentPage=true;void record('page_view').then(ok=>{if(!ok)sentPage=false})}}
 function banner(){
   if(!features.analytics||doNotTrack()||document.getElementById('tc-analytics-consent'))return;
   const box=document.createElement('aside');box.id='tc-analytics-consent';box.setAttribute('role','region');box.setAttribute('aria-label',content.settings);box.dataset.noTranslate='true';
   box.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:570px;z-index:1200;padding:18px;background:#111719;border:1px solid #455658;color:#fff;box-shadow:0 4px 24px #0005;font:14px/1.6 Pretendard,Arial,sans-serif';
   const p=document.createElement('p');p.textContent=content.consent;p.style.margin='0 0 12px';box.append(p);
   for(const [value,text] of [['yes',content.yes],['no',content.no]]){
-    const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='background:#fff;color:#111;border:0;padding:9px 18px;cursor:pointer;margin-right:8px;font:inherit';b.addEventListener('click',()=>{memoryChoice=value;put(localStorage,consentKey,value);box.remove();if(value==='yes'){pageView()}else{try{sessionStorage.removeItem(sessionKey+':'+kstDay());sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(activityKey);localStorage.removeItem(visitorKey)}catch{}sessionId='';initialSource=''}});box.append(b)
+    const b=document.createElement('button');b.type='button';b.textContent=text;b.style.cssText='background:#fff;color:#111;border:0;padding:9px 18px;cursor:pointer;margin-right:8px;font:inherit';b.addEventListener('click',()=>{memoryChoice=value;try{put(localStorage,consentKey,value)}catch{}box.remove();if(value==='yes'){pageView()}else{try{sessionStorage.removeItem(sessionKey+':'+kstDay());sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(activityKey);localStorage.removeItem(visitorKey)}catch{}sessionId='';initialSource=''}});box.append(b)
   }
   document.body.append(box);
 }
 function setupAnalytics(){
   if(!store||!features.analytics||doNotTrack())return;
-  if(canTrack())pageView();
-  // Consent settings remain accessible from the footer; never open automatically.
+  pageView();
+  // Keep optional visitor tracking opt-in via the existing footer settings.
   const footer=document.querySelector('#tc-compact-footer')||document.querySelector('footer');
   if(footer&&!document.getElementById('tc-analytics-settings')){
     const b=document.createElement('button');b.id='tc-analytics-settings';b.type='button';b.textContent=content.settings;b.dataset.noTranslate='true';b.style.cssText='display:block;margin:12px auto;background:transparent;color:inherit;border:0;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer';b.addEventListener('click',banner);footer.append(b);const info=document.createElement('small');info.dataset.noTranslate='true';info.style.cssText='display:block;text-align:center;font-size:11px;padding:0 16px 12px;color:inherit';info.textContent=content.consent;footer.append(info)
