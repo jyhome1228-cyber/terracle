@@ -1056,3 +1056,19 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 #app #circular-process .tx-rail{top:calc(var(--disc)/2 - .5px)}
 #app #circular-process .tx-rail-segment{margin-inline:calc(var(--disc)/2 + 8px)}
 #app #circular-process .tx-rail{z-index:0}
+
+/* One textile-origin metric and vertically aligned polyester comparison. */
+#app #origins .tx-mass{grid-template-columns:minmax(0,1fr)}
+#app #origins .tx-mass>div{display:block;grid-row:auto}
+#app #challenge .tf-track span:lang(en){overflow-wrap:anywhere;hyphens:manual}
+@media(min-width:1101px){
+  #app #waste .tx-poly-layout .tx-poly-stats{align-self:center}
+  #app #origins .tx-mass>div{
+    display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2.2fr);
+    grid-template-rows:1fr 1fr auto;gap:0 clamp(12px,1.8vw,28px)
+  }
+  #app #origins .tx-mass>div>span:first-child{grid-column:1;grid-row:1;align-self:end}
+  #app #origins .tx-mass>div>b{grid-column:1;grid-row:2;align-self:start}
+  #app #origins .tx-mass>div>.tx-dot-field{grid-column:2;grid-row:1/3;margin:0;align-self:center}
+  #app #origins .tx-mass>div>span:last-child{grid-column:2;grid-row:3;margin-top:8px}
+}
