@@ -55,3 +55,61 @@
    resize.observe(track)
  })
 })()
+
+/* Keep a native swipeable process diagram. Offer the same steps by touch or keyboard. */
+;(() => {
+  const scroll = document.querySelector('.tc-textile-page .tx-process-scroll')
+  if (!scroll) return
+  const steps = [...scroll.querySelectorAll('.tx-step')]
+  if (steps.length < 2) return
+  const labels = {
+    ko: ['이전 공정 보기', '다음 공정 보기'],
+    en: ['Previous steps', 'Next steps'],
+    zh: ['上一步骤', '下一步骤']
+  }[document.documentElement.lang.split('-')[0]] || ['Previous steps', 'Next steps']
+  const controls = document.createElement('div')
+  controls.className = 'tx-step-controls'
+  controls.hidden = true
+  const range = document.createElement('span')
+  range.setAttribute('aria-live', 'polite')
+  range.setAttribute('aria-atomic', 'true')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const pad = n => String(n).padStart(2, '0')
+  function button(i) {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.setAttribute('aria-label', labels[i])
+    btn.setAttribute('aria-controls', scroll.firstElementChild.id)
+    btn.addEventListener('click', () => {
+      const step = steps[0].getBoundingClientRect().width
+      const count = Math.round(scroll.clientWidth / step)
+      const first = Math.round(scroll.scrollLeft / step)
+      scroll.scrollTo({left: step * (first + (i ? count : -count)), behavior: reduced.matches ? 'instant' : 'smooth'})
+    })
+    return btn
+  }
+  const prev = button(0), next = button(1)
+  controls.append(prev, range, next)
+  scroll.append(controls)
+  function sync() {
+    const width = scroll.clientWidth
+    controls.hidden = !width || scroll.scrollWidth <= width + 1
+    if (controls.hidden) return
+    const step = steps[0].getBoundingClientRect().width
+    const start = Math.round(scroll.scrollLeft / step)
+    const end = Math.min(start + Math.round(width / step), steps.length)
+    const label = pad(start+1) + ' – ' + pad(end) + ' / ' + pad(steps.length)
+    if (label !== range.textContent) range.textContent = label
+    prev.disabled = start <= 0
+    next.disabled = end >= steps.length
+  }
+  scroll.addEventListener('scroll', sync, {passive:true})
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(sync)
+    observer.observe(scroll)
+    observer.observe(steps[0])
+  } else {
+    window.addEventListener('resize', sync)
+  }
+  sync()
+})()

@@ -99,7 +99,7 @@
 }
 #app .tc-textile-page .t2 summary{font-weight:550;line-height:1.6!important}
 #app .tc-textile-page .t2 summary:after{font-size:18px}
-#app .tc-textile-page .tx-kicker{font-size:13px!important}
+
 #app .tc-textile-page .t2-stats b{font-size:var(--tx-stat);line-height:1.18;font-weight:550}
 #app .tc-textile-page .t2-key{font-size:15px}
 #app .tc-textile-page .t2-key:last-of-type b{font-size:var(--tx-item)}
@@ -109,7 +109,7 @@
 #app .tc-textile-page .tx-copy p+p{margin-top:14px}
 @media(max-width:800px){
   #app .tc-textile-page{--tx-chapter:22px;--tx-topic:19px;--tx-sub:17px;--tx-item:16px;--tx-text:15px;--tx-stat:22px}
-  #app .tc-textile-page .tx-kicker{font-size:12px!important}
+
   #app .tc-textile-page .t2-key{font-size:13px}
   #app .tc-textile-page .t2-key:last-of-type b{font-size:14px}
   #app .tc-textile-page .tx-table :is(th,td){font-size:13px}
@@ -160,7 +160,7 @@
 #app .tc-textile-page .tx-section{padding-block:clamp(52px,5.6vw,96px)}
 #app .tc-textile-page .tx-section.tx-continuation{padding-top:8px}
 #app .tc-textile-page #overview .tx-section{border-bottom:0;padding-bottom:40px}
-#app .tc-textile-page .tx-kicker{margin-bottom:10px}
+
 #app .tc-textile-page .t2-gap{margin-top:var(--tx-eg)}
 #app .tc-textile-page .tx-copy h2{margin-bottom:17px}
 #app .tc-textile-page :is(.tx-origin-layout,.tx-poly-layout,.tx-tech-intro,.tx-benefit-copy){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--tx-eg);align-items:start}
@@ -224,7 +224,7 @@
 #app .tc-textile-page .tx-industry-index article p{font-size:14px!important;margin-top:5px;line-height:1.65!important}
 #app .tc-textile-page .tx-regulation ul{max-width:none;margin:22px 0 0;padding:0}
 #app .tc-textile-page .tx-regulation li{list-style:none;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;border-top:1px solid var(--tx-rule);padding:20px 0;margin:0}
-#app .tc-textile-page .tx-regulation li:before{content:attr(data-date);font-size:17px;color:#9edbe5;font-weight:550}
+
 #app .tc-textile-page .tx-guide-materials{margin-top:36px;padding-top:28px;border-top:1px solid var(--tx-rule)}
 #app .tc-textile-page .tx-guide-materials .tx-head{display:block;margin-bottom:18px}
 #app .tc-textile-page .tx-guide-materials .tx-head>p{margin-top:10px;max-width:74ch}
@@ -412,7 +412,7 @@
 #app .tc-textile-page p:lang(ko):has(br){text-wrap:balance}
 #app .tc-textile-page #circular-process .tc-benefit + .tx-inner{padding-top:clamp(44px,5vw,80px)}
 #app .tc-textile-page .tx-product-block,#app .tc-textile-page .tx-regulation,#app .tc-textile-page .tx-guide-materials{margin-top:clamp(44px,5vw,80px)}
-#app .tc-textile-page .tx-copy p.tx-kicker{font-size:13px!important;line-height:1.5!important;letter-spacing:.075em;color:#9edbe5;font-weight:600;margin:0 0 10px}
+
 #app .tc-textile-page .tx-guide-materials p.tx-note{font-size:13px!important;line-height:1.65;color:#adbabe;margin-top:18px}
 #app .tc-textile-page #technology small:lang(zh){display:block;word-break:normal;overflow-wrap:anywhere;line-break:anywhere;padding-right:8px;box-sizing:border-box}
 #app .tc-textile-page .tx-regulation li{align-items:baseline}
@@ -425,7 +425,7 @@
  #app .tc-textile-page .tx-hero .tx-copy{max-width:100%}
 }
 @media(max-width:850px){
- #app .tc-textile-page .tx-copy p.tx-kicker{font-size:12px!important}
+
  #app .tc-textile-page .tx-section{padding-block:42px}
  #app .tc-textile-page .tx-benefit-copy{gap:14px}
  #app .tc-textile-page .tx-regulation li{gap:6px}
@@ -516,4 +516,241 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 @media(min-width:641px){
 #app #technology .tx-invest{padding-left:calc(var(--inset) + 24px)}
 #app #technology .tx-invest b{font-size:clamp(20px,1.55vw,25px)}
+}
+
+/* Shared technology layout and process cards */
+
+#app #technology .tx-history-alternatives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(36px,4vw,72px);align-items:start}
+#app #technology .tx-alt-lead{align-self:end}
+#app #technology .tx-alt-lead p{font-size:var(--tx-sub);font-weight:600;text-wrap:balance}
+#app #technology .tx-history-alternatives>ul{display:grid;grid-template-columns:1fr;align-self:center;padding:0;gap:18px;min-width:0}
+#app #technology .tx-history-alternatives>ul>li{padding:0;border:none;background:none;text-wrap:pretty}
+#app #technology .tx-history-alternatives ul li :is(strong.tx-alt-term,span){display:inline;margin:0;font-size:inherit;line-height:inherit}
+#app #technology .tx-history-alternatives ul li strong.tx-alt-term:lang(ko){white-space:nowrap}
+#app #technology .tx-commercial-copy em{font-style:normal;color:#acbabe;font-size:13px}
+#app #technology .tx-chronology-copy .tx-text-sentence{line-break:strict;text-wrap:pretty}
+@media(min-width:1051px){
+#app #technology :is(.tx-history-timeline,.tx-invest)>div{grid-template-columns:clamp(145px,10vw,190px) 1fr}
+#app #technology .tx-alt-lead p{max-width:510px}
+}
+@media(max-width:1050px){
+#app #technology .tx-history-alternatives{display:flex;gap:18px}
+#app #technology .tx-alt-lead{align-self:start}
+#app #technology .tx-history-alternatives>ul{gap:14px}
+}
+#app #technology .tx-tech-editorial :is(.tx-history-timeline,.tx-invest,.tx-history-alternatives>ul,.tx-history-alternatives>ul>li){border:0;background:none;border-radius:0;padding:0}
+#app #technology .tx-tech-editorial .tx-tech-module .tx-history-timeline{padding-left:24px!important}
+#app #technology .tx-tech-editorial .tx-history-timeline:before{left:4px;top:23px;bottom:23px}
+#app #technology .tx-tech-editorial .tx-chronology-copy .tx-text-sentence{text-wrap:balance}
+#app #circular-process :is(.tx-process-scroll,.tx-product){background:#0a0f11;border-radius:8px;border:1px solid #ffffff1f;box-sizing:border-box;min-width:0}
+#app #circular-process .tx-process-scroll{padding:32px 0 12px;margin-top:28px}
+#app #circular-process .tx-product-block{margin-top:40px}
+#app #circular-process .tx-product{gap:0;overflow:hidden}
+#app #circular-process .tx-product>div{padding:22px 26px 24px}
+#app #circular-process .tx-product strong{margin-bottom:6px}
+#app #circular-process .tx-products{margin-top:18px}
+@media(max-width:800px){
+#app #circular-process .tx-products{grid-template-columns:1fr;gap:18px}
+#app #circular-process .tx-product>div{padding:16px 18px 20px}
+#app #circular-process .tx-process-scroll{padding:22px 0 6px}
+}
+
+@media(max-width:560px){#app #circular-process .tx-process{min-width:300%}#app #circular-process .tx-process-scroll{scroll-snap-type:x proximity}#app #circular-process .tx-step{scroll-snap-align:start}#app #circular-process .tx-head>p{width:100%;max-width:none}}
+
+/* Numbered reading sequence. Shared by the three localized guides. */
+#app .tc-textile-page{
+  --tx-chapter:34px;--tx-topic:21px;--tx-sub:21px;--tx-item:17px;
+  --tx-text:16px;--tx-stat:28px;--tx-source:13px;
+  --tx-side:70px;--tx-block:64px;--tx-after-title:32px;
+  --tx-index:18px;--tx-accent:#9edbe5;
+}
+#app .tc-textile-page .tx-chapter{min-width:0;max-width:none}
+#app .tc-textile-page .tx-index{
+  display:flex;align-items:center;gap:14px;color:var(--tx-accent);
+  margin:0 0 12px;font-size:var(--tx-source);letter-spacing:.07em;line-height:1.35;font-weight:600;
+}
+#app .tc-textile-page .tx-index b{
+  flex:none;font-size:var(--tx-index);font-weight:600;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+#app .tc-textile-page .tx-chapter h2{
+  margin:0;max-width:none;letter-spacing:-.035em;font-weight:600;
+  line-height:1.34!important;text-wrap:balance;
+}
+#app .tc-textile-page .tx-chapter h2 span{display:inline-block;max-width:100%}
+#app .tc-textile-page .tx-unit{white-space:nowrap}
+#app .tc-textile-page .tx-section{
+  padding-block:0;scroll-margin-top:var(--header,72px)
+}
+#app .tc-textile-page #overview .tx-section{padding:var(--tx-side) 0 0}
+#app .tc-textile-page #overview .tx-chapter{margin-bottom:24px}
+#app .tc-textile-page :is(#origins,#challenge).tx-section{padding-top:var(--tx-block)}
+#app .tc-textile-page :is(#waste,#technology,#circular-process,#industry,#guide,#faq){
+  position:relative;margin-top:var(--tx-side);padding-top:var(--tx-side);scroll-margin-top:var(--header,72px)
+}
+#app .tc-textile-page :is(#waste,#technology,#circular-process,#industry,#guide,#faq)::before{
+  content:"";position:absolute;inset:0 0 auto;pointer-events:none;
+  width:calc(min(100%,var(--tc-layout-max)) - 2 * var(--tc-layout-gutter));
+  margin:auto;height:1px;background:rgba(206,232,235,.17);
+}
+#app .tc-textile-page #faq{padding-bottom:var(--tx-side)}
+#app .tc-textile-page :is(#waste,#guide,#faq)>.tx-inner>.tx-copy+.t2,
+#app .tc-textile-page #technology .tx-tech-intro,
+#app .tc-textile-page #industry .tx-head+.t2{margin-top:var(--tx-after-title)}
+#app .tc-textile-page .tx-inner h3{margin:0;letter-spacing:-.025em;line-height:1.48}
+#app .tc-textile-page :is(#waste .tx-poly-layout,#challenge .tx-transition,#technology .tx-tech-editorial,
+  #technology .tx-tech-module+.tx-tech-module,#technology .tx-tech-question,
+  #circular-process .tx-product-block,#industry .tx-regulation,#guide .tx-guide-materials,#guide .t2-pair){
+  margin-top:var(--tx-block)
+}
+#app .tc-textile-page .tx-head{margin-bottom:0}
+#app .tc-textile-page .tx-inner :is(.tx-tech-source,.read-source,.t2>small,.tx-source,.tx-note,.t2 a,.tx-regulation small){
+  font-size:var(--tx-source)!important;line-height:1.65!important
+}
+#app .tc-textile-page #technology .tx-chem{margin:0;align-self:center}
+#app .tc-textile-page #technology .tx-tech-intro .t2 h3{margin-top:0}
+#app .tc-textile-page #technology .tx-tech-editorial :is(.tx-invest,.tx-history-timeline,.tx-history-alternatives>ul,.tx-history-alternatives>ul>li){
+  background:none;border:none;border-radius:0
+}
+#app .tc-textile-page #technology .tx-tech-editorial .tx-history-alternatives>ul{padding:0}
+#app .tc-textile-page #circular-process .tc-benefit{margin-bottom:0}
+#app .tc-textile-page #circular-process .tc-benefit+.tx-inner{padding-top:var(--tx-block)}
+#app .tc-textile-page #circular-process .tx-benefit-copy{margin-top:22px}
+#app .tc-textile-page #circular-process .tx-benefit-copy p{margin:0}
+#app .tc-textile-page #circular-process .tx-process-scroll{margin-top:28px}
+#app .tc-textile-page #circular-process .tx-process:lang(en){min-width:max(100%,936px)}
+#app .tc-textile-page #industry .tx-model-list{margin-top:24px}
+#app .tc-textile-page #industry .tx-audience{
+  display:block;font-size:var(--tx-text);color:#bac9cc;font-weight:400;letter-spacing:-.025em;
+  margin-top:5px;text-wrap:balance
+}
+#app .tc-textile-page #industry .tx-regulation li{
+  display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);
+  gap:var(--tx-eg);align-items:baseline;padding:0;margin:0;list-style:none
+}
+#app .tc-textile-page #industry .tx-regulation li+li{margin-top:26px}
+#app .tc-textile-page #industry .tx-regulation li:before{content:none}
+#app .tc-textile-page #industry .tx-regulation .tx-policy{
+  color:var(--tx-accent);font-weight:550;text-wrap:balance
+}
+#app .tc-textile-page #industry .tx-regulation .read-group .read-line{
+  color:inherit;font:inherit;margin:0;text-wrap:pretty
+}
+#app .tc-textile-page #guide .tx-guide-materials{padding-top:0;border:0}
+#app .tc-textile-page #guide .tx-care-photo .t2-label div{display:grid;grid-template-columns:auto auto;align-items:center}
+#app .tc-textile-page #guide .tx-care-photo .t2-label span{justify-self:end;text-wrap:balance;text-align:center}
+@media(min-width:801px){
+  #app .tc-textile-page #guide .tx-table thead th:first-child{width:19%!important}
+  #app .tc-textile-page #guide .tx-table thead th:nth-child(2){width:51%}
+  #app .tc-textile-page #guide .tx-table thead th:nth-child(3){width:30%}
+  #app .tc-textile-page :is(#circular-process,#industry) .tx-head{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tx-eg);align-items:end
+  }
+  #app .tc-textile-page :is(#circular-process,#industry) .tx-head>p{max-width:none;margin:0}
+  #app .tc-textile-page #overview .tx-split{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tx-eg)}
+}
+@media(min-width:801px) and (max-width:1179px){
+  #app .tc-textile-page{--tx-chapter:30px;--tx-side:58px;--tx-block:50px;--tx-after-title:28px}
+  #app .tc-textile-page #industry .tx-head{grid-template-columns:1fr;gap:14px}
+  #app .tc-textile-page #industry .tx-head>p br{display:none}
+}
+@media(max-width:800px){
+  #app .tc-textile-page{
+    --tx-chapter:25px;--tx-sub:18px;--tx-topic:18px;--tx-item:16px;--tx-text:15px;
+    --tx-source:12px;--tx-index:16px;--tx-stat:23px;
+    --tx-side:40px;--tx-block:40px;--tx-after-title:24px
+  }
+  #app .tc-textile-page .tx-index{gap:11px;margin-bottom:9px;letter-spacing:.055em}
+  #app .tc-textile-page #overview .tx-chapter{margin-bottom:18px}
+  #app .tc-textile-page #overview .tx-split{grid-template-columns:minmax(0,1fr);gap:24px}
+  #app .tc-textile-page :is(#industry,#circular-process,#guide) .tx-head{display:grid;grid-template-columns:1fr;gap:12px}
+  #app .tc-textile-page :is(#industry,#circular-process,#guide) .tx-head>p{margin:0}
+  #app .tc-textile-page #industry .tx-head>p br{display:none}
+  #app .tc-textile-page #circular-process .tx-benefit-copy{margin-top:18px}
+  #app .tc-textile-page #circular-process .tx-process-scroll{margin-top:18px}
+  #app .tc-textile-page #industry .tx-regulation li{grid-template-columns:1fr;gap:6px}
+  #app .tc-textile-page #industry .tx-regulation li+li{margin-top:20px}
+  #app .tc-textile-page #industry .tx-audience{font-size:14px}
+  #app .tc-textile-page #guide .tx-care-photo .t2-label div{font-size:13px}
+}
+@media(max-width:560px){
+  #app .tc-textile-page #circular-process .tx-process:lang(en){min-width:max(300%,936px)}
+  #app .tc-textile-page #circular-process .tx-step small{font-size:12px}
+  #app .tc-textile-page #industry .tx-head>p .read-line{text-wrap:pretty}
+}
+@media(max-width:374px){
+  #app .tc-textile-page #guide .tx-care-photo .t2-label{width:88%;padding:14px 10px}
+  #app .tc-textile-page #guide .tx-care-photo .t2-label :is(b,span){font-size:12px}
+}
+/* Keep multi-part terms and questions together. */
+#app .tc-textile-page #guide .tx-head .tx-sentence{display:block;word-break:keep-all;text-wrap:balance}
+#app .tc-textile-page #technology .tx-comparison h3{margin-bottom:18px}
+#app .tc-textile-page #industry .tx-regulation .read-group .read-line{text-wrap:balance}
+#app .tc-textile-page #industry .tx-industry-index{margin-top:36px}
+#app .tc-textile-page #industry .tx-industry-index>article>div{min-width:0;width:100%;max-width:none}
+#app .tc-textile-page #industry .tx-industry-index p{max-width:100%;font-size:15px!important}
+#app .tc-textile-page #faq summary>span{min-width:0;text-wrap:balance}
+#app .tc-textile-page #faq summary:after{flex:none}
+#app .tc-textile-page:lang(zh) :is(h2,h3,h4,p,li,td,th,.tx-policy,.tx-audience,.tx-text-sentence,summary>span,small,.t2-key span,.tx-industry-index p){word-break:normal;line-break:strict;text-wrap:balance}
+#app .tc-textile-page:lang(en) :is(th,td,.tx-policy,.tx-audience,.tx-text-sentence,.tx-model-copy li,summary>span, .tx-industry-index p){word-break:normal;text-wrap:balance}
+@media(max-width:1150px){
+  #app .tc-textile-page .tx-phrase-break{display:none}
+}
+@media(max-width:800px){
+  #app .tc-textile-page #industry .tx-industry-index{margin-top:28px}
+  #app .tc-textile-page #industry .tx-industry-index p{font-size:14px!important}
+  #app .tc-textile-page #industry .tx-model-list{margin-top:16px}
+  #app .tc-textile-page #technology .tx-comparison h3{margin-bottom:12px}
+}
+
+/* The site header already reserves its height through root scroll padding. */
+#app .tc-textile-page :is(#waste,#technology,#circular-process,#industry,#guide,#faq){scroll-margin-top:0}
+#app .tc-textile-page .tx-origin-figure{min-width:0;align-self:center}
+#app .tc-textile-page .tx-origin-figure>a{font-size:var(--tx-source);margin-top:20px}
+#app .tc-textile-page .tx-origin-figure p{text-wrap:balance}
+#app .tc-textile-page #technology .tx-tech-intro:lang(ko) .tx-text-sentence{text-wrap:balance}
+@media(min-width:1200px) and (max-width:1365px){
+  #app .tc-textile-page #technology :is(.tx-tech-intro,.tx-chronology-grid,.tx-history-alternatives,.tx-commercial-grid):lang(ko){
+    grid-template-columns:minmax(585px,1fr) minmax(0,1fr);column-gap:var(--tx-eg)
+  }
+}
+#app .tc-textile-page:lang(zh) #technology :is(.tx-text-sentence,.tx-tech-module p,.tx-history-alternatives li,.tx-history-alternatives li span,.tx-invest span,.tx-history-timeline b){
+  line-break:strict;word-break:normal;text-wrap:balance!important
+}
+#app .tc-textile-page:lang(zh) :is(#overview,#origins,#waste,#challenge,#industry,#guide,#faq,#circular-process,#contact) :is(p,strong,small,li,th,td,.tx-barrier-copy span,.read-group,.tx-policy,summary>span){
+  word-break:normal;line-break:strict;text-wrap:balance!important
+}
+#app .tc-textile-page #technology .tx-history-timeline b:lang(zh){font-size:clamp(16px,1.3vw,21px)}
+@media(max-width:420px){
+  #app .tc-textile-page:lang(zh) #technology .tx-history-timeline>div{grid-template-columns:1fr;gap:2px}
+}
+#app .tc-textile-page .tx-step-controls:not([hidden]){
+  position:sticky;left:0;width:100%;display:flex;gap:6px;align-items:center;justify-content:center;
+  font-size:12px;font-variant-numeric:tabular-nums;color:#b9d5d9;letter-spacing:.04em
+}
+#app .tc-textile-page .tx-step-controls button{
+  display:grid;place-items:center;width:44px;height:44px;background:none;border:0;padding:0;
+  color:var(--tx-accent);cursor:pointer
+}
+#app .tc-textile-page .tx-step-controls button::before{
+  content:"";width:8px;height:8px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)
+}
+#app .tc-textile-page .tx-step-controls button:first-child::before{transform:rotate(-135deg)}
+#app .tc-textile-page .tx-step-controls button:disabled{opacity:.32;cursor:default}
+#app .tc-textile-page .tx-step-controls button:focus-visible{outline:1px solid var(--tx-accent);outline-offset:-4px}
+#app .tc-textile-page #circular-process .tx-process-scroll{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+#app .tc-textile-page #circular-process .tx-step{scroll-snap-align:start}
+@media(max-width:1080px){
+  #app .tc-textile-page #circular-process .tx-process:lang(en){min-width:200%}
+}
+@media(max-width:875px){
+  #app .tc-textile-page #circular-process .tx-process{min-width:200%;padding-bottom:4px}
+}
+@media(max-width:560px){
+  #app .tc-textile-page #circular-process .tx-process,
+  #app .tc-textile-page #circular-process .tx-process:lang(en){min-width:300%}
+  #app .tc-textile-page #circular-process .tx-step strong:lang(en){font-size:14px!important}
+}
+@media(max-width:560px){
+  #app .tc-textile-page:lang(zh) #circular-process .tx-step strong{font-size:15px!important}
 }
