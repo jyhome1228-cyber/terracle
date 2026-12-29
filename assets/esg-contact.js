@@ -1,5 +1,5 @@
 (()=>{
- const topic=new URLSearchParams(location.search).get('topic');const topics={
+ const topic=new URLSearchParams(location.search).get('topic');const localized={"en":{"monomer":["Recycled TPA / MEG sourcing","Company and delivery country","Material and end use","Required specifications and test methods","Trial quantity and annual demand","Target delivery date"],"fashion":["Polyester textile recycling assessment","Company and material location","Fabric composition and coatings","Quantity and frequency","Intended use and project timeline"]},"zh":{"monomer":["再生对苯二甲酸或乙二醇采购咨询","公司名称及交货国家或地区","原料种类与用途","质量指标及检测方法","试用量与年需求量","期望交期"],"fashion":["涤纶废纺织品回收评估","公司与物料所在地","面料成分及涂层","数量与产生频率","预期用途及项目时间表"]}};const topics={monomer:['product','재생 단량체 구매 문의','필요 규격과 수량'],
  "startup": [
   "partnership",
   "자원순환 시범사업 제안",
@@ -73,7 +73,7 @@
  if(!type.value)type.value=topics[topic][0];
  if(!message.value.trim()){
  const lang=document.documentElement.lang.slice(0,2);
- const [title,...fields]=lang==='ko'?topics[topic].slice(1):(templates[lang]||templates.ko);
+ const [title,...fields]=lang==='ko'?topics[topic].slice(1):(localized[lang]?.[topic]||templates[lang]||templates.ko);
  message.value='['+title+']\n'+fields.map(f=>f+' : ').join('\n');
  message.rows=8;
  const initial=message.value.trim();

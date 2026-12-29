@@ -76,7 +76,7 @@ function visitorCount(s){return s?.visitorIds?.size?num(s.visitorIds.size):s?.pa
 function rangeVisitors(length){const start=addDay(state.day,1-length);return mergeStats(Object.entries(state.rangeStats||{}).filter(([d])=>d>=start&&d<=state.day).map(([,v])=>v));}
 function visitContext(s){
   const unknown=Number(s.bySource?.other||0);
-  return '확인된 외부 유입 '+num(s.sessions)+'회 · 출처 미분류 '+num(unknown)+'회 · 문의 페이지 조회 '+num(s.byPage?.contact||0)+'회'+(unknown?' (미분류 조회의 유입 경로와 방문 인원은 알 수 없습니다.)':'');
+  return '영문 '+num(s.byLanguage?.en||0)+'회 · 중문 '+num(s.byLanguage?.zh||0)+'회 (페이지 언어 기준) · 확인된 외부 유입 '+num(s.sessions)+'회 · 출처 미분류 '+num(unknown)+'회 · 문의 페이지 조회 '+num(s.byPage?.contact||0)+'회'+(unknown?' (미분류 조회의 유입 경로와 방문 인원은 알 수 없습니다.)':'');
 }
 function statRender(){
   const s=state.stats;if(!s)return;
@@ -197,7 +197,7 @@ function table(headers,rows){return rows.length?'<div class="table-scroll"><tabl
 function statusBadge(s){return '<span class="status '+safe(Object.hasOwn(statusName,s)?s:'')+'">'+safe(statusName[s]||s||'—')+'</span>'}
 function selectedInquiries(){const f=$('statusFilter').value,k=$('search').value.trim().toLowerCase();return (state.inquiries||[]).filter(i=>(f==='all'||i.status===f)&&(!k||[i.name,i.email,i.phone,i.message,typeName[i.type]].some(s=>String(s||'').toLowerCase().includes(k))))}
 function inquiryTable(list){return table(['접수 시간','문의 유형','이름 / 이메일','언어','상태'],list.map(i=>[safe(stamp(i.createdAt)),safe(typeName[i.type]||i.type),'<button class="link" data-inquiry="'+safe(i.id)+'">'+safe(i.name)+'</button><br><small>'+safe(i.email)+'</small>',safe(langName[i.lang]||i.lang),statusBadge(i.status)]))}
-function renderInquiries(){if(!state.inquiries)return;$('recent').innerHTML=inquiryTable(state.inquiries.slice(0,6));const list=selectedInquiries();$('inquiryList').innerHTML=inquiryTable(list);$('inquiryLimit').textContent='조회 '+state.inquiries.length+'건 · 표시 '+list.length+'건'+(state.inquiries.length>=300?' · 최대 300건 조회. 기준일을 좁혀 확인해 주세요.':'')}
+function renderInquiries(){if(!state.inquiries)return;$('recent').innerHTML=inquiryTable(state.inquiries.slice(0,6));const list=selectedInquiries();$('inquiryList').innerHTML=inquiryTable(list);$('inquiryLimit').textContent='조회 '+state.inquiries.length+'건 · 표시 '+list.length+'건 · 표시된 문의 중 영문 '+list.filter(i=>i.lang==='en').length+'건 · 중문 '+list.filter(i=>i.lang==='zh').length+'건'+(state.inquiries.length>=300?' · 최대 300건 조회. 기준일을 좁혀 확인해 주세요.':'')}
 function renderChart(){
   if(!state.rangeStats)return;
   const days=Array.from({length:7},(_,i)=>addDay(state.day,i-6)),values=days.map(d=>state.rangeStats[d]?.pageViews||0),max=Math.max(1,...values);

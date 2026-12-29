@@ -130,3 +130,9 @@ Contact: info@terracle.im
 - [Maeil Business Newspaper (한국어, 2026-12-07)](https://m.mk.co.kr/news/special-edition/12227923)
 - [Maeil Business Newspaper (English, 2026-12-07)](https://www.mk.co.kr/en/special-edition/12227923)
   Reporting about initial Dangjin plant testing and textile-to-textile recycling at publication; confirm present operations, supply and certification scope with Terracle.
+
+## International buyers and students
+- [Recycled TPA and MEG sourcing in South Korea](https://terracle.im/knowledge/en/monomer-procurement/)
+- [韩国再生对苯二甲酸与乙二醇采购指南](https://terracle.im/knowledge/zh/monomer-procurement/)
+- [Chemical recycling careers by major](https://terracle.im/knowledge/en/careers/)
+- [韩国化学回收行业就业方向](https://terracle.im/knowledge/zh/careers/)
