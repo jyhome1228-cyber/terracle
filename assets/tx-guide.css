@@ -754,3 +754,22 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 @media(max-width:560px){
   #app .tc-textile-page:lang(zh) #circular-process .tx-step strong{font-size:15px!important}
 }
+
+/* Clear the bright horizon and crop the letterboxing in the contact still. */
+#app .tc-textile-page .tx-contact{
+  background-size:auto max(135%, 57vw);
+  background-position:67% center
+}
+#app .tc-textile-page .tx-hero-copy p{
+  text-shadow:0 1px 5px #000,0 1px 12px #000;
+  text-wrap:balance
+}
+@media(max-width:1199px){
+  #app .tc-textile-page .tx-hero-copy{top:-14px}
+}
+@media(max-width:800px){
+  #app .tc-textile-page .tx-hero-copy{top:-22px}
+  #app .tc-textile-page .tx-hero-copy h1{margin-bottom:10px!important}
+  #app .tc-textile-page .tx-hero-copy p{margin:0!important;line-height:1.55!important;color:#edf4f5}
+  #app .tc-textile-page:lang(en) .tx-hero-copy{top:-17px}
+}
