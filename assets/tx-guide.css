@@ -669,7 +669,7 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 #app #guide .tx-fibre-data{min-width:0}
 #app #guide .tx-fibre-data img{display:block;width:100%;height:auto;aspect-ratio:2.5;object-fit:cover}
 #app #guide .tx-woven{
-  margin:18px auto 0;width:80%;box-sizing:border-box;padding:24px clamp(14px,1.7vw,28px);position:relative;
+  margin:18px auto 0;width:100%;box-sizing:border-box;padding:24px clamp(14px,1.7vw,28px);position:relative;
   color:#192d30;background:
     linear-gradient(90deg,#203b4020,transparent 3%,#ffffff0e 40%,transparent 97%,#203b4018),
     repeating-linear-gradient(0deg,#344b5210 0 .65px,transparent .65px 2.4px),
@@ -1045,3 +1045,14 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
  #app #technology .tx-years:lang(ko)>div{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:8px}
  #app #technology .tx-years:lang(ko) b{font-size:16px}
 }
+
+#app #guide .cotton-inquiry{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;min-height:44px;padding:0 24px;color:#07191d;background:#9edbe5;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s}
+#app #guide .cotton-inquiry:is(:focus-visible,:hover){background:#cff6fc}
+#app #circular-process .tx-process{--disc:clamp(56px,5vw,76px)}
+#app #circular-process .tx-step .stage-icon{width:var(--disc);height:var(--disc);box-sizing:border-box;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #8ccacd85;border-radius:50%;background:#0a0f11;color:#9edbe5;position:relative;z-index:3}
+#app #circular-process .stage-icon::after{display:none}
+#app #circular-process .tx-step .stage-icon svg{width:48%;height:auto;margin:0;color:inherit}
+#app #circular-process .tx-step:last-of-type .stage-icon{background:#9edbe5;color:#09272d;border-color:#9edbe5}
+#app #circular-process .tx-rail{top:calc(var(--disc)/2 - .5px)}
+#app #circular-process .tx-rail-segment{margin-inline:calc(var(--disc)/2 + 8px)}
+#app #circular-process .tx-rail{z-index:0}
