@@ -130,3 +130,35 @@
 @container(max-width:850px) {
   #app #challenge .tf-track { --flow-head-h: clamp(9px,3.6cqw,18px) }
 }
+
+/* Continue the same Value Chain visual language through all six process steps.
+   The continuous animation rail remains in place; the five connectors are visual only. */
+#app #circular-process .tx-rail {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  background: transparent;
+  --flow-fade: #0d0d0d;
+  --flow-tip: #8ccacd;
+  --flow-head-h: clamp(12px,1.3vw,20px);
+  --flow-head-w: calc(var(--flow-head-h) / 2 + .5px);
+}
+#app #circular-process .tx-rail-segment {
+  position: relative;
+  display: block;
+  height: 1px;
+  min-width: 0;
+  margin: 0 10px 0 8px;
+  background: linear-gradient(90deg,var(--flow-fade),var(--flow-tip));
+}
+#app #circular-process .tx-rail-segment::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: var(--flow-head-w);
+  height: var(--flow-head-h);
+  transform: translateY(-50%);
+  background: linear-gradient(90deg,var(--flow-fade),var(--flow-tip));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 35'%3E%3Cpath d='M.5 .5A17 17 0 0 1 .5 34.5' fill='none' stroke='white' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 35'%3E%3Cpath d='M.5 .5A17 17 0 0 1 .5 34.5' fill='none' stroke='white' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
