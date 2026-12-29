@@ -479,3 +479,41 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 #app #technology .tx-history-timeline>div::before{left:-24px}
 #app #technology .tx-history-timeline::before{left:calc(var(--inset) + 4px)}
 #app #technology .tx-chronology-copy .tx-text-sentence{line-break:strict}
+
+/* Hydrolysis: reactants and recovered materials */
+#app #technology .tx-chem{padding:22px;gap:22px 7%;grid-template-columns:1.15fr 1fr .85fr}
+#app #technology .tx-chem>div:nth-child(-n+2){grid-row:1/3}
+#app #technology .tx-chem>div:nth-child(2){grid-column:2}
+#app #technology .tx-chem>div:nth-child(n+3){grid-column:3}
+#app #technology .tx-chem svg{height:clamp(90px,8vw,138px);margin-bottom:6px}
+#app #technology .tx-chem>div:nth-child(n+3) svg{height:clamp(53px,4.8vw,80px)}
+#app #technology .tx-chem>div+div:before{content:'→';top:calc(50% - 24px);right:108%;line-height:1}
+#app #technology .tx-chem>div:nth-child(3):after{content:none}
+#app #technology .tx-chem>div:nth-child(4):before{content:'+';top:-19px;right:0;left:0}
+#app #technology .tx-chem>div:nth-child(3):before{top:calc(100% + 3px)}
+#app #technology :is(.tx-invest,.tx-history-timeline)>div{grid-template-columns:minmax(145px,36%) 1fr;gap:16px}
+#app #technology .tx-history-alternatives ul li strong.tx-alt-term{display:block;font-size:var(--tx-item);line-height:1.45;margin-bottom:12px}
+#app #technology .tx-history-alternatives ul li span{display:block;text-wrap:pretty;line-height:1.75}
+#app #technology .tx-commercial-copy small{display:block;margin:6px 0 22px}
+#app #technology .tx-commercial-copy .read-line+.read-line{margin-top:7px}
+#app #technology .tx-commercial-copy .tx-commercial-conclusion{margin-top:28px!important}
+#app #technology .tx-commercial-conclusion .read-line:first-child{font-weight:550;color:#9edbe5}
+#app #technology .tx-commercial-copy .read-line{word-break:keep-all;text-wrap:balance}
+#app #technology .tx-commercial-copy .unit{white-space:nowrap}
+@media(max-width:1050px){
+#app #technology .tx-chem svg{max-width:230px;margin-inline:auto}
+#app #technology .tx-chem>div:nth-child(n+3) svg{height:72px}
+}
+@media(max-width:640px){
+#app #technology .tx-chem{grid-template-columns:1fr 1fr;gap:34px 13%;padding:20px 16px}
+#app #technology .tx-chem>div:nth-child(n){grid-column:auto;grid-row:auto}
+#app #technology .tx-chem>div:nth-child(n) svg{height:clamp(62px,18vw,92px)}
+#app #technology .tx-chem>div:nth-child(3):before{content:'↓';top:-25px;right:auto;left:calc(115% - 7px)}
+#app #technology .tx-chem>div:nth-child(4):before{top:calc(50% - 22px);left:auto;right:110%}
+#app #technology :is(.tx-invest,.tx-history-timeline)>div{grid-template-columns:43% 1fr;gap:8px}
+#app #technology .tx-history-alternatives ul li strong.tx-alt-term{margin-bottom:7px}
+}
+@media(min-width:641px){
+#app #technology .tx-invest{padding-left:calc(var(--inset) + 24px)}
+#app #technology .tx-invest b{font-size:clamp(20px,1.55vw,25px)}
+}
