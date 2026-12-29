@@ -405,3 +405,29 @@
  #app #technology .tx-history-timeline>div::before{left:-20px}
  #app #technology .tx-history-timeline b,#app #technology .tx-invest b{font-size:17px}
 }
+
+/* Textile reading rhythm */
+#app .tc-textile-page :is(h2,h3,h4,summary){text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+#app .tc-textile-page :is(p,li,td,small):lang(ko){word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+#app .tc-textile-page p:lang(ko):has(br){text-wrap:balance}
+#app .tc-textile-page #circular-process .tc-benefit + .tx-inner{padding-top:clamp(44px,5vw,80px)}
+#app .tc-textile-page .tx-product-block,#app .tc-textile-page .tx-regulation,#app .tc-textile-page .tx-guide-materials{margin-top:clamp(44px,5vw,80px)}
+#app .tc-textile-page .tx-copy p.tx-kicker{font-size:13px!important;line-height:1.5!important;letter-spacing:.075em;color:#9edbe5;font-weight:600;margin:0 0 10px}
+#app .tc-textile-page .tx-guide-materials p.tx-note{font-size:13px!important;line-height:1.65;color:#adbabe;margin-top:18px}
+#app .tc-textile-page #technology small:lang(zh){display:block;word-break:normal;overflow-wrap:anywhere;line-break:anywhere;padding-right:8px;box-sizing:border-box}
+#app .tc-textile-page .tx-regulation li{align-items:baseline}
+#app .tc-textile-page #waste .tx-waste-panel>p{max-width:100%}
+#app .tc-textile-page .tx-guide-materials .tx-head>p{max-width:100%}
+@media(min-width:851px){
+ #app .tc-textile-page{--tx-chapter:clamp(26px,2vw,30px);--tx-sub:20px;--tx-topic:22px}
+ #app .tc-textile-page .tx-guide-materials .tx-head{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--tx-eg);align-items:end}
+ #app .tc-textile-page .tx-guide-materials .tx-head>p{margin:0}
+ #app .tc-textile-page .tx-hero .tx-copy{max-width:100%}
+}
+@media(max-width:850px){
+ #app .tc-textile-page .tx-copy p.tx-kicker{font-size:12px!important}
+ #app .tc-textile-page .tx-section{padding-block:42px}
+ #app .tc-textile-page .tx-benefit-copy{gap:14px}
+ #app .tc-textile-page .tx-regulation li{gap:6px}
+ #app .tc-textile-page .tx-head>p{margin-top:14px}
+}
