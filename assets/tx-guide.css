@@ -1072,3 +1072,18 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
   #app #origins .tx-mass>div>.tx-dot-field{grid-column:2;grid-row:1/3;margin:0;align-self:center}
   #app #origins .tx-mass>div>span:last-child{grid-column:2;grid-row:3;margin-top:8px}
 }
+
+/* Editorial review 36 — two metrics, stronger partner categories and material guidance. */
+@media(min-width:681px){
+  #app #technology .tx-records.tx-figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#app #industry .tx-model-list .t2-model .tx-photo{object-position:50% 50%}
+#app .tc-textile-page #industry .tx-industry-index h3{color:var(--tx-accent);font-size:clamp(18px,1.35vw,22px)!important;font-weight:600;line-height:1.35}
+#app #guide .tx-guide-question{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 28px;margin:0 0 24px}
+#app #guide .tx-guide-question h3{margin:0!important}
+#app #guide .tx-guide-question strong{color:var(--tx-accent);font-weight:600;font-size:clamp(20px,1.75vw,28px);line-height:1.4;letter-spacing:-.035em}
+@media(max-width:680px){
+  #app #guide .tx-guide-question{display:grid;gap:9px;margin-bottom:18px}
+  #app #guide .tx-guide-question strong{font-size:20px}
+  #app .tc-textile-page #industry .tx-industry-index h3{font-size:17px!important}
+}
