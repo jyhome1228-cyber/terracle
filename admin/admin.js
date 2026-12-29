@@ -30,7 +30,7 @@ function stopData(){
   $('detailContent').replaceChildren();$('detailNote').value='';$('audit').replaceChildren();$('toast').hidden=true;
 }
 function resetView(){
-  for(const id of ['dailyViews','weeklyViews','monthlyViews','dailyMeetings','statInquiries','statPending','periodSessions','periodVisits','periodExternal','periodViews','periodMeeting'])$(id).textContent='—';
+  for(const id of ['dailyViews','weeklyViews','monthlyViews','dailyMeetings','statInquiries','statPending','periodSessions','periodVisits','periodExternal','periodViews','periodMeeting','dailyContext','coverage','viewGoal'])$(id).textContent='—';
   for(const id of ['recent','inquiryList','visitList','report','chart','breakdowns'])$(id).textContent='조회 중…';
   $('moreVisits').hidden=true;$('inquiryLimit').textContent='';
 }
@@ -74,9 +74,15 @@ async function pendingCount(epoch){
 }
 function visitorCount(s){return s?.visitorIds?.size?num(s.visitorIds.size):s?.pageViews?'미집계':'0';}
 function rangeVisitors(length){const start=addDay(state.day,1-length);return mergeStats(Object.entries(state.rangeStats||{}).filter(([d])=>d>=start&&d<=state.day).map(([,v])=>v));}
+function visitContext(s){
+  const unknown=Number(s.bySource?.other||0);
+  return '확인된 외부 유입 '+num(s.sessions)+'회 · 출처 미분류 '+num(unknown)+'회 · 문의 페이지 조회 '+num(s.byPage?.contact||0)+'회'+(unknown?' (미분류 조회의 유입 경로와 방문 인원은 알 수 없습니다.)':'');
+}
 function statRender(){
   const s=state.stats;if(!s)return;
   $('dailyViews').textContent=num(s.pageViews)+'회';
+  $('viewGoal').textContent='일 50회 조회 목표 · '+(s.pageViews>=50?'달성':num(50-s.pageViews)+'회 남음');
+  $('dailyContext').textContent='선택일 동의 순방문자 '+visitorCount(s)+' · '+visitContext(s)+' 반복 조회 포함';
   $('weeklyViews').textContent=num(rangeVisitors(7).pageViews)+'회';
   $('monthlyViews').textContent=num(rangeVisitors(30).pageViews)+'회';
   $('dailyMeetings').textContent=num(s.meetingClicks)+'회';
@@ -199,7 +205,7 @@ function renderChart(){
 }
 function mergeStats(list){const total={visitorIds:new Set(),sessionIds:new Set(),sessions:0,pageViews:0,meetingClicks:0,byPage:{},byLanguage:{},byDevice:{},bySource:{}};for(const s of list){for(const id of s.visitorIds||[])total.visitorIds.add(id);for(const id of s.sessionIds||[])total.sessionIds.add(id);for(const k of ['sessions','pageViews','meetingClicks'])total[k]+=Number(s[k])||0;for(const k of ['byPage','byLanguage','byDevice','bySource'])for(const [name,n] of Object.entries(s[k]||{}))total[k][name]=(total[k][name]||0)+(Number(n)||0)}return total}
 function breakdown(title,map,labels){const entries=Object.entries(map||{}).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>Number(x[1])||0));return '<div class="breakdown"><h3>'+safe(title)+'</h3>'+(entries.length?entries.map(([k,v])=>'<div class="metric"><span>'+safe(labels[k]||k)+'</span><div class="meter"><i style="width:'+Math.min(100,Math.max(0,(Number(v)||0)/max*100))+'%"></i></div><b>'+num(v)+'</b></div>').join(''):'<p class="muted">데이터 없음</p>')+'</div>'}
-function renderPeriod(){if(!state.rangeStats)return;const length=Number($('period').value),start=addDay(state.day,1-length),s=mergeStats(Object.entries(state.rangeStats).filter(([d])=>d>=start&&d<=state.day).map(([,v])=>v));$('periodSessions').textContent=visitorCount(s);$('periodVisits').textContent=s.sessionIds.size?num(s.sessionIds.size):'—';$('periodExternal').textContent=num(s.sessions);$('periodViews').textContent=num(s.pageViews)+'회';$('periodMeeting').textContent=num(s.meetingClicks);$('breakdowns').innerHTML=breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)}
+function renderPeriod(){if(!state.rangeStats)return;const length=Number($('period').value),start=addDay(state.day,1-length),s=mergeStats(Object.entries(state.rangeStats).filter(([d])=>d>=start&&d<=state.day).map(([,v])=>v));$('coverage').textContent=visitContext(s);$('periodSessions').textContent=visitorCount(s);$('periodVisits').textContent=s.sessionIds.size?num(s.sessionIds.size):'—';$('periodExternal').textContent=num(s.sessions);$('periodViews').textContent=num(s.pageViews)+'회';$('periodMeeting').textContent=num(s.meetingClicks);$('breakdowns').innerHTML=breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)}
 function visits(){return [...new Map([...(state.visits||[]),...state.extraVisits,...(state.legacyVisits||[])].map(i=>[i.id,i])).values()].sort((a,b)=>b.createdAt?.toMillis?.()-a.createdAt?.toMillis?.())}
 function renderVisits(){if(!state.visits)return;$('visitList').innerHTML=table(['접속 시간','페이지','이벤트','언어','기기','유입 분류','기록 방식'],visits().map(i=>[safe(stamp(i.createdAt)),safe(pageName[i.page]||i.page),safe(eventName[i.event]||i.event),safe(langName[i.lang]||i.lang),safe(deviceName[i.device]||i.device),safe(sourceName[i.source]||i.source),i.visitor?'동의 방문':i.session?'세션 기록':'비식별 조회']))}
 function renderReport(){if(state.report===null)return;const s=state.report;if(!s){$('report').innerHTML='<p class="empty">선택일에 생성된 보고서가 없습니다.</p>';return}$('report').innerHTML=table(['일자','동의 순방문자','기록된 세션','외부 유입 조회','방문 기록(페이지 조회)','신규 문의','현재 미처리','미팅 클릭'],[[safe(s.day),s.visitorIds?.size?num(s.visitorIds.size):'—',s.sessionIds?.size?num(s.sessionIds.size):'—',num(s.sessions),num(s.pageViews),num(s.inquiries),num(s.pending),num(s.meetingClicks)]])+'<div class="breakdowns">'+breakdown('페이지별 조회',s.byPage,pageName)+breakdown('언어별 조회',s.byLanguage,langName)+breakdown('기기별 조회',s.byDevice,deviceName)+breakdown('유입 분류별 조회',s.bySource,sourceName)+'</div>'}

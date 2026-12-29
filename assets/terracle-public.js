@@ -56,7 +56,8 @@ const put=(store,key,value)=>{try{store.setItem(key,value)}catch{}};
 let memoryChoice=null,sessionId='',initialSource='',sentPage=false;
 function doNotTrack(){return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'}
 function sourceCategory(){
-  if(query.has('utm_source')||query.has('utm_medium'))return 'campaign';
+  const incoming=new URLSearchParams(location.search);
+  if(incoming.has('utm_source')||incoming.has('utm_medium'))return 'campaign';
   try{const u=new URL(document.referrer),h=u.hostname.toLowerCase();if(h===location.hostname||/(^|\.)terracle\.im$/.test(h))return 'direct';if(/(^|\.)(google\.[a-z.]+|naver\.com|daum\.net|bing\.com|duckduckgo\.com|baidu\.com|yahoo\.com)$/.test(h))return 'search';if(/(^|\.)(linkedin\.com|youtube\.com|facebook\.com|instagram\.com|x\.com|twitter\.com|t\.co|kakao\.com)$/.test(h))return 'social';return 'referral'}catch{return 'direct'}
 }
 function deviceCategory(){const ua=navigator.userAgent||'';return /iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'tablet':/Mobi|iPhone|Android/i.test(ua)?'mobile':'desktop'}
