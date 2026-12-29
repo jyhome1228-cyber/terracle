@@ -736,7 +736,7 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 #app #waste .tx-data-body p{max-width:none;margin:0}
 #app #waste .tx-data-body p+p{margin-top:16px}
 #app .tc-textile-page .tx-data-panel{
-  min-width:0;margin:0;position:relative;padding:var(--figure-pad);
+  min-width:0;margin:0;padding:var(--figure-pad);
   background:#0a0f11;border:1px solid rgb(255 255 255 / 12%);border-radius:10px;
   box-sizing:border-box;container-type:inline-size;color:#eef3f4;line-height:1.55;
   font-size:var(--tx-text);font-variant-numeric:tabular-nums
@@ -1000,29 +1000,12 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
   #app #technology .tx-comparison tbody tr td:last-child{color:#c5e9ed;background:var(--tx-highlight)}
 }
 
-/* Replay is an enhancement. The charts remain complete without it. */
-#app .tx-data-panel .tx-replay{
-  position:absolute;right:calc(var(--figure-pad) - 12px);top:calc(var(--figure-pad) - 9px);
-  display:grid;place-items:center;width:44px;height:44px;min-width:0;min-height:0;
-  appearance:none;border:0;margin:0;padding:0;color:#92b3b8;background:transparent;cursor:pointer
-}
-#app .tx-data-panel .tx-replay:is(:hover,:focus-visible){color:#c1f7ff}
-#app .tx-data-panel .tx-replay:focus-visible{outline:1px solid var(--tx-accent);outline-offset:-3px}
-#app #origins .tx-can-play figcaption{padding-right:32px}
-#app #waste .tx-can-play .tx-poly-unit span{padding-inline:33px}
-#app #waste .tx-can-play .tx-breakdown strong{padding-right:30px}
 #app #waste .t2-shirts svg{cursor:pointer;pointer-events:auto}
-#app .tx-data-panel .tx-replay[hidden]{display:none}
 @media(max-width:1150px){
   #app .tc-textile-page #circular-process .tx-benefit-copy:lang(en){grid-template-columns:minmax(0,1fr);gap:26px}
 }
 @media(max-width:640px){
-  #app #waste .tx-can-play .tx-breakdown strong{padding-right:0}
-  #app #waste .tx-can-play .tx-pictogram strong{padding-right:28px}
   #app #circular-process .tx-benefit-icon{width:23px;height:23px}
-  #app #waste .tx-can-play .tx-poly-unit span{padding-inline:0}
-  #app #waste .tx-can-play.tx-poly-stats{padding-top:calc(var(--figure-pad) + 29px)}
-  #app #waste .tx-poly-stats .tx-replay{top:0;right:0}
 }
 @media(prefers-reduced-motion:no-preference){
   #app :is(.tx-mass>div,.tx-poly-unit) b{transition:color .2s}

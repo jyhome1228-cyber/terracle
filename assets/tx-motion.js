@@ -137,12 +137,6 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const running = new Map()
   const supported = !!Element.prototype.animate
-  const lang = document.documentElement.lang.split('-')[0]
-  const labels = {
-    ko: ['폐섬유 비율 그래프 다시 재생', '폐의류 처리 현황 다시 재생', '폴리에스터 비율 그래프 다시 재생'],
-    en: ['Replay textile waste shares', 'Replay garment outcomes', 'Replay polyester shares'],
-    zh: ['重播废纺织品来源占比图', '重播废旧衣物处理方式图', '重播聚酯占比图']
-  }[lang] || []
   function animate(node, frames, duration, delay=0, easing='cubic-bezier(.22,.75,.28,1)') {
     if (!supported || reduced.matches) return
     running.get(node)?.cancel()
@@ -203,27 +197,6 @@
       if (!node.matches('.t2-shirts')) node.addEventListener('click', () => play(node))
     })
   })
-  if (supported) {
-    page.querySelectorAll('.tx-data-panel').forEach((panel,i) => {
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.className = 'tx-replay'
-      button.setAttribute('aria-label',labels[i] || 'Replay chart')
-      button.title = button.getAttribute('aria-label')
-      button.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.5 9.5a8.3 8.3 0 1 1 .2 6.1"/></svg>'
-      button.addEventListener('click', () => {
-        replay(panel)
-        animate(button.firstElementChild, [{transform:'rotate(0)'},{transform:'rotate(-360deg)'}], 610)
-      })
-      panel.append(button)
-      function sync() {
-        button.hidden = reduced.matches
-        panel.classList.toggle('tx-can-play', !reduced.matches)
-      }
-      sync()
-      reduced.addEventListener?.('change',sync)
-    })
-  }
   reduced.addEventListener?.('change', () => {
     if (reduced.matches) running.forEach(animation => animation.cancel())
   })
