@@ -2019,6 +2019,7 @@
   </section>
 
   <!-- INTRO -->
+  <nav class="trf-inner" id="tc-student" aria-label="채용 바로가기" hidden><a class="trf-job-row" href="/knowledge/careers/"><span class="trf-job-title">대학생·신입 직무 가이드 · 현직자 인터뷰</span></a><a class="trf-job-row" href="#terracle-jobs"><span class="trf-job-title">채용 공고와 지원 문의</span></a></nav>
   <section class="trf-section trf-stars trf-trail-section trf-intro-section">
     <div class="trf-trail-layer" aria-hidden="true"></div>
 
@@ -2402,6 +2403,7 @@
     var reduceMotion = motionPreference && motionPreference.matches;
 
     var revealItems = root.querySelectorAll(".trf-reveal");
+    if(document.documentElement.lang==='ko')root.querySelector('#tc-student').hidden=false;
     var jobList = root.querySelector("#terracleRecruitJobList");
 
     /* ---------------------------------------------------------
@@ -2814,6 +2816,9 @@
     // Preserve the supplied Jobs layout and link to the live board instead.
     if(jobList){
       jobList.innerHTML='<a class="trf-job-row" href="https://kr.terracle.im/recu2/" target="_blank" rel="noopener"><span class="trf-job-title">공식 채용 게시판에서 공고 확인하기</span><span class="trf-job-arrow" aria-hidden="true">→</span></a>';
+      if(document.documentElement.lang==='ko'){
+        jobList.insertAdjacentHTML('afterbegin','<a class="trf-job-row" href="https://www.jobkorea.co.kr/company/48647721/Recruit"><span class="trf-job-title">잡코리아에서 테라클 공고 확인하기</span></a><a class="trf-job-row" href="mailto:info@terracle.im?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%A7%80%EC%9B%90%20%EA%B0%80%EB%8A%A5%20%EC%A7%81%EB%AC%B4%20%EB%B0%8F%20%EC%9D%BC%EC%A0%95"><span class="trf-job-title">희망 직무와 지원 일정 문의하기</span></a>');
+      }
     }
 
     force3DWords();
