@@ -567,3 +567,26 @@
     document.getElementById('app').replaceChildren(...el.children);
   }
 })();
+
+/* Service navigation and textile guide, shared by all three locales. */
+;(() => {
+  const menu = document.querySelector('#main-nav .nav-service .nav-product__submenu')
+  if (!menu) return
+  const prefix = location.pathname.match(/^\/(en-|zh-)/)?.[1] ||
+    ({en:'en-',zh:'zh-'})[new URLSearchParams(location.search).get('lang')] || ''
+  const href = '/' + prefix + 'textile-recycling.html'
+  const link = document.createElement('a')
+  link.href = href
+  link.textContent = 'Textile Recycling'
+  if (location.pathname === href) link.setAttribute('aria-current','page')
+  if (!menu.querySelector('a[href*="textile-recycling"]')) menu.insertBefore(link,menu.querySelector('[href*="business-support"]'))
+  const copy = document.querySelector('.tc-service-test .tc-service-copy')
+  if (!copy || copy.querySelector('.tc-textile-entry')) return
+  const entry = document.createElement('a')
+  entry.className = 'tc-textile-entry'
+  entry.href = href
+  entry.setAttribute('data-no-translate','')
+  entry.textContent = ({'en-':'Explore textile recycling','zh-':'了解废旧纺织品回收'})[prefix] || '의류·폐섬유 재활용 안내'
+  entry.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;margin-top:16px;color:#9edbe5;font-size:16px;font-weight:600;letter-spacing:-.02em;border-bottom:1px solid #9edbe580;text-decoration:none'
+  copy.append(entry)
+})()
