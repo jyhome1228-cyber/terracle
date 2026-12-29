@@ -2,7 +2,7 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Terracle 新闻</title>
-    <link>https://terracle.im/zh-news.html</link>
+    <link>https://terracle.im/?page=news&amp;lang=zh</link>
     <description>Terracle企业、化学回收及资源循环相关公开新闻摘要。</description>
     <language>zh-cn</language>
     <lastBuildDate>Thu, 23 Jul 2026 00:00:00 +0900</lastBuildDate>

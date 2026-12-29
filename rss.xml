@@ -2,7 +2,7 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>테라클 뉴스</title>
-    <link>https://terracle.im/news.html</link>
+    <link>https://terracle.im/?page=news</link>
     <description>테라클의 화학적 재활용, 자원순환 및 기업 관련 공개 보도자료와 뉴스 요약.</description>
     <language>ko</language>
     <lastBuildDate>Thu, 23 Jul 2026 00:00:00 +0900</lastBuildDate>
