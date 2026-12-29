@@ -114,32 +114,6 @@
   sync()
 })()
 
-/* Highlight only the shirts belonging to a selected outcome. The full breakdown remains readable. */
-;(() => {
-  const chart = document.querySelector('#waste .t2-chart')
-  if (!chart) return
-  const keys = Array.from(chart.querySelectorAll('.t2-key'))
-  const shirts = chart.querySelectorAll('.t2-shirts svg')
-  let selected = null
-  function show(key) {
-    shirts.forEach(shirt => shirt.classList.toggle('tx-dim', !!key && shirt.dataset.group !== key.dataset.group))
-    keys.forEach(item => item.classList.toggle('tx-focus', item === key))
-  }
-  function select(key) {
-    selected = key
-    keys.forEach(item => item.setAttribute('aria-pressed', String(item === key)))
-    show(key)
-  }
-  keys.forEach(key => {
-    key.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !selected) show(key) })
-    key.addEventListener('pointerleave', () => show(selected))
-    key.addEventListener('focus', () => { if (key.matches(':focus-visible')) show(key) })
-    key.addEventListener('blur', () => show(selected))
-    key.addEventListener('click', () => select(key === selected ? null : key))
-  })
-  chart.addEventListener('keydown', e => { if (e.key === 'Escape') select(null) })
-})()
-
 /* Keep 1,000 dots per sample, with larger spacing on narrow screens. */
 ;(() => {
   const compact = matchMedia('(max-width: 560px)')
@@ -156,47 +130,149 @@
   compact.addEventListener?.('change', fit)
 })()
 
-/* Draw the data once on entry. All figures render at their final values without motion. */
+/* Replay data in place, without replacing the text or changing a selected outcome. */
 ;(() => {
-  if (!window.IntersectionObserver || !Element.prototype.animate) return
+  const page = document.querySelector('.tc-textile-page')
+  if (!page) return
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  if (reduced.matches) return
-  const playing = new Set()
-  function draw(node, frames, duration, delay, easing = 'cubic-bezier(.22,.75,.28,1)') {
-    const animation = node.animate(frames, {duration, delay, easing, fill:'backwards'})
-    playing.add(animation)
-    animation.onfinish = animation.oncancel = () => playing.delete(animation)
+  const running = new Map()
+  const supported = !!Element.prototype.animate
+  const lang = document.documentElement.lang.split('-')[0]
+  const labels = {
+    ko: ['폐섬유 비율 그래프 다시 재생', '폐의류 처리 현황 다시 재생', '폴리에스터 비율 그래프 다시 재생'],
+    en: ['Replay textile waste shares', 'Replay garment outcomes', 'Replay polyester shares'],
+    zh: ['重播废纺织品来源占比图', '重播废旧衣物处理方式图', '重播聚酯占比图']
+  }[lang] || []
+  function animate(node, frames, duration, delay=0, easing='cubic-bezier(.22,.75,.28,1)') {
+    if (!supported || reduced.matches) return
+    running.get(node)?.cancel()
+    const animation = node.animate(frames, {duration,delay,easing,fill:'backwards'})
+    running.set(node,animation)
+    animation.onfinish = animation.oncancel = () => {
+      if (running.get(node) === animation) running.delete(node)
+    }
   }
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
+  function play(node, delay=0) {
+    if (!supported || reduced.matches) return
+    if (node.matches('.tx-mass>div')) {
+      const bar = node.querySelector('rect')
+      const dots = bar.width.baseVal.value / 10
+      animate(bar, [{clipPath:'inset(0 100% 0 0) fill-box'}, {clipPath:'inset(0 0% 0 0) fill-box'}],
+              dots === 3 ? 420 : 790, delay, 'steps(' + dots + ',end)')
+      animate(node.querySelector('b'), [{opacity:.55, transform:'translateY(3px)'}, {opacity:1, transform:'none'}], 420, delay)
+    } else if (node.matches('.tx-poly-unit')) {
+      const arc = node.querySelector('circle[stroke-dasharray]')
+      animate(arc, [{strokeDasharray:'0 100'}, {strokeDasharray:arc.getAttribute('stroke-dasharray')}], 890, delay)
+    } else if (node.matches('.tx-benefit-copy>div')) {
+      node.querySelectorAll('path').forEach((path, i) => {
+        animate(path, [{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}], 590, delay + 78*i)
+      })
+    } else if (node.matches('.tx-records>div')) {
+      node.querySelectorAll('b,span').forEach(text => {
+        animate(text, [{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}], 460, delay)
+      })
+    } else if (node.matches('.t2-shirts')) {
+      node.querySelectorAll('svg').forEach((icon,i) => {
+        animate(icon, [{transform:'translateY(3px) scale(.7)'},{transform:'none'}],
+                350, Math.floor(i/10)*38 + (i%10)*16)
+      })
+    }
+  }
+  const targets = '.tx-mass>div,.tx-poly-unit,.t2-shirts,.tx-records>div,.tx-benefit-copy>div'
+  function replay(group) {
+    group.querySelectorAll(targets).forEach((node,i) => play(node, i*105))
+  }
+  const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
       if (!isIntersecting) continue
       observer.unobserve(target)
-      if (target.matches('.tx-mass')) {
-        target.querySelectorAll('rect').forEach((bar, i) => {
-          const count = bar.width.baseVal.value / 10
-          draw(bar, [{clipPath:'inset(0 100% 0 0) fill-box'}, {clipPath:'inset(0 0% 0 0) fill-box'}],
-               i ? 850 : 375, i * 130, 'steps(' + count + ',end)')
-        })
-      } else if (target.matches('.t2-shirts')) {
-        target.querySelectorAll('svg').forEach((icon, i) => {
-          draw(icon, [{transform:'translateY(4px) scale(.82)',opacity:.18}, {transform:'none'}],
-               340, Math.floor(i / 10) * 42 + (i % 10) * 16)
-        })
-      } else if (target.matches('.tx-poly-stats')) {
-        target.querySelectorAll('circle[stroke-dasharray]').forEach((ring, i) => {
-          draw(ring, [{strokeDasharray:'0 100'}, {strokeDasharray:ring.getAttribute('stroke-dasharray')}], 980, 130 * i)
-        })
-      } else {
-        target.querySelectorAll('b,span').forEach((text, i) => {
-          draw(text, [{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}], 460, Math.floor(i / 2) * 100)
-        })
-      }
+      replay(target)
     }
   }, {threshold:.12})
-  document.querySelectorAll('#origins .tx-mass,#waste .t2-shirts,#waste .tx-poly-stats,#technology .tx-records').forEach(node => observer.observe(node))
-  reduced.addEventListener?.('change', () => {
-    if (!reduced.matches) return
-    observer.disconnect()
-    playing.forEach(animation => animation.cancel())
+  page.querySelectorAll('.tx-data-panel,.tx-records,.tx-benefit-copy').forEach(group => {
+    observer?.observe(group)
+    if (group.matches('.tx-data-panel')) {
+      group.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') replay(group)
+      })
+    }
+    group.querySelectorAll(targets).forEach(node => {
+      node.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse' && (!group.matches('.tx-data-panel') || group.contains(e.relatedTarget))) play(node)
+      })
+      if (!node.matches('.t2-shirts')) node.addEventListener('click', () => play(node))
+    })
   })
+  if (supported) {
+    page.querySelectorAll('.tx-data-panel').forEach((panel,i) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'tx-replay'
+      button.setAttribute('aria-label',labels[i] || 'Replay chart')
+      button.title = button.getAttribute('aria-label')
+      button.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.5 9.5a8.3 8.3 0 1 1 .2 6.1"/></svg>'
+      button.addEventListener('click', () => {
+        replay(panel)
+        animate(button.firstElementChild, [{transform:'rotate(0)'},{transform:'rotate(-360deg)'}], 610)
+      })
+      panel.append(button)
+      function sync() {
+        button.hidden = reduced.matches
+        panel.classList.toggle('tx-can-play', !reduced.matches)
+      }
+      sync()
+      reduced.addEventListener?.('change',sync)
+    })
+  }
+  reduced.addEventListener?.('change', () => {
+    if (reduced.matches) running.forEach(animation => animation.cancel())
+  })
+
+  const chart = page.querySelector('#waste .t2-chart')
+  if (!chart) return
+  const keys = Array.from(chart.querySelectorAll('.t2-key'))
+  const shirts = chart.querySelector('.t2-shirts')
+  const icons = shirts.querySelectorAll('svg')
+  let selected = null
+  let current = null
+  function show(key) {
+    if (current === key) return
+    current = key
+    let i = 0
+    icons.forEach(icon => {
+      const match = key && icon.dataset.group === key.dataset.group
+      icon.classList.toggle('tx-dim', !!key && !match)
+      if (match) {
+        animate(icon, [{transform:'scale(.87)'},{transform:'scale(1.1)'},{transform:'none'}], 390, i++ * 4)
+      }
+    })
+    keys.forEach(item => item.classList.toggle('tx-focus', item === key))
+  }
+  function select(key) {
+    selected = key
+    keys.forEach(item => item.setAttribute('aria-pressed', String(item === key)))
+    show(key)
+  }
+  function keyAt(event) {
+    const icon = event.target.closest('svg[data-group]')
+    return icon && keys.find(item => item.dataset.group === icon.dataset.group)
+  }
+  shirts.addEventListener('pointerover', e => {
+    const key = keyAt(e)
+    if (key && e.pointerType === 'mouse') show(key)
+  })
+  shirts.addEventListener('pointerleave', () => show(selected))
+  shirts.addEventListener('click', e => {
+    const key = keyAt(e)
+    if (key) select(key === selected ? null : key)
+    else play(shirts)
+  })
+  keys.forEach(key => {
+    key.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(key) })
+    key.addEventListener('pointerleave', () => show(selected))
+    key.addEventListener('focus', () => { if (key.matches(':focus-visible')) show(key) })
+    key.addEventListener('blur', () => show(selected))
+    key.addEventListener('click', () => select(key === selected ? null : key))
+  })
+  chart.addEventListener('keydown', e => { if (e.key === 'Escape') select(null) })
 })()
