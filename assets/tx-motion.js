@@ -113,3 +113,29 @@
   }
   sync()
 })()
+
+/* Highlight only the shirts belonging to a selected outcome. The full breakdown remains readable. */
+;(() => {
+  const chart = document.querySelector('#waste .t2-chart')
+  if (!chart) return
+  const keys = Array.from(chart.querySelectorAll('.t2-key'))
+  const shirts = chart.querySelectorAll('.t2-shirts svg')
+  let selected = null
+  function show(key) {
+    shirts.forEach(shirt => shirt.classList.toggle('tx-dim', !!key && shirt.dataset.group !== key.dataset.group))
+    keys.forEach(item => item.classList.toggle('tx-focus', item === key))
+  }
+  function select(key) {
+    selected = key
+    keys.forEach(item => item.setAttribute('aria-pressed', String(item === key)))
+    show(key)
+  }
+  keys.forEach(key => {
+    key.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !selected) show(key) })
+    key.addEventListener('pointerleave', () => show(selected))
+    key.addEventListener('focus', () => { if (key.matches(':focus-visible')) show(key) })
+    key.addEventListener('blur', () => show(selected))
+    key.addEventListener('click', () => select(key === selected ? null : key))
+  })
+  chart.addEventListener('keydown', e => { if (e.key === 'Escape') select(null) })
+})()
