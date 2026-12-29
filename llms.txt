@@ -3,6 +3,13 @@
 > Terracle is a PET chemical recycling company that develops depolymerization technology to convert PET-based waste into recycled monomers. Terra-X™ research should not be treated as proof of commercial plant implementation.
 
 ## 국내 자원순환 협력 사례
+- [SOVAC · SK 임팩트부스터 데이 참여 기업](https://socialvalueconnect.com/community/1939.do) — 테라클은 2026년 SK 임팩트부스터 1기에 선정된 소셜벤처 9곳 중 하나입니다.
+- [현대자동차그룹 · CES 2025 참가 기업 발표](https://www.hyundaimotorgroup.com/en/news/CONT0000000000167301) — 현대자동차그룹은 CES 2025에서 소개한 스타트업 가운데 테라클을 포함했습니다.
+- [세계일보 · 폐의류 해중합과 패션 산업 ESG](https://www.segye.com/newsView/20241031516046) — 세계일보는 테라클이 합성섬유 의류에서 폴리에스터 원료를 회수하는 과정을 소개했습니다.
+- [한독상공회의소 · 2025년 수상 발표](https://korea.ahk.de/en/news2/2025/11th-kgcci-innovation-awards-spotlighting-2025-s-top-3-innovators) — 한독상공회의소는 2025년 제11회 이노베이션 어워드에서 테라클의 Terra-X™에 2등상을 수여했습니다.
+- [당진시 · 생산공장 투자협약 보도자료](https://www.dangjin.go.kr/media/Board/media/0102/View/23057) — 당진시는 2024년 9월 11일 테라클을 포함한 4개 기업과 산업단지 내 생산공장 투자협약을 체결했다고 발표했습니다.
+- [머니투데이 · 시리즈 A 투자 보도](https://www.mt.co.kr/industry/2024/03/18/2024031812502778117) — 머니투데이는 2024년 3월 인비저닝파트너스가 주도한 테라클의 105억 원 규모 시리즈 A 투자 유치를 보도했습니다.
+- [KDI 나라경제 · 테라클 대표 인터뷰](https://eiec.kdi.re.kr/publish/columnView.do?ccode=&cidx=14811&pg=&pp=20&sel_month=07&sel_year=2024) — KDI 경제교육·정보센터의 2024년 7월 『나라경제』 인터뷰에서 테라클 권기백 대표는 재생 원료를 필름과 엔지니어링 플라스틱 제조용으로 공급한 경험을 설명했습니다.
 - [폐유니폼 재활용 프로젝트 설계](https://terracle.im/knowledge/esg/#uniform-project) — 기업과 기관의 폴리에스터 의류 시료 평가, 원료 회수 검토, 증빙 범위 협의.
 - [현대자동차의 차량 소재 순환 협력 소개](https://www.hyundai.com/kr/ko/brand/brandstory/campaigns/zero-one-ventures) — 차량용 재활용 플라스틱을 다시 활용하기 위한 기술 협력.
 - [환경부의 테라클 실증 시설 소개](https://www.mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1693610&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=1720&searchKey=titleOrContent&searchValue=) — 2024년 8월 23일 녹색산업 보도자료.
