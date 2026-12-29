@@ -661,7 +661,7 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 
 /* Chapter 06 — keep the data in reading order below the full cotton photograph. */
 #app #guide .tx-cotton{
-  display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:var(--tx-eg)
+  display:grid;grid-template-columns:1.13fr 1fr;align-items:start;gap:var(--tx-eg)
 }
 #app #guide .tx-cotton-copy{min-width:0}
 #app #guide .tx-cotton-copy p{max-width:none;margin-top:18px}
@@ -669,29 +669,44 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 #app #guide .tx-fibre-data{min-width:0}
 #app #guide .tx-fibre-data img{display:block;width:100%;height:auto;aspect-ratio:2.5;object-fit:cover}
 #app #guide .tx-woven{
-  margin-top:14px;padding:23px clamp(14px,1.6vw,30px);position:relative;color:#14282b;
-  background:linear-gradient(90deg,#03292d16,transparent 3%,#fff2 38%,transparent 95%,#03292d14),
-    repeating-linear-gradient(0deg,#2240460b 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(90deg,#fff5 0 1px,transparent 1px 3px),#e1e8e6;
+  margin:18px auto 0;width:80%;box-sizing:border-box;padding:24px clamp(14px,1.7vw,28px);position:relative;
+  color:#192d30;background:
+    linear-gradient(90deg,#203b4020,transparent 3%,#ffffff0e 40%,transparent 97%,#203b4018),
+    repeating-linear-gradient(0deg,#344b5210 0 .65px,transparent .65px 2.4px),
+    repeating-linear-gradient(90deg,#ffffff65 0 .7px,transparent .7px 2.1px),#e3e7e2;
+  border:1px solid #b0bcb8;box-shadow:0 4px 14px #0005
 }
 #app #guide .tx-woven::before{
-  content:"";position:absolute;inset:7px 0;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#465b5d80 0 5px,transparent 5px 8px) top/100% 1px no-repeat,
-    repeating-linear-gradient(90deg,#465b5d80 0 5px,transparent 5px 8px) bottom/100% 1px no-repeat
+  content:"";position:absolute;inset:6px 2px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#677776a0 0 3px,transparent 3px 5px) top/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,#677776a0 0 3px,transparent 3px 5px) bottom/100% 1px no-repeat
+}
+#app #guide .tx-woven::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#0b222b0a,transparent 12%,transparent 87%,#0b222b12);
+  border-left:1px solid #f0f3ef90;border-right:1px solid #f0f3ef90
 }
 #app #guide .tx-composition{border-collapse:collapse;width:100%;font-size:16px;color:inherit;line-height:1.4}
-#app #guide .tx-composition caption{text-align:left;caption-side:top;font-size:13px;color:#314749;font-weight:600;letter-spacing:.035em;padding-bottom:10px}
+#app #guide .tx-composition caption{text-align:left;caption-side:top;font-size:12px;color:#405453;font-weight:600;letter-spacing:.022em;padding-bottom:12px}
 #app #guide .tx-composition caption svg{vertical-align:-3px;margin-right:7px}
-#app #guide .tx-composition :is(th,td){padding:10px 0;border-top:1px solid #152b2f40;vertical-align:middle;white-space:nowrap}
-#app #guide .tx-composition th{text-align:left;font-weight:680;letter-spacing:.01em}
-#app #guide .tx-composition td{text-align:right}
-#app #guide .tx-composition tr:last-child>*{padding-bottom:0}
-#app #guide .tx-composition td span{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ccd6d5;color:#2d4245;font-size:14px;font-weight:600;padding:5px 10px;min-width:125px;box-sizing:border-box;border-radius:3px}
-#app #guide .tx-composition tr:first-child td span{background:#16464c;color:#c4f5fa}
+#app #guide .tx-composition :is(th,td){padding:9px 0;vertical-align:middle;white-space:nowrap;border:0}
+#app #guide .tx-composition tr:first-child>*{border-top:1px solid #30474b55;padding-top:13px}
+#app #guide .tx-composition th{text-align:left;font-weight:700;letter-spacing:.012em}
+#app #guide .tx-composition td{text-align:right;padding-left:10px}
+#app #guide .tx-composition tr:last-child>*{padding-bottom:1px}
+#app #guide .tx-composition td span{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#3147470d;color:#4b5556;
+  border:1px solid #687a7790;font-size:13px;font-weight:600;padding:4px 8px;min-width:119px;box-sizing:border-box;border-radius:1px
+}
+#app #guide .tx-composition tr:first-child td span{color:#134b51;background:#41888b14;border-color:#39767c}
 #app #guide .tx-fibre-data{container-type:inline-size}
+@container(max-width:510px){
+ #app #guide .tx-woven{width:100%}
+}
 @container(max-width:390px){
- #app #guide .tx-woven{padding:20px 12px}
+ #app #guide .tx-woven{padding:20px 12px;margin-top:12px}
  #app #guide .tx-composition{font-size:clamp(12px,4.4cqw,14px)}
+ #app #guide .tx-composition td{padding-left:5px}
  #app #guide .tx-composition td span{font-size:12px;gap:3px;padding:5px;min-width:108px}
  #app #guide .tx-composition caption{font-size:12px}
 }
@@ -924,7 +939,7 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
   #app #challenge .tf-label small{font-size:12px}
 }
 
-#app .tc-textile-page #overview .tx-film img{aspect-ratio:2/1;object-position:50% 0}
+#app .tc-textile-page #overview .tx-film img{aspect-ratio:1672/941;object-fit:contain;object-position:center}
 @media(max-width:560px){
   #app #origins .tx-dot-field{aspect-ratio:8/5}
 }
@@ -1023,4 +1038,10 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
   #app :is(.tx-mass>div,.tx-poly-unit) b{transition:color .2s}
   #app .tx-benefit-icon{transition:color .2s}
   #app :is(.tx-mass>div:hover,.tx-poly-unit:hover) b,#app .tx-benefit-copy>div:hover .tx-benefit-icon{color:#d1faff}
+}
+
+#app #technology .tx-years b{overflow-wrap:normal;word-break:keep-all;text-wrap:balance}
+@media(max-width:420px){
+ #app #technology .tx-years:lang(ko)>div{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:8px}
+ #app #technology .tx-years:lang(ko) b{font-size:16px}
 }
