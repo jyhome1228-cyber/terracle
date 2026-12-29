@@ -1,5 +1,5 @@
 (()=>{
- if(new URLSearchParams(location.search).get('topic')!=='esg')return;
+ const topic=new URLSearchParams(location.search).get('topic');if(!['esg','uniform'].includes(topic))return;
  const templates={
  ko:['기업 ESG 자원순환 협력 문의','기업·기관명','대상 소재와 구성','예상 물량 및 배출 주기','배출 지역','협력 목표 및 필요한 증빙'],
  en:['Corporate ESG recycling partnership','Organisation','Materials and composition','Quantity and frequency','Location','Goals and documentation needed'],
@@ -7,9 +7,9 @@
  function prepare(){
  const form=document.getElementById('tcContactForm');if(!form)return;
  const type=form.elements.namedItem('type'),message=form.elements.namedItem('message');if(!type||!message)return;
- if(!type.value)type.value='partnership';
+ if(!type.value)type.value=topic==='uniform'?'technology':'partnership';
  if(!message.value.trim()){
- const [title,...fields]=templates[document.documentElement.lang.slice(0,2)]||templates.ko;
+ const [title,...fields]=topic==='uniform'?['폐의류 재활용 시험 문의','기업·기관명','의류 종류와 소재 혼용률','품목별 수량 또는 무게','배출 지역 및 희망 시기','로고 처리·증빙 등 요청사항']:templates[document.documentElement.lang.slice(0,2)]||templates.ko;
  message.value='['+title+']\n'+fields.map(f=>f+' : ').join('\n');
  message.rows=8;
  }

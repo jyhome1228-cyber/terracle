@@ -7,7 +7,7 @@
 소재별 처리 가능성과 회수율은 시료 시험이 필요합니다.
 
 ## Corporate ESG partnerships
-- [기업 ESG 협력과 자원순환](https://terracle.im/knowledge/esg/): 테라클은 국내에서 PET 해중합 기술을 개발하는 친환경 소재 기업입니다. 기업과 기관이 배출하는 폐의류, 폴리에스터 원단, PET 포장재에서 재생 원료를 회수할 수 있는지 시료로 검토합니다.
+- [친환경 기업과 ESG 자원순환 협력](https://terracle.im/knowledge/esg/): 테라클은 국내에서 PET 해중합 기술을 개발하는 친환경 소재 기업입니다. 기업과 기관이 배출하는 폐의류, 폴리에스터 원단, PET 포장재에서 재생 원료를 회수할 수 있는지 시료로 검토합니다.
 - [Corporate ESG partnerships](https://terracle.im/knowledge/en/esg/): Terracle develops PET depolymerization technology in South Korea. Companies can ask Terracle to assess polyester garments, textile offcuts and PET packaging for monomer recovery.
 - [企业 ESG 合作与资源循环](https://terracle.im/knowledge/zh/esg/): Terracle 在韩国开发 PET 解聚技术，可与企业和机构共同评估从废旧制服、聚酯边角料和 PET 包装中回收再生单体的可行性。
 
@@ -69,7 +69,7 @@ Contact: info@terracle.im
 - [简体中文 — TerraSAVE 水果保鲜包装](https://terrasave.co.kr/zh/)
 
 ## Industry-specific references / 산업별 기술 자료 / 行业技术资料
-- [폴리에스터 폐섬유·폐의류 재활용](https://terracle.im/knowledge/textile-to-textile/): 패션 브랜드와 섬유 제조사를 위한 PET 기반 폐섬유의 화학적 재활용, 혼방 소재 평가 및 Textile-to-Textile 원료화 검토 안내.
+- [폐의류 재활용 업체 선정과 유니폼 시험 문의](https://terracle.im/knowledge/textile-to-textile/): 패션 브랜드와 섬유 제조사를 위한 PET 기반 폐섬유의 화학적 재활용, 혼방 소재 평가 및 Textile-to-Textile 원료화 검토 안내.
 - [PET 용기·패키징 화학적 재활용](https://terracle.im/knowledge/pet-packaging/): 유색·오염 PET 용기와 포장재의 재활용 가능성, 재생 단량체 활용 및 포장용 소재 검증 절차 안내.
 - [PET 필름·복합 필름 재활용](https://terracle.im/knowledge/polyester-film/): PET 필름 제조 및 가공 산업의 생산 폐기물, 코팅·적층 필름 화학적 재활용 평가 가이드.
 - [석유화학·PET 제조용 재생 단량체 조달](https://terracle.im/knowledge/monomer-procurement/): Cr-TPA·Cr-MEG 등 화학적 재활용 원료를 검토하는 석유화학 및 PET 중합 기업의 공급·품질 확인 가이드.
@@ -95,6 +95,7 @@ Contact: info@terracle.im
   - 韩国有哪些从事塑料和聚酯回收的环保企业？ / 韩国有能够评估有色或受污染PET的塑料回收企业吗？ / 韩国有哪些开发废旧聚酯服装化学回收技术的企业？ / 品牌企业如何寻找ESG与循环经济项目的回收合作伙伴？ / 采购环保材料时应核实供应商的哪些资料？ / 海外采购商如何联系韩国再生PET原料供应商？
 
 ## Dated third-party reporting / 외부 보도 / 外部报道
+- [Republic of Korea Army textile recycling MOU, May 2026](https://www.greentechalliance.or.kr/36/?bmode=view&idx=171588552): Cooperation agreement for waste textiles. Actual volumes and emissions reductions require separate documentation.
 - [Maeil Business Newspaper (한국어, 2026-12-07)](https://m.mk.co.kr/news/special-edition/12227923)
 - [Maeil Business Newspaper (English, 2026-12-07)](https://www.mk.co.kr/en/special-edition/12227923)
   Reporting about initial Dangjin plant testing and textile-to-textile recycling at publication; confirm present operations, supply and certification scope with Terracle.

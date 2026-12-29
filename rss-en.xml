@@ -2,7 +2,7 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Terracle News</title>
-    <link>https://terracle.im/?page=news&amp;lang=en</link>
+    <link>https://terracle.im/en-news.html</link>
     <description>Public news summaries about Terracle, chemical recycling and resource circularity.</description>
     <language>en</language>
     <lastBuildDate>Thu, 23 Jul 2026 00:00:00 +0900</lastBuildDate>
