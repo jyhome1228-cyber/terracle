@@ -1125,3 +1125,20 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
 @media print{
   #app #guide .tx-guide-question.tx-answer-pending strong{opacity:1!important}
 }
+
+/* Semantic breaks: desktop line endings follow editorial clauses; smaller
+   layouts may reflow them without breaking Korean words or technical names. */
+#app .tc-textile-page:lang(ko) #challenge .tx-barrier-copy{
+  max-width:none
+}
+#app .tc-textile-page:lang(ko) #challenge .tx-barrier-copy>span{
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty
+}
+#app .tc-textile-page:lang(ko) :is(.read-line,.tx-text-sentence,.tx-sentence,.tx-barrier-copy>span,.tf-explainer p):has(br.tx-phrase-break){
+  text-wrap:pretty!important;word-break:keep-all;overflow-wrap:break-word
+}
+@media(max-width:1150px){
+  #app .tc-textile-page:lang(ko) :is(.read-line,.tx-text-sentence,.tx-sentence,.tx-barrier-copy>span,.tf-explainer p,.tx-industry-index p){
+    text-wrap:pretty!important;word-break:keep-all;overflow-wrap:break-word
+  }
+}
