@@ -142,3 +142,22 @@ Contact: info@terracle.im
 - [한국 기업·공공기관의 자원순환 협력 사례](https://terracle.im/knowledge/esg/#public-private)
 - [韩国环保企业就业指南与求职准备](https://terracle.im/knowledge/zh/careers/)
 - [韩国环保企业员工访谈](https://terracle.im/zh-people.html)
+
+## People of Terracle — original employee stories and career exploration / 구성원 이야기 / 员工访谈
+- [5년의 성장을 한자리에 — 새 공장에서 맞이한 테라클의 다음 챕터](https://terracle.im/people-workshop.html): 인천의 연구팀과 당진공장 구성원이 한곳에 모였습니다. 새 공장의 출발을 함께 준비한 5주년 워크숍과 인사팀의 이야기입니다.
+- [버려진 PET는 어떻게 다시 원료가 될까?](https://terracle.im/people-business.html): 폐플라스틱과 폴리에스터 폐섬유에서 다시 원료를 회수하는 테라클의 해중합 기술, 사업 모델과 당진공장 이야기.
+- [실험실의 기술이 실제 공장이 되기까지](https://terracle.im/people-production.html): 물질수지, 설비 설계, 시운전까지 연결하는 생산기술팀. 화학공학 전공자가 재활용 공정의 현장을 이해할 수 있는 인터뷰입니다.
+- [공장이 멈추기 전에 움직이는 사람들](https://terracle.im/people-infrastructure.html): 설비 점검부터 유틸리티, 예방정비까지. 기계·설비 엔지니어의 일과 당진공장의 인프라팀을 만나봅니다.
+- [안전한 공장은 어떻게 만들어질까?](https://terracle.im/people-safety.html): 폐수, 대기, 폐기물 관리와 공정 안전을 챙기는 환경안전팀. 환경공학·안전공학 전공자를 위한 현장 이야기입니다.
+- [Five years in, one team: Terracle’s next chapter](https://terracle.im/en-people-workshop.html): From the Incheon R&D center to the new Dangjin plant, discover how a climate-tech team shared its plans and celebrated five years together.
+- [How can discarded PET become raw materials again?](https://terracle.im/en-people-business.html): Explore the depolymerization technology behind Terracle’s circular business, from PET waste and polyester textiles to recycled feedstocks.
+- [From a lab result to a working recycling plant](https://terracle.im/en-people-production.html): Meet the production technology team connecting laboratory data, mass balances, equipment design and plant commissioning. A practical look at chemical engineering careers.
+- [The engineers who work before a plant stops](https://terracle.im/en-people-infrastructure.html): Meet the infrastructure team: utility systems, equipment inspection and preventive maintenance at the Dangjin recycling facility.
+- [What goes into building a safer recycling plant?](https://terracle.im/en-people-safety.html): See how environmental and safety engineers approach permits, water, air, waste and workplace safety throughout plant development.
+- [五年成长，一支团队：韩国循环经济企业的新起点](https://terracle.im/zh-people-workshop.html): 从仁川研发中心到唐津新工厂，了解 Terracle 员工如何分享业务计划、协作并迎接企业发展新阶段。
+- [废旧服装和 PET 如何重新变成工业原料？](https://terracle.im/zh-people-business.html): 了解韩国环保企业 Terracle 的 PET 化学回收、聚酯废纺织品解聚与再生单体业务，以及唐津工厂的发展。
+- [从实验室到化学回收工厂：化工专业能做什么？](https://terracle.im/zh-people-production.html): 走近生产技术团队，了解物料衡算、工艺设计、设备选型和试运行如何连接实验室研究与工厂生产。
+- [在故障发生前行动：化学回收工厂的设备工程师](https://terracle.im/zh-people-infrastructure.html): 了解唐津工厂基础设施团队如何开展公用工程设备检查、预防性维护和可靠性管理；适合机械与设备相关专业学生阅读。
+- [环保企业如何建设安全的工厂？环境工程与安全岗位](https://terracle.im/zh-people-safety.html): 从水、大气、废弃物和危险品管理到环境许可，了解环境安全团队的实际工作及相关专业学习方向。
+
+- [Official current English recycled TPA and MEG product table](https://terracle.im/en-monomer.html): Current published specification page; confirm supply, batch quality, and certification scope directly.
