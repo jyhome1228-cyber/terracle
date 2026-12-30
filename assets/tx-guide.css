@@ -1087,3 +1087,41 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
   #app #guide .tx-guide-question strong{font-size:20px}
   #app .tc-textile-page #industry .tx-industry-index h3{font-size:17px!important}
 }
+
+/* Motion 38 — visual midpoint and responsive, restrained interaction. */
+@media(min-width:1101px){
+  #app #waste .tx-poly-layout{align-items:center}
+  #app #waste .tx-poly-layout .tx-data-body{padding-top:0;align-self:center}
+  #app #waste .tx-poly-layout .tx-poly-stats{align-self:center}
+}
+#app #guide .tx-guide-question strong{
+  display:block;min-width:0;max-width:100%;overflow-wrap:break-word;
+  transform-origin:50% 70%;
+}
+@media(prefers-reduced-motion:no-preference){
+  #app #guide .tx-guide-question.tx-answer-pending strong{opacity:0}
+  #app #circular-process .tx-step .stage-icon,
+  #app #challenge .tf-track>span{
+    transition:border-color .24s,box-shadow .24s,background-color .24s,color .24s;
+  }
+  #app #circular-process .tx-step.tx-motion-active .stage-icon{
+    border-color:#a9e8ee;box-shadow:0 0 20px rgb(158 219 229 / 24%);
+  }
+  #app #circular-process .tx-step.tx-motion-active strong{color:#c4f8fc}
+  #app #challenge .tf-track>span.tx-motion-active{
+    border-color:#9edbe5;box-shadow:0 0 16px rgb(158 219 229 / 22%);
+  }
+  #app #technology .tx-years>div::after{transition:box-shadow .25s,background-color .25s}
+  #app #technology .tx-years>div.tx-motion-active::after{background:#e3fdff;box-shadow:0 0 0 4px #9edbe523,0 0 12px #9edbe5}
+  #app #guide .tx-table tbody tr>*{transition:background-color .22s,color .22s}
+  #app #guide .tx-table tbody tr.tx-motion-active>*{background-color:rgb(158 219 229 / 7%)}
+  #app .tc-textile-page :is(.tx-grid article,.tx-barriers li,.t2-model,.tx-product) img{transition:filter .32s ease}
+  #app .tc-textile-page :is(.tx-grid article,.tx-barriers li,.t2-model,.tx-product).tx-motion-active img{filter:brightness(1.12) saturate(1.06)}
+  #app #guide .tx-composition tbody tr>*{transition:background-color .22s}
+  #app #guide .tx-composition tbody tr.tx-motion-active>*{background-color:rgb(88 148 151 / 12%)}
+  #app #faq summary{transition:color .2s ease}
+  #app #faq summary:is(:hover,:focus-visible),#app #faq details[open] summary{color:var(--tx-accent)}
+}
+@media print{
+  #app #guide .tx-guide-question.tx-answer-pending strong{opacity:1!important}
+}
