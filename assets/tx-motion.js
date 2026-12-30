@@ -370,3 +370,23 @@
     pulseTimers.clear()
   })
 })()
+
+/* Observe the separator itself, not the whole chapter. This also works when
+   returning to a chapter from below and when the viewport is narrow. */
+;(() => {
+  const page=document.querySelector('.tc-textile-page')
+  if(!page || !('IntersectionObserver' in window) || !CSS.supports('clip-path','inset(0 100% 0 0)'))return
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      target.parentElement.classList.toggle('tx-divider-in',isIntersecting)
+    }
+  },{threshold:0})
+  page.querySelectorAll('#waste,#technology,#circular-process,#industry,#guide,#faq').forEach(section=>{
+    const sentinel=document.createElement('span')
+    sentinel.className='tx-divider-sentinel'
+    sentinel.setAttribute('aria-hidden','true')
+    section.append(sentinel)
+    section.classList.add('tx-divider-ready')
+    observer.observe(sentinel)
+  })
+})()
