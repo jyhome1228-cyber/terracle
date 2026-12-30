@@ -249,3 +249,124 @@
   })
   chart.addEventListener('keydown', e => { if (e.key === 'Escape') select(null) })
 })()
+
+/* Motion 38: sequence the answer and add tactile, repeatable motion.
+   No content is removed and all transforms return to their original state. */
+;(() => {
+  const page = document.querySelector('.tc-textile-page')
+  if (!page || !Element.prototype.animate) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const animationMap = new Map(), pulseTimers = new Map()
+  function run(el, frames, options) {
+    if (!el || reduced.matches) return
+    animationMap.get(el)?.cancel()
+    const a = el.animate(frames, {fill:'backwards', ...options})
+    animationMap.set(el,a)
+    a.onfinish = a.oncancel = () => {
+      if(animationMap.get(el) === a) animationMap.delete(el)
+    }
+    return a
+  }
+  function pulse(el, duration=420) {
+    if (!el || reduced.matches) return
+    clearTimeout(pulseTimers.get(el))
+    el.classList.add('tx-motion-active')
+    pulseTimers.set(el,setTimeout(() => {
+      el.classList.remove('tx-motion-active');pulseTimers.delete(el)
+    },duration))
+  }
+  const answer = page.querySelector('.tx-guide-question')
+  const question = answer?.querySelector('h3'), reply = answer?.querySelector('strong')
+  let answerBusy = false
+  function playAnswer() {
+    if (!answer || reduced.matches || answerBusy) return
+    answerBusy = true
+    answer.classList.remove('tx-answer-pending')
+    run(question,[{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+      {duration:330,easing:'cubic-bezier(.2,.75,.3,1)'})
+    const a = run(reply,[
+      {opacity:0,transform:'translateY(-12px) scale(1.055)',textShadow:'0 0 0 transparent',offset:0},
+      {opacity:1,transform:'translateY(2px) scale(.985)',textShadow:'0 0 18px #9edbe580',offset:.42},
+      {opacity:1,transform:'translateY(-1px) scale(1.012)',textShadow:'0 0 8px #9edbe540',offset:.68},
+      {opacity:1,transform:'none',textShadow:'none',offset:1}
+    ],{duration:560,delay:420,easing:'cubic-bezier(.2,.7,.3,1)'})
+    if(a) {
+      const done=()=>{answerBusy=false; if(animationMap.get(reply)===a)animationMap.delete(reply)}
+      a.onfinish=a.oncancel=done
+    } else answerBusy=false
+  }
+  function activateStep(step, delay=0) {
+    if (reduced.matches) return
+    const icon = step.querySelector('.stage-icon') || step
+    run(icon,[{transform:'scale(1)'},{transform:'scale(1.085)'},{transform:'none'}],
+      {delay,duration:510,easing:'cubic-bezier(.22,.7,.3,1)'})
+    if(!delay) pulse(step,560)
+  }
+  function sequence(group) {
+    if (group===answer) {playAnswer();return}
+    if (group.matches('.tx-process-scroll')) {
+      const box=group.getBoundingClientRect()
+      const visible=[...group.querySelectorAll('.tx-step')].filter(el=>{
+        const r=el.getBoundingClientRect();return r.right>box.left+12&&r.left<box.right-12
+      })
+      visible.forEach((el,i)=>activateStep(el,i*115))
+    } else if(group.matches('.tf-track')) {
+      group.querySelectorAll(':scope>span').forEach((el,i)=>activateStep(el,i*150))
+    } else if(group.matches('.tx-years')) {
+      group.querySelectorAll(':scope>div').forEach((el,i)=>{
+        run(el.querySelector('b'),[{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+          {duration:400,delay:i*130,easing:'ease-out'})
+      })
+    } else if(group.matches('.tx-woven')) {
+      group.querySelectorAll('tbody td span').forEach((el,i)=>{
+        run(el,[{opacity:.4,transform:'translateX(-5px)'},{opacity:1,transform:'none'}],
+          {duration:420,delay:i*140,easing:'ease-out'})
+      })
+    }
+  }
+  const groups=page.querySelectorAll('.tx-guide-question,.tx-process-scroll,.tf-track,.tx-years,.tx-woven')
+  if ('IntersectionObserver' in window) {
+    const armed=new WeakSet(groups)
+    if(answer && !reduced.matches && answer.getBoundingClientRect().top>innerHeight) answer.classList.add('tx-answer-pending')
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(({target,isIntersecting})=>{
+        if(isIntersecting && armed.has(target)) {armed.delete(target);sequence(target)}
+        else if(!isIntersecting) armed.add(target)
+      })
+    },{threshold:0.22})
+    groups.forEach(el=>io.observe(el))
+  }
+  groups.forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sequence(el)})
+  })
+  answer?.addEventListener('click',playAnswer)
+  page.querySelectorAll('.tx-step,.tf-track>span,.tx-years>div').forEach(el=>{
+    const play=()=>{
+      if(el.matches('.tx-years>div')) {
+        pulse(el,550)
+        run(el.querySelector('b'),[{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'none'}],{duration:380})
+      } else activateStep(el)
+    }
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()})
+    el.addEventListener('click',play)
+  })
+  page.querySelectorAll('.tx-grid article,.tx-barriers li,.t2-model,.tx-product,#guide .tx-table tbody tr,.tx-composition tbody tr').forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pulse(el,650)})
+    el.addEventListener('pointerleave',()=>{el.classList.remove('tx-motion-active')})
+    el.addEventListener('click',()=>pulse(el,450))
+  })
+  page.querySelectorAll('#faq details').forEach(el=>{
+    el.addEventListener('toggle',()=>{
+      const content=el.querySelector('p')
+      if(el.open)run(content,[{opacity:.3,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
+      else animationMap.get(content)?.cancel()
+    })
+  })
+  reduced.addEventListener?.('change',()=>{
+    if(!reduced.matches)return
+    answer?.classList.remove('tx-answer-pending')
+    animationMap.forEach(a=>a.cancel())
+    pulseTimers.forEach((timer,el)=>{clearTimeout(timer);el.classList.remove('tx-motion-active')})
+    pulseTimers.clear()
+  })
+})()
