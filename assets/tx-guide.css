@@ -1142,3 +1142,22 @@ box-sizing:border-box;width:100%;max-width:none;min-width:0;background:#0a0f11;b
     text-wrap:pretty!important;word-break:keep-all;overflow-wrap:break-word
   }
 }
+
+/* Section separators: reveal the original gradient and star from left to right.
+   Clipping preserves the artwork's size, alignment and final appearance. */
+#app .tc-textile-page .tx-divider-sentinel{
+  position:absolute;top:0;left:50%;width:1px;height:1px;
+  pointer-events:none;visibility:hidden;
+}
+@media(prefers-reduced-motion:no-preference){
+  #app .tc-textile-page .tx-divider-ready::before{
+    clip-path:inset(0 100% 0 0);
+  }
+  #app .tc-textile-page .tx-divider-ready.tx-divider-in::before{
+    animation:tx-divider-reveal 820ms cubic-bezier(.22,.68,.25,1) both;
+  }
+  @keyframes tx-divider-reveal{
+    from{clip-path:inset(0 100% 0 0)}
+    to{clip-path:inset(0 0 0 0)}
+  }
+}
