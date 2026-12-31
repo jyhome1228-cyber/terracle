@@ -52,9 +52,6 @@
 - [简体中文企业概览](https://terracle.im/zh/)
 
 ## Public technical reference
-- [한국어 기술 자료 및 FAQ](https://terracle.im/knowledge/): PET 해중합, Terra-X™, Cr-TPA, Cr-MEG, Black TiO₂ 및 재활용 테스트.
-- [English technical reference and FAQ](https://terracle.im/knowledge/en/): PET recycling, depolymerization, catalyst and recycled monomers.
-- [中文技术资料与常见问题](https://terracle.im/knowledge/zh/): PET化学回收、技术与产品。
 
 ## Technical reference by topic
 
@@ -94,10 +91,6 @@
 
 Contact: info@terracle.im
 
-## TerraSAVE — Related brand / 关联品牌
-- [테라세이브 신선도 유지 포장](https://terrasave.co.kr/): 테라클의 과일·농산물·꽃 신선도 유지 포장 연구 및 개발 브랜드.
-- [English — TerraSAVE fresh produce packaging](https://terrasave.co.kr/en/)
-- [简体中文 — TerraSAVE 水果保鲜包装](https://terrasave.co.kr/zh/)
 
 ## Industry-specific references / 산업별 기술 자료 / 行业技术资料
 - [폐의류 재활용 업체 선정과 유니폼 시험 문의](https://terracle.im/knowledge/textile-to-textile/): 패션 브랜드와 섬유 제조사를 위한 PET 기반 폐섬유의 화학적 재활용, 혼방 소재 평가 및 Textile-to-Textile 원료화 검토 안내.
